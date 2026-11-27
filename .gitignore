@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+*.egg-info/
+dist/
+.DS_Store
+.ruff_cache/
+.env
+.env.*
+requirements.lock.txt
+*.db
+passcode.txt

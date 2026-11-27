@@ -1,0 +1,204 @@
+# NR Stock Scanner
+
+Type a US or Canadian ticker. The scanner scores the business out of 100 the way a fund manager would,
+builds an entry / stop / take-profit plan **only if it scores above 70**, runs the same analysis on its
+three closest competitors, and tells you which of the four is the one to own.
+
+Every report also says **how far it can be relied on**: the figures are compared with the company's
+official filings, the score is shown as a range rather than a single number, and every call is written
+into a track record that grades itself against what the share price did next.
+
+## Run it
+
+```bash
+cd NRSTOCKSCANNER        # the project folder
+uv run nrscan            # starts the dashboard and opens http://localhost:8000
+```
+
+Then search `AMD`, `SHOP.TO`, `RY`, `BRK.B`, `TSX:SHOP`, or a company name such as `royal bank`.
+A first scan takes 5–15 seconds (about 100 requests to Yahoo Finance); repeats are instant for 15 minutes.
+
+You first see the **simple report**, written for someone new to investing: a one-line answer (buy / wait /
+no), the score, a seven-question report card in plain words, whether the price looks fair, and — when there
+is a trade plan — the buy price, the safety exit and the profit targets as numbered steps.
+
+- **How reliable is this report?** sits right under the answer: four plain questions (are the numbers right,
+  is the answer firm, do the professionals agree, has the scanner proved itself), with every check listed.
+- **Track record** (top right) shows every past call and what happened to the share price afterwards.
+- **Key prices** lists, as one table: the buy zone at support, the price to stop buying above, the stop-loss and
+  three take-profit prices. On a live plan they are the order. When the answer is "wait" they are shown as
+  *prices to watch*, with the rule that keeps them from being a trade (for example "the stop-loss would sit 14%
+  below the buy price; we allow 12%"). They are drawn on the chart and included in the PDF.
+- **Download report (PDF)** saves that report as a file (`AMD-stock-report-2026-11-16.pdf`).
+- **Show full analysis** switches to the detailed view with every metric, model and chart behind the answer.
+  The choice is remembered.
+
+## Use it from your phone or any laptop (free, on Render)
+
+The repository is ready for [Render](https://render.com)'s free plan (`render.yaml`).
+
+1. Put this folder in a **private** GitHub repository (VS Code: Source Control → *Publish to GitHub* → private).
+2. Make a GitHub token for the backup: GitHub → Settings → Developer settings → *Fine-grained tokens* →
+   *Generate new token* → Repository access: *Only select repositories* → this repository → Permissions:
+   **Contents: Read and write** → Generate. Copy it.
+3. On render.com (sign in with GitHub): **New → Blueprint** → pick the repository. Render asks for three values:
+   - `NRSCANNER_PASSCODE` — what you will type on your phone to open the scanner (8+ digits or characters);
+   - `NRSCANNER_BACKUP_REPO` — `your-github-name/your-repo-name`;
+   - `NRSCANNER_BACKUP_TOKEN` — the token from step 2.
+4. Open the `https://….onrender.com` address it gives you on any device and enter the passcode once.
+
+Every `git push` to `main` redeploys it. Your saved data (track record, timing calls, watchlists, portfolio)
+is copied every 30 seconds to the `nrscanner-data` branch of your repository and restored when the server wakes,
+because the free server forgets everything when it sleeps (after 15 minutes without visitors; the next visit
+takes about a minute). `GET /api/backup` shows when it last saved. The online copy keeps its own data, separate
+from the one on your computer.
+
+To open the copy on your computer to other devices at home instead: `uv run nrscan serve --host 0.0.0.0`
+(it prints the address and the passcode; `uv run nrscan passcode` shows it again).
+
+Other commands:
+
+```bash
+uv run nrscan serve --port 8080      # dashboard on another port, without opening a browser
+uv run nrscan scan AMD               # the same analysis in the terminal
+uv run nrscan scan AMD --json        # raw result
+uv run nrscan scan AMD --no-record   # scan without writing the call into the track record
+uv run nrscan track                  # the track record: every past call, graded
+uv run nrscan cache clear            # forget cached Yahoo data (~/.cache/nrscanner); the track record is kept
+uv run pytest                        # offline tests on recorded data
+```
+
+The gear icon in the dashboard sets your account size and risk per trade (used for position sizing) and
+lets you run the technical plan even for a stock that missed the 70-point gate.
+
+## What it does
+
+1. **Resolves the ticker** — share classes (`BRK.B`), exchange prefixes (`TSX:SHOP`), names; refuses ETFs,
+   funds, Canadian Depositary Receipts and preferred shares with a pointer to the right symbol.
+2. **Fundamental score (0–100)** from seven weighted pillars: valuation, profitability & returns, growth,
+   financial health, cash-flow & earnings quality, capital allocation, outlook & sentiment. Companies are
+   scored on the template that fits them — general, bank, insurer, REIT, utility/pipeline, cyclical
+   resources — and red flags (cash burn, distress, dilution, manipulation screens, thin data) subtract
+   points or cap the score. Includes Piotroski F, Altman Z and Beneish M.
+3. **Valuation** — multiples against absolute norms, the industry and the company's own history, plus
+   intrinsic models (10-year DCF and reverse DCF, justified price-to-book for banks, dividend discount,
+   FFO multiple for REITs, cross-checks) blended into a bear / base / bull fair-value range.
+4. **The gate** — strictly above 70, decided in one place (`engine.py`).
+5. **Technical plan** for stocks past the gate: regime and setup, buy zone and ideal entry, stop below real
+   structure, TP1–TP3 at real resistance, reward-to-risk, position size, what cancels the plan — or an
+   explicit "wait" with the conditions that would trigger an entry.
+6. **Competitors** — the three most relevant listed rivals (same industry, size, "also watched",
+   business-description similarity; Canadian companies get Canadian peers first), analysed identically.
+7. **Verdict** — a ranking and the pick. Only a company that clears the gate can be the pick; if none
+   does, it says so.
+
+## How the scanner checks itself
+
+A score is only worth acting on if the numbers under it are right, the answer would not flip on a small
+change, you can see where it stands against other opinions, and the method has a record. Each report
+answers those four questions in plain words (`src/nrscanner/trust/`).
+
+1. **Are the numbers right?** Yahoo's figures are compared with the company's own filings at the US
+   regulator (SEC EDGAR, `data.sec.gov`) for the same period and currency: sales, profit, total assets,
+   shareholders' equity, cash from operations, earnings per share, the latest quarter and the share count.
+   About ten further checks need no outside source: the balance sheet adds up, the price is current,
+   market value equals price times shares, the last four quarters add up, nothing is impossible.
+   - One figure far from the filing is usually a difference of definition (Yahoo strips one-off charges
+     from operating profit; sales can be stated before or after royalties) and is shown as a note.
+   - Two or more core figures far from the filing, or a broken basic check, mean the data itself is wrong:
+     the report then says **"Can't say — the numbers do not check out"** and gives no buy answer.
+   - Covers every US listing and Canadian companies that also file in the US (the big banks, Shopify,
+     Enbridge, Canadian Natural, Telus ...). For a company that files only in Canada the report says so:
+     nothing independent confirms those numbers.
+   - Requests carry a generic client name and nothing about you. `NRSCANNER_NO_OFFICIAL=1` switches the
+     cross-check off; it is skipped on its own if it has not answered within 15 seconds.
+2. **Is the answer firm?** The score is recomputed with the share price one typical month higher and
+   lower (the stock's own volatility) and with each of the seven pillar weights a quarter heavier and
+   lighter. If the pass mark of 70 lies inside that range the result is **borderline**, and the answer
+   says so instead of "yes" or "no". Of the 24 recorded companies, 4 sat on the pass mark (AMD, Apple,
+   JPMorgan, Constellation Software): an ordinary month's price move would have flipped a plain
+   pass / fail. A third re-run strips out every analyst forecast: a pass that exists only on forecasts
+   is flagged.
+3. **Do the professionals agree?** The analysts' consensus rating and price target, set next to the
+   scanner's answer, with the reason when they differ.
+4. **Has the scanner proved itself?** Every company in every scan is written to a local ledger
+   (`~/.nrscanner/ledger.db`; set `NRSCANNER_HOME` to move it) on the day: score, answer, price, the
+   plan's prices. Only the first scan of a company on a given day is kept, and nothing is ever edited.
+   Once a call is 30 days old the Track record page grades it: the share's return against the market
+   index over the same days, and for buy plans whether the order filled and whether the first target or
+   the stop came first. It starts empty and means little before a few dozen graded calls.
+
+None of this changes the score. It says how far the score can be relied on.
+
+## Layout
+
+```
+src/nrscanner/
+  data/           Yahoo Finance access (cached, retried), currency conversion, market backdrop
+  fundamentals/   statements, facts, sector templates and curves, forensic checks, scoring
+  valuation/      multiples, intrinsic models, fair-value blend
+  technicals/     indicators, support/resistance, regime, trade plan (core/), report + chart (adapter)
+  peers/          ticker resolution, competitor discovery
+  verdict/        risk overlay, market regime, comparison, ranking
+  trust/          official-filing cross-check, data checks, score range, second opinion, track-record ledger
+  report/         the plain-English report and its PDF
+  engine.py       one scan, start to finish      api.py  HTTP + live progress      cli.py  `nrscan`
+  web/static/     the dashboard (plain HTML/CSS/JS, no build step)
+tests/            offline tests; tests/fixtures holds 26 recorded companies
+scripts/record_fixtures.py   re-record the fixtures from live data
+```
+
+Every threshold is a table, not code: scoring curves and pillar weights in
+`fundamentals/templates.py`, valuation curves in `valuation/multiples.py`, model defaults in
+`valuation/models.py`, trade-plan parameters in `technicals/core/config.py`, peer weights in
+`peers/config.py`.
+
+## After-hours and pre-market prices
+
+For US listings the latest after-hours or pre-market trade is shown next to the regular close (Canadian
+exchanges have no extended session). Scores, valuation and chart levels stay on the regular-session close,
+because that is where the volume is and what daily bars are made of. The trade plan is checked against the
+extended price: it warns you if the stock has already fallen through the stop, run past the first target,
+dipped to the buy price, or simply moved more than 2% since the close.
+
+## How much to trust it
+
+Measured on 2026-11-16 (reproduce with `uv run python scripts/backtest_plans.py <output-folder>`):
+
+- **Indicators are correct.** RSI, ATR, MACD, ADX, moving averages and Bollinger bands match independent
+  textbook implementations to machine precision, and the engine cannot see future bars.
+- **Trade plans have a thin edge at best.** Walk-forward test, 87 stocks, a plan every 10 sessions for three
+  years (5,981 plans), stop assumed first on ambiguous days, no costs:
+  - buy orders within 1.5 daily ranges of the market filled 53% of the time; the first target came before
+    the stop 40% of the time; average result +0.08 times the amount risked;
+  - orders further below the market filled 10% of the time, so the scanner now reports those as
+    "wait for a pullback" instead of a buy order;
+  - "wait: downtrend" predicted nothing: those stocks rose as often as the rest over the next 60 sessions.
+  The sample is a rising market and today's survivors, so even these figures are optimistic. The plan's value
+  is discipline (a defined entry, a capped loss), not prediction.
+- **The fundamental score has not been backtested.** Yahoo only provides current fundamentals, so there is no
+  evidence that companies scoring above 70 go on to outperform. The 70 line is a judgement. Every report says
+  this, and the track record is how the evidence gets built from here on.
+- **The headline inputs do check out.** Measured on 2026-11-18 on the 24 recorded companies: 22 could be
+  compared with SEC filings. Total assets and operating cash flow matched the filing (within 1%) in all 22;
+  profit and equity matched in 21 and were within 4% for the other (Manulife). The differences found were
+  definitions, not errors: sales for a bank, two insurers and one oil producer (royalties), and operating profit
+  where Yahoo leaves out one-off charges (Intel: -$23M on Yahoo's basis, -$2.2B as filed). For TSMC the newest
+  year was not in the SEC's database yet, so the year before was checked. The two Canada-only filers
+  (Constellation Software, Canopy Growth) could not be cross-checked at all.
+- **Fair values lean conservative.** Across the recorded companies the median estimate was 23% below the
+  market price. When the models are more than 2x away from the price, or from each other by more than 3x,
+  the scanner says the fair value is unreliable instead of quoting it.
+
+## Know the limits
+
+- **Decision support, not advice.** A score is a structured opinion built from public numbers.
+- **Data is Yahoo Finance** through an unofficial library: it can be delayed, wrong, throttled, or change
+  without notice. Anything missing is shown as missing and lowers the confidence figure. The cross-check
+  against SEC filings covers the headline figures, not every input to the score.
+- **"Reliable" means the report matches the facts**, not that the share will go up. A high reliability
+  rating on a company that fails the quality check is a trustworthy "no".
+- Fair values depend on assumptions (4.5% equity risk premium, growth fading to 2–3%, consensus estimates).
+  Open any model in the dashboard to see every input.
+- REIT funds-from-operations is approximated from the statements; company-reported AFFO will differ.
+- Charts use TradingView Lightweight Charts (Apache 2.0), vendored in `web/static/vendor/`.

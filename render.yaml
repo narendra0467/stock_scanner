@@ -1,0 +1,23 @@
+# Render blueprint — free hosting for NR Stock Scanner.
+# In Render: New → Blueprint → pick this repository. Render then asks for the three values marked "sync: false".
+services:
+  - type: web
+    name: nr-stock-scanner
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: >-
+      pip install uv &&
+      uv export --frozen --no-dev --no-emit-project --no-hashes -o requirements.lock.txt &&
+      pip install -r requirements.lock.txt &&
+      pip install --no-deps .
+    startCommand: nrscan serve --host 0.0.0.0
+    healthCheckPath: /api/health
+    envVars:
+      - key: NRSCANNER_PASSCODE          # what you type on your phone or laptop to open it
+        sync: false
+      - key: NRSCANNER_BACKUP_REPO       # your GitHub repository, e.g. yourname/nr-stock-scanner
+        sync: false
+      - key: NRSCANNER_BACKUP_TOKEN      # fine-grained GitHub token: Contents read and write, this repository only
+        sync: false

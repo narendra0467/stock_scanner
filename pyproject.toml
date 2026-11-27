@@ -1,0 +1,39 @@
+[project]
+name = "nrscanner"
+version = "0.1.0"
+description = "Senior-fund-manager style stock scanner for US and Canadian equities: fundamental score, technical trade plan, competitor comparison."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "yfinance>=1.8.0",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+    "rich>=13.7",
+    "reportlab>=4.0",
+]
+
+[project.scripts]
+nrscan = "nrscanner.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nrscanner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: hits Yahoo Finance over the network (deselected by default; run with -m live)",
+]
