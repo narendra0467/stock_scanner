@@ -187,3 +187,30 @@ def test_backup_settings_from_environment(monkeypatch):
     monkeypatch.setenv("NRSCANNER_BACKUP_REPO", "me/scanner")
     found = cloudsync.from_env()
     assert found.repo == "me/scanner" and found.branch == "nrscanner-data"
+
+
+def test_hosted_start_with_backup_saves_once_more_when_stopped(tmp_path, monkeypatch, capsys):
+    """The path a cloud host takes: passcode and backup set, then the host stops the app."""
+    from nrscanner import cli
+
+    home = tmp_path / "home"
+    home.mkdir()
+    github = FakeGitHub()
+    monkeypatch.setenv("NRSCANNER_HOME", str(home))
+    monkeypatch.setenv("NRSCANNER_PASSCODE", "12345678")
+    monkeypatch.setattr(cloudsync, "from_env",
+                        lambda: cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=github))
+    seen = {}
+
+    def run(app, **settings):                                  # stands in for uvicorn: start, one request, stop
+        seen.update(settings)
+        with TestClient(app) as client:
+            assert client.get("/api/health").status_code == 200
+            assert client.get("/api/backup").status_code == 401            # still behind the passcode
+            (home / "portfolio.json").write_text('{"base": "CAD", "trades": []}')
+
+    monkeypatch.setattr("uvicorn.run", run)
+    assert cli._serve("0.0.0.0", 10000, False) == 0
+    assert seen["host"] == "0.0.0.0" and seen["port"] == 10000 and seen["proxy_headers"] is True
+    assert "data/portfolio.json" in github.files                            # saved on the way down
+    assert "passcode 12345678" not in capsys.readouterr().out               # a host's log is not the place for it

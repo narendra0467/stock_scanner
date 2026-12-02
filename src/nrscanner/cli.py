@@ -246,10 +246,9 @@ def _serve(host: str, port: int, open_browser: bool) -> int:
         restored = backup.restore()
         print(f"Backup: {backup.repo} ({backup.branch}) — restored {', '.join(restored) or 'nothing yet'}"
               + (f"; {backup.last_error}" if backup.last_error else ""))
-    app = create_app(access_code=passcode, backup=backup)
+    app = create_app(access_code=passcode, backup=backup, on_shutdown=backup.flush if backup is not None else None)
     if backup is not None:
         backup.start()
-        app.add_event_handler("shutdown", backup.flush)
 
     url = f"http://{'localhost' if host in ('127.0.0.1', '0.0.0.0') else host}:{port}"
     print(f"NR Stock Scanner {__version__} — dashboard at {url}  (Ctrl+C to stop)")

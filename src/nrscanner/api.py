@@ -40,8 +40,9 @@ import queue
 import re
 import threading
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Callable, Iterator, Optional
+from typing import Any, AsyncIterator, Callable, Iterator, Optional
 
 from fastapi import Body, FastAPI, Query, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
@@ -130,11 +131,13 @@ def _error(code: str, message: str, status: int) -> Response:
 def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger] = None,
                timing_ledger: Optional[TimingLedger] = None, watch: Optional[WatchStore] = None,
                portfolio: Optional[PortfolioStore] = None, access_code: Optional[str] = None,
-               backup: Any = None, swing_ledger: Optional[SwingLedger] = None) -> FastAPI:
+               backup: Any = None, swing_ledger: Optional[SwingLedger] = None,
+               on_shutdown: Optional[Callable[[], None]] = None) -> FastAPI:
     """``ledger`` is the track record and ``timing_ledger`` the record of timing calls. The real app (no provider
     given) keeps both in the user's home folder; an app built around a stand-in provider records nothing unless
     they are passed. ``access_code`` asks every other device for that passcode (see nrscanner.access);
-    ``backup`` is a running GitHubBackup whose state /api/backup reports."""
+    ``backup`` is a running GitHubBackup whose state /api/backup reports; ``on_shutdown`` is called once when the
+    server stops (the backup's last save)."""
     from nrscanner import engine                      # imported here so the API module stays import-light
 
     if provider is None:
@@ -159,8 +162,15 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
             if mood_cache["value"] is None or time.time() - mood_cache["at"] > MOOD_TTL_SECONDS:
                 mood_cache.update(value=load_mood(provider), at=time.time())
             return mood_cache["value"]
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        yield
+        if on_shutdown is not None:
+            on_shutdown()
+
     app = FastAPI(title="NR Stock Scanner", version=__version__, docs_url="/api/docs", redoc_url=None,
-                  openapi_url="/api/openapi.json")
+                  openapi_url="/api/openapi.json", lifespan=lifespan)
 
     def execute(query: str, settings: ScanSettings, progress: Optional[ProgressFn] = None) -> tuple[int, str]:
         """Run (or reuse) a scan. Returns (http_status, json_body) and never raises."""
