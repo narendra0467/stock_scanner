@@ -81,7 +81,8 @@ def test_without_a_passcode_nothing_changes(tmp_path):
 class FakeGitHub:
     """Just enough of the GitHub REST API: refs, repo, contents (get/put with sha checks)."""
 
-    def __init__(self, branch_exists=False):
+    def __init__(self, branch_exists=False, private=True):
+        self.private = private
         self.files: dict[str, tuple[bytes, str]] = {}          # path -> (bytes, sha)
         self.branches = {"main": "c0ffee"}
         if branch_exists:
@@ -96,7 +97,7 @@ class FakeGitHub:
             name = path.rsplit("/", 1)[1]
             return (200, json.dumps({"object": {"sha": self.branches[name]}}).encode()) if name in self.branches else (404, b"")
         if path == "":
-            return 200, json.dumps({"default_branch": "main"}).encode()
+            return 200, json.dumps({"default_branch": "main", "private": self.private}).encode()
         if path == "git/refs" and method == "POST":
             ref = json.loads(body)["ref"].rsplit("/", 1)[1]
             self.branches[ref] = json.loads(body)["sha"]
@@ -157,6 +158,17 @@ def test_stale_file_id_is_refreshed(tmp_path):
     backup = cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=github)
     assert backup.sync_once() == 1 and github.files["data/watchlists.json"][0] == b"new"
     assert backup.status()["error"] is None and backup.status()["last_saved"]
+
+
+def test_a_public_repository_is_never_written_to(tmp_path):
+    github = FakeGitHub(private=False)
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / "portfolio.json").write_text('{"base": "CAD", "trades": []}')
+    backup = cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=github)
+    assert backup.restore() == [] and "nrscanner-data" not in github.branches     # not even the branch
+    assert backup.sync_once() == 0 and github.files == {} and github.puts == 0
+    assert "public repository" in backup.status()["error"]
 
 
 def test_backup_errors_are_reported_not_raised(tmp_path):

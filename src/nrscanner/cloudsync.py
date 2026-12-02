@@ -8,7 +8,8 @@ Free hosts wipe their disk whenever the app sleeps or restarts. With these set o
 
 the app restores the track record, timing calls, paper swing trades, watchlists and portfolio when it starts, saves whichever
 changed every 30 seconds, and saves once more when the host stops it. The files live in data/ on that branch,
-which is kept apart from the code (the host only deploys main).
+which is kept apart from the code. The repository must be private: the files include your portfolio, so a
+repository anyone can read is refused and nothing is saved there.
 """
 
 from __future__ import annotations
@@ -92,6 +93,7 @@ class GitHubBackup:
         self.last_saved: Optional[str] = None
         self.last_error: Optional[str] = None
         self.restored: list[str] = []
+        self.private: Optional[bool] = None     # None until GitHub has been asked
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
@@ -116,6 +118,18 @@ class GitHubBackup:
     def _path(self, name: str) -> str:
         return f"contents/{FOLDER}/{name}"
 
+    def require_private(self) -> None:
+        """The saved files include your portfolio: refuse a repository that anyone can read."""
+        if self.private is None:
+            status, repo = self._call("GET", "")
+            if status != 200 or not isinstance(repo, dict):
+                raise RuntimeError(f"GitHub did not let the token read {self.repo} (HTTP {status}). Check the repository "
+                                   "name and that the token has access to it.")
+            self.private = repo.get("private") is True
+        if not self.private:
+            raise RuntimeError(f"{self.repo} is a public repository, so nothing is saved there: anyone could read your "
+                               "portfolio and track record. Set NRSCANNER_BACKUP_REPO to a private repository.")
+
     def ensure_branch(self) -> None:
         status, _ = self._call("GET", f"git/ref/heads/{self.branch}")
         if status == 200:
@@ -136,6 +150,7 @@ class GitHubBackup:
     def restore(self) -> list[str]:
         """Copy every saved file from GitHub into the data folder. Returns the names restored."""
         try:
+            self.require_private()
             self.ensure_branch()
             self.home.mkdir(parents=True, exist_ok=True)
             for name in self.files:
@@ -182,6 +197,7 @@ class GitHubBackup:
         count = 0
         with self._lock:
             try:
+                self.require_private()
                 for name in self.files:
                     data = snapshot(self.home / name)
                     if data is None:
@@ -201,7 +217,7 @@ class GitHubBackup:
 
     def start(self) -> None:
         def loop() -> None:
-            while not self._stop.wait(INTERVAL):
+            while not self._stop.wait(INTERVAL) and self.private is not False:   # a public repository: stop trying
                 self.sync_once()
         self._thread = threading.Thread(target=loop, name="github-backup", daemon=True)
         self._thread.start()

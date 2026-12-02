@@ -35,22 +35,31 @@ is a trade plan — the buy price, the safety exit and the profit targets as num
 
 ## Use it from your phone or any laptop (free, on Render)
 
-The repository is ready for [Render](https://render.com)'s free plan (`render.yaml`).
+The scanner is a Python program that has to keep running to answer each search, so it needs a host that runs
+Python. [Render](https://render.com)'s free plan does, and this repository is set up for it (`render.yaml`).
+Netlify cannot run it: it serves ready-made pages and short JavaScript functions.
 
-1. Put this folder in a **private** GitHub repository (VS Code: Source Control → *Publish to GitHub* → private).
-2. Make a GitHub token for the backup: GitHub → Settings → Developer settings → *Fine-grained tokens* →
-   *Generate new token* → Repository access: *Only select repositories* → this repository → Permissions:
-   **Contents: Read and write** → Generate. Copy it.
-3. On render.com (sign in with GitHub): **New → Blueprint** → pick the repository. Render asks for three values:
+The code is on the `nrscanner` branch of `github.com/narendra0467/stock_scanner`, which is a public repository.
+Your saved data (portfolio, watchlists, track record) must not go there, so it gets a private repository of its own.
+
+1. **A private place for your saved data.** On github.com: **New repository** → name it `my-scanner-data` →
+   **Private** → tick **Add a README file** → Create.
+2. **A key to it.** GitHub → Settings → Developer settings → *Fine-grained tokens* → *Generate new token* →
+   Repository access: *Only select repositories* → `my-scanner-data` → Permissions: **Contents: Read and write** →
+   Generate. Copy it.
+3. **Start it on Render.** Open
+   <https://render.com/deploy?repo=https://github.com/narendra0467/stock_scanner/tree/nrscanner>, sign in with
+   GitHub and let Render see the `stock_scanner` repository. (Or in Render: **New → Blueprint** → that repository →
+   branch `nrscanner`.) Render asks for three values:
    - `NRSCANNER_PASSCODE` — what you will type on your phone to open the scanner (8+ digits or characters);
-   - `NRSCANNER_BACKUP_REPO` — `your-github-name/your-repo-name`;
+   - `NRSCANNER_BACKUP_REPO` — `narendra0467/my-scanner-data`;
    - `NRSCANNER_BACKUP_TOKEN` — the token from step 2.
 4. Open the `https://….onrender.com` address it gives you on any device and enter the passcode once.
 
-Every `git push` to `main` redeploys it. Your saved data (track record, timing calls, watchlists, portfolio)
-is copied every 30 seconds to the `nrscanner-data` branch of your repository and restored when the server wakes,
-because the free server forgets everything when it sleeps (after 15 minutes without visitors; the next visit
-takes about a minute). `GET /api/backup` shows when it last saved. The online copy keeps its own data, separate
+Every `git push` to the `nrscanner` branch redeploys it. Your saved data is copied every 30 seconds to the
+private repository and restored when the server wakes, because the free server forgets everything when it
+sleeps (after 15 minutes without visitors; the next visit takes about a minute). `GET /api/backup` shows when
+it last saved, or why it did not: a public repository is refused. The online copy keeps its own data, separate
 from the one on your computer.
 
 To open the copy on your computer to other devices at home instead: `uv run nrscan serve --host 0.0.0.0`
