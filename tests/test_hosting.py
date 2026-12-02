@@ -44,6 +44,12 @@ def test_other_devices_need_the_passcode(tmp_path):
     assert client.get("/api/lists").status_code == 200                             # the cookie now opens it
 
 
+def test_health_names_the_running_build_on_a_host(tmp_path, monkeypatch):
+    assert "build" not in _client(tmp_path).get("/api/health").json()         # on your own computer there is none
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "91a551a0c0ffee1234567890")
+    assert _client(tmp_path).get("/api/health").json() == {"status": "ok", "version": api.__version__, "build": "91a551a"}
+
+
 def test_lockout_after_ten_wrong_tries(tmp_path):
     client = _client(tmp_path)
     form = {"Content-Type": "application/x-www-form-urlencoded"}

@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import queue
 import re
 import threading
@@ -212,7 +213,11 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "version": __version__}
+        out = {"status": "ok", "version": __version__}
+        build = os.environ.get("RENDER_GIT_COMMIT", "").strip()[:7]      # set by the host: the commit that is running
+        if build:
+            out["build"] = build
+        return out
 
     @app.get("/api/search")
     def search(q: str = Query("", max_length=80)) -> Response:
