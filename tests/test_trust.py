@@ -53,13 +53,20 @@ def test_buy_orders_are_near_the_market_or_they_are_waits(reports, symbol):
 
 
 def test_far_pullback_is_reported_as_a_level_to_watch(reports):
-    far = [(s, r[3].plan) for s, r in reports.items() if r[3].plan.action_label.startswith("Wait for a pullback")]
+    far = [(s, r[3].plan) for s, r in reports.items()
+           if r[3].plan.action_label.startswith(("Wait for a pullback", "Two ways in"))]
     assert len(far) >= 5, "the recorded data contains many stocks whose support is far below the market"
     for symbol, plan in far:
         assert plan.action == "wait" and not plan.has_entry
         assert "pullback into" in plan.triggers[0] and "below today's price" in plan.triggers[0], symbol
         assert plan.management and "buy near" in plan.management[0] and "stop at" in plan.management[0]
         assert any("1 time in 10" in line for line in plan.rationale), "the reason must cite the measured fill rate"
+        rise = plan.if_rises                       # the way in if the price rises instead (when a level with room exists)
+        assert (rise is not None) == plan.action_label.startswith("Two ways in"), symbol
+        if rise is not None:
+            assert rise.trigger > plan.last_price and rise.stop < rise.entry < rise.tp1 and rise.entry >= rise.trigger, symbol
+            assert rise.reward_risk >= 1.0 and "closes a day above" in rise.text and "one plan in four" in rise.why, symbol
+    assert sum(1 for _, plan in far if plan.if_rises is not None) >= 3, "most far pullbacks also get a way in on strength"
     near = [r[3].plan for r in reports.values() if r[3].plan.has_entry]
     assert near, "at least one recorded stock has an actionable plan"
     assert reports["MSFT"][3].plan.has_entry, "MSFT's support is 1.7% below the market: that is a real order"

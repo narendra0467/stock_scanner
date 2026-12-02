@@ -69,6 +69,7 @@ class TradePlan:
     levels_used: list[dict] = field(default_factory=list)
     preview: "TradePlan | None" = None      # what the plan would be once a wait condition clears
     reference: "TradePlan | None" = None    # wait plans: where buy / stop / targets would sit at the nearest support
+    rise: "TradePlan | None" = None         # the other way in: what to do if the price rises instead of dipping
     risk_limit_pct: float | None = None     # reference only: the largest stop distance a real plan may have
     rr_required: float | None = None        # reference only: the reward-to-risk a real plan must reach at TP1
 
@@ -409,6 +410,53 @@ def _capitulation_plan(ctx: Context, px: pd.DataFrame) -> tuple[TradePlan | None
     return plan, "ok"
 
 
+RISE_SETUPS_OFF = ("downtrend", "breakdown", "capitulation_at_support", "insufficient_history")
+RISE_WAITS = ("too_far", "rr_insufficient", "stop_too_wide", "no_support_in_reach", "inconsistent")
+RISE_MIN_RR = 1.0                       # the first target must be at least as far above the buy as the stop is below
+
+
+def _rise_plan(ctx: Context, setup: str, px: pd.DataFrame) -> TradePlan | None:
+    """The other way in, for when the price rises instead of coming back to the buy zone: buy after a daily
+    close above the nearest resistance (the 20-day high when nothing stands above), with the stop under the
+    nearest support below today's price, capped at the usual maximum risk.
+
+    Why it exists: a pullback order is never filled in the stocks that simply keep rising (walk-forward test,
+    150 large US stocks, 2020-2025: the pullback price was not reached within a year in about one plan in
+    four, and those stocks were a median third higher by then)."""
+    cfg, atr, close, c = ctx.cfg, ctx.atr, ctx.close, ctx.country
+    above = sorted((z for z in ctx.ls.resistances if z.low > close), key=lambda z: z.high)
+    levels = [(z.high, f"resistance {z.low:.2f}-{z.high:.2f} ({', '.join(z.sources[:3])})") for z in above[:6]]
+    if not levels:
+        levels = [(max(float(px["High"].iloc[-20:].max()), close), "the 20-day high: no resistance stands above the price")]
+    sup = _first_support(ctx, cfg.meaningful_strength)
+    floor = sup.low if sup is not None else float(px["Low"].iloc[-10:].min())
+    first: TradePlan | None = None
+    for level, what in levels:                               # nearest first; skip a level with another right on top of it
+        trigger = round_tick(level, c, "up")
+        entry = trigger + max(cfg.breakout_buffer_atr * atr, tick_size(trigger, c))
+        bounds = _risk_bounds(ctx, entry)
+        if bounds is None:
+            return None
+        rmin, rmax = bounds
+        struct, stop = floor, floor - ctx.stop_buf * atr
+        notes = [f"if the price rises instead of dipping: buy only after a daily close above {trigger:.2f} ({what})"]
+        if entry - stop < rmin:
+            stop = entry - rmin
+        elif entry - stop > rmax:
+            stop = entry - rmax
+            struct = stop
+            notes.append("the nearest support is too far below for a stop: the maximum-risk stop is used instead")
+        plan = _assemble(ctx, setup, "buy_stop_breakout", entry, stop, entry, entry + cfg.breakout_chase_atr * atr,
+                         struct, None, None, notes)
+        if plan is None:
+            continue
+        plan.triggers.append(dict(kind="close_above", price=trigger, text=f"daily close above {trigger:.2f} ({what})"))
+        if plan.rr1 is not None and plan.rr1 >= RISE_MIN_RR:
+            return plan                                      # there is room above this level
+        first = first or plan
+    return None if first is None or (first.rr1 or 0.0) < RISE_MIN_RR else first
+
+
 def reference_levels(ctx: Context, setup: str, parent_reason: str | None) -> TradePlan | None:
     """Where a buyer at the nearest meaningful support would put the stop and the targets: the engine's
     own stop and target rules with the risk and reward-to-risk limits switched off.
@@ -651,8 +699,13 @@ def build_plan(px: pd.DataFrame, ind: pd.DataFrame, ls: LevelSet, cls: Classific
         size_factor *= 0.5
         adjustments.append(f"earnings in {sessions_to_earnings} sessions: size halved (gap risk can jump the stop)")
 
+    # ---- the other way in: a pullback order alone never buys the stocks that keep rising -------------
+    if setup not in RISE_SETUPS_OFF and (plan.entry_type == "limit_pullback"
+                                         or (plan.entry_type == "wait" and plan.wait_reason in RISE_WAITS)):
+        plan.rise = _rise_plan(ctx, setup, px)
+
     # ---- finishing ---------------------------------------------------------------------------------
-    for p in (plan, plan.preview):
+    for p in (plan, plan.preview, plan.rise):
         if p is None or p.entry_type == "wait":
             continue
         _size(p, px, cfg, account, rpct, size_factor)

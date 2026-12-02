@@ -309,6 +309,9 @@ def _plan(stock: StockAnalysis, result: ScanResult) -> tuple[str, str, str, list
         steps = [PlainStep(title="Wait for" if index == 0 else "Or wait for", text=_sentence(t)) for index, t in enumerate(waits)]
         for note in plan.management[:1]:
             steps.append(PlainStep(title="If that happens", text=_sentence(note)))
+        if plan.if_rises is not None:                 # the second way in: the price may never come back down
+            steps.append(PlainStep(title="If the price goes up instead", text=plan.if_rises.text))
+            steps.append(PlainStep(title="Why two ways in?", text=plan.if_rises.why))
         # Prefer the measured evidence over chart vocabulary when explaining why not to buy today.
         tested = [r for r in plan.rationale[1:] if r.startswith(("Tested on", "In the same test"))]
         for note in (tested or ([] if plan.wait_plain else plan.rationale[1:2]))[:1]:
@@ -322,6 +325,11 @@ def _plan(stock: StockAnalysis, result: ScanResult) -> tuple[str, str, str, list
         if borderline:
             return ("Only just passes — and the chart says wait", "neutral",
                     f"{name} passes the quality check only narrowly, and the price chart says to wait. {why}", steps)
+        if plan.if_rises is not None:
+            return ("Good company — two ways to buy, neither at today's price", "neutral",
+                    f"{passes}. Today's price is not a good place to buy: either it dips to the buy zone, or it proves "
+                    f"itself by closing above {money(plan.if_rises.trigger)}. Whichever comes first is the one to act on. {why}",
+                    steps)
         return ("Good company — but do not buy yet", "neutral",
                 f"{passes}, but the price chart says to wait. {why}", steps)
 
@@ -354,6 +362,9 @@ def _plan(stock: StockAnalysis, result: ScanResult) -> tuple[str, str, str, list
         steps.append(PlainStep(title="Is it worth it?",
                                text=f"You could make about {plan.reward_risk:.1f} times what you risk. "
                                     "Above 2 is generally considered a worthwhile trade."))
+    if plan.if_rises is not None and plan.action == "buy_limit_pullback":
+        steps.append(PlainStep(title="If the price goes up instead", text=plan.if_rises.text))
+        steps.append(PlainStep(title="Why two ways in?", text=plan.if_rises.why))
     steps.append(PlainStep(title="When to drop the plan",
                            text="If the order has not been filled within two weeks, cancel it and run the scan again. "
                                 "Prices and conditions change."))

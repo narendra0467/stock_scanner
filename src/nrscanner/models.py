@@ -321,6 +321,24 @@ class PriceLadder(Model):
     note: Optional[str] = None             # plain words: why this is not (yet) an order
 
 
+class RisePlan(Model):
+    """The other way in: what to do if the price rises instead of coming back to the buy zone."""
+
+    trigger: Num = None                    # buy only after a daily close above this price
+    trigger_pct: Num = None                # how far above the last price that is
+    basis: str = ""                        # which level it is
+    entry: Num = None
+    stop: Num = None
+    stop_pct: Num = None
+    tp1: Num = None
+    tp2: Num = None
+    reward_risk: Num = None                # to the first target
+    shares: Optional[int] = None
+    position_value: Num = None
+    text: str = ""                         # the whole thing in one plain paragraph
+    why: str = ""                          # why a second way in exists at all
+
+
 class TradePlan(Model):
     """The actionable output. When ``has_entry`` is False the plan is "wait" and ``triggers`` say for what."""
 
@@ -351,6 +369,7 @@ class TradePlan(Model):
     triggers_plain: list[str] = Field(default_factory=list)      # the same triggers in everyday words
     wait_plain: Optional[str] = None                             # why the plan says wait, in everyday words
     ladder: Optional[PriceLadder] = None                         # buy zone / stop / targets, live or to watch
+    if_rises: Optional[RisePlan] = None                          # the second way in, when the price runs instead of dipping
 
 
 class TechnicalReport(Model):
@@ -1415,6 +1434,7 @@ class Position(Model):
     first_bought: Optional[date] = None
     days_held: Optional[int] = None
     earnings_date: Optional[date] = None
+    swing: Optional["SwingStatus"] = None  # leveraged holdings only: where it stands against the quick-swing plan
     notes: list[str] = Field(default_factory=list)
     error: Optional[str] = None
 
@@ -1498,3 +1518,182 @@ class Quote(Model):
     kind: str = "stock"
     kind_label: str = ""
 
+
+
+# =========================================================================================== swings
+class SwingPlan(Model):
+    """How a swing position is closed. Fractions of the buy price; None = no such order."""
+
+    target: Num = None
+    stop: Num = None
+    days: int = 10
+    bounce: bool = False                   # sell at the next open after the first close above the 5-day average
+    label: str = ""
+
+
+class SwingStats(Model):
+    """How a plan did on past setups (a 2x position, after costs)."""
+
+    trades: int = 0
+    win_rate: Num = None
+    avg: Num = None
+    avg_win: Num = None
+    avg_loss: Num = None
+    worst: Num = None
+    best: Num = None
+    avg_days: Num = None
+    stopped: Num = None                    # share of trades closed by the stop
+    hit_target: Num = None
+    early_avg: Num = None                  # before 2017
+    early_trades: int = 0
+    late_avg: Num = None                   # since 2017
+    late_trades: int = 0
+    first: Optional[str] = None
+    any_day_avg: Num = None                # the same plan entered on any momentum day
+    any_day_win_rate: Num = None
+
+
+class SwingAccount(Model):
+    """A small account taking the trades a person could take (five positions of 10%), against the index."""
+
+    low: Num = None                        # growth a year: the lower and higher of two ways of choosing
+    high: Num = None                       # when more setups appear than there are free slots
+    deepest_fall: Num = None
+    since_low: Num = None                  # the same since 2017
+    since_high: Num = None
+    trades_per_year: Num = None
+    index_per_year: Num = None             # the S&P 500 fund, bought and held over the same years
+    index_deepest_fall: Num = None
+    index_since: Num = None
+    from_date: Optional[str] = None
+    text: str = ""
+
+
+class SwingPlanResult(Model):
+    id: str
+    title: str
+    entry: str = "dip"                     # dip | breakout
+    plan: SwingPlan
+    stats: SwingStats
+    account: Optional[SwingAccount] = None
+    verdict: str = ""                      # works | weak | fails
+    text: str = ""
+
+
+class SwingFund(Model):
+    symbol: str
+    name: str = ""
+    price: Num = None
+    day_range: Num = None                  # typical distance between a day's high and low
+    dollar_volume: Num = None              # traded a day, recently
+    thin: bool = False                     # so little traded that buying and selling costs more than tested
+
+
+class SwingRow(Model):
+    """A US momentum stock, with its 2x fund when one exists."""
+
+    symbol: str
+    name: str = ""
+    sector: str = ""
+    price: Num = None
+    gain_6m: Num = None
+    rank: Num = None                       # 0..1 among the scanned companies
+    fund: Optional[SwingFund] = None
+    other_funds: list[str] = Field(default_factory=list)
+    dip: bool = False
+    fall_3d: Num = None
+    bounce_level: Num = None               # today's 5-day average: a close above it is "the bounce"
+    day_range: Num = None                  # a 2x position's typical daily high-to-low range
+    record: Optional[SwingStats] = None    # this stock's own past dips under the tested plan
+    earnings_date: Optional[date] = None
+    earnings_soon: bool = False
+    text: str = ""
+
+
+class SwingScan(Model):
+    as_of: str = ""
+    session: str = ""                      # the trading day the signals were decided on
+    universe: int = 0
+    universe_text: str = ""
+    history_from: str = ""
+    momentum_count: int = 0
+    with_fund: int = 0
+    headline: str = ""
+    text: str = ""
+    tested_plan: Optional[SwingPlan] = None
+    setups: list[SwingRow] = Field(default_factory=list)
+    rows: list[SwingRow] = Field(default_factory=list)
+    evidence: list[SwingPlanResult] = Field(default_factory=list)
+    bottom_line: str = ""
+    notes: list[str] = Field(default_factory=list)
+    errors: list[str] = Field(default_factory=list)
+
+
+class SwingPlanTest(Model):
+    """One exit plan tried on every past dip (and, when asked, on one stock)."""
+
+    plan: SwingPlan
+    market: SwingStats
+    breakout: Optional[SwingStats] = None
+    account: Optional[SwingAccount] = None
+    tested_plan: Optional[SwingPlan] = None
+    tested: Optional[SwingStats] = None
+    symbol: Optional[str] = None
+    symbol_stats: Optional[SwingStats] = None
+    symbol_tested: Optional[SwingStats] = None
+    verdict: str = ""
+    text: str = ""
+    notes: list[str] = Field(default_factory=list)
+
+
+class SwingCall(Model):
+    """A paper trade: a dip setup written down on the day, bought at the next open, closed by the tested plan."""
+
+    date: str
+    symbol: str
+    name: str = ""
+    fund: str = ""
+    status: str = "waiting"                # waiting | open | closed
+    entry_date: Optional[str] = None
+    entry_price: Num = None
+    exit_date: Optional[str] = None
+    exit_price: Num = None
+    reason: str = ""
+    days: Optional[int] = None
+    ret: Num = None                        # so far, or final
+    win: Optional[bool] = None
+    index_ret: Num = None                  # the S&P 500 fund over the same days
+    yours_status: str = ""
+    yours_ret: Num = None
+    yours_reason: str = ""
+
+
+class SwingRecord(Model):
+    headline: str = ""
+    calls: int = 0
+    closed: int = 0
+    wins: int = 0
+    win_rate: Num = None
+    avg: Num = None
+    index_avg: Num = None
+    plan_label: str = ""
+    yours_label: str = ""
+    yours_closed: int = 0
+    yours_wins: int = 0
+    yours_avg: Num = None
+    recent: list[SwingCall] = Field(default_factory=list)
+
+
+class SwingStatus(Model):
+    """A leveraged holding measured against the tested quick-swing plan."""
+
+    trading_days: int = 0
+    limit: int = 10
+    bounced_on: Optional[date] = None
+    stop_hit: bool = False
+    too_big: bool = False
+    action: str = "hold"                   # hold | sell
+    text: str = ""
+
+
+Position.model_rebuild()

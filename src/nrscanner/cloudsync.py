@@ -6,7 +6,7 @@ Free hosts wipe their disk whenever the app sleeps or restarts. With these set o
     NRSCANNER_BACKUP_TOKEN    a fine-grained GitHub token with "Contents: Read and write" on that repository only
     NRSCANNER_BACKUP_BRANCH   optional, default "nrscanner-data"
 
-the app restores the track record, timing calls, watchlists and portfolio when it starts, saves whichever
+the app restores the track record, timing calls, paper swing trades, watchlists and portfolio when it starts, saves whichever
 changed every 30 seconds, and saves once more when the host stops it. The files live in data/ on that branch,
 which is kept apart from the code (the host only deploys main).
 """
@@ -33,7 +33,7 @@ from nrscanner.trust.ledger import default_home
 log = logging.getLogger("nrscanner.backup")
 
 API = "https://api.github.com"
-FILES = ("ledger.db", "timing.db", "watchlists.json", "portfolio.json")
+FILES = ("ledger.db", "timing.db", "swings.db", "watchlists.json", "portfolio.json")
 FOLDER = "data"
 INTERVAL = 30.0
 DEFAULT_BRANCH = "nrscanner-data"

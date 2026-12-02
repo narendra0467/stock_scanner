@@ -13,7 +13,7 @@ import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Optional, Sequence
 
 import numpy as np
@@ -22,6 +22,7 @@ import yfinance as yf
 
 from nrscanner.data.cache import DiskCache
 from nrscanner.fundkind import is_fund_name
+from nrscanner.fundkind import leverage as fund_leverage
 from nrscanner.datatypes import (
     CA_EXCHANGES,
     PRICE_COLUMNS,
@@ -54,8 +55,12 @@ TTL = {
     "monthly": 12 * HOUR,
     "universe": 1 * DAY,
     "screener": 1 * HOUR,
+    "daily_panel": 4 * DAY,          # daily bars for many symbols; also checked against the trading day
+    "funds2x": 14 * DAY,             # which 2x funds follow a stock
 }
 MONTHLY_CHUNK = 80                   # symbols per bulk download request
+DAILY_CHUNK = 60
+MARKET_ZONE = "America/New_York"
 
 US_SCREEN_EXCHANGES = ("NMS", "NYQ", "NGM", "NCM", "ASE")
 CA_SCREEN_EXCHANGES = ("TOR", "VAN", "CNQ", "NEO")
@@ -182,6 +187,35 @@ def repair_splits(prices: pd.DataFrame, splits: Optional[pd.Series]) -> pd.DataF
             frame.loc[earlier, column] = frame.loc[earlier, column] / ratio
         frame.loc[earlier, "Volume"] = frame.loc[earlier, "Volume"] * ratio
     return frame if frame is not None else prices
+
+
+def last_closed_session(now: Optional[datetime] = None) -> date:
+    """The latest weekday whose US trading session has finished (holidays are not known here: on a holiday
+    this names a day with no bar, which is harmless — the data simply ends one session earlier)."""
+    from zoneinfo import ZoneInfo
+    local = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo(MARKET_ZONE))
+    day = local.date()
+    if local.weekday() >= 5 or (local.hour, local.minute) < (16, 10):
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day
+
+
+def daily_frame(raw: Optional[pd.DataFrame], session: date) -> pd.DataFrame:
+    """Yahoo daily bars -> Open High Low Close Volume as float32, no bar after ``session``, no empty rows."""
+    columns = ["Open", "High", "Low", "Close", "Volume"]
+    if raw is None or len(raw) == 0 or "Close" not in raw.columns:
+        return pd.DataFrame(columns=columns)
+    frame = raw[[c for c in columns if c in raw.columns]].apply(pd.to_numeric, errors="coerce")
+    frame.index = _naive_index(frame.index).normalize()
+    frame = frame[frame["Close"].notna() & (frame["Close"] > 0)]
+    frame = frame[~frame.index.duplicated(keep="last")].sort_index()
+    frame = frame[frame.index <= pd.Timestamp(session)]
+    for column in columns:
+        if column not in frame.columns:
+            frame[column] = frame["Close"] if column != "Volume" else 0.0
+    return frame[columns].astype("float32")
 
 
 def monthly_series(raw: Optional[pd.DataFrame]) -> pd.Series:
@@ -436,6 +470,74 @@ class YahooProvider:
             if progress:
                 progress(done, len(unique))
         return out
+
+    def daily_many(self, symbols: Sequence[str], *, start: str = "2010-01-01", tag: str = "swing",
+                   progress: Optional[Callable[[int, int], None]] = None,
+                   now: Optional[datetime] = None) -> dict[str, pd.DataFrame]:
+        """Daily Open/High/Low/Close/Volume (adjusted for splits and dividends) for many symbols since
+        ``start``, up to the last COMPLETE trading day: a bar for a session still in progress is left out.
+        Kept together in one cache entry per ``tag`` and reused until a newer session has closed. Symbols
+        Yahoo has no prices for are left out. ``progress(done, total)`` is called after each batch."""
+        unique = list(dict.fromkeys(symbols))
+        session = last_closed_session(now)
+        key = f"daily_panel:{tag}:{start}"
+        hit = self.cache.get(key, TTL["daily_panel"]) if not self.refresh else None
+        have: dict[str, pd.DataFrame] = {}
+        if isinstance(hit, dict) and hit.get("session") == session.isoformat():
+            have = {s: f for s, f in hit.get("frames", {}).items() if s in unique}
+        missing = [s for s in unique if s not in have]
+        done = len(unique) - len(missing)
+        if progress:
+            progress(done, len(unique))
+        for at in range(0, len(missing), DAILY_CHUNK):
+            batch = missing[at:at + DAILY_CHUNK]
+            try:
+                raw = self._call(lambda: yf.download(batch, start=start, interval="1d", auto_adjust=True,
+                                                     group_by="ticker", threads=True, progress=False, actions=False))
+            except Exception as exc:  # noqa: BLE001 - one failed batch must not stop the rest
+                log.warning("bulk daily download failed (%s)", type(exc).__name__)
+                raw = None
+            for symbol in batch:
+                frame = None
+                if raw is not None and len(raw):
+                    if isinstance(raw.columns, pd.MultiIndex):
+                        if symbol in raw.columns.get_level_values(0):
+                            frame = raw[symbol]
+                    else:
+                        frame = raw
+                bars = daily_frame(frame, session)
+                if len(bars):
+                    have[symbol] = bars
+            done += len(batch)
+            if progress:
+                progress(done, len(unique))
+        if missing and have:
+            self.cache.set(key, {"session": session.isoformat(), "frames": have})
+        return have
+
+    def leveraged_funds(self, symbol: str) -> list[dict[str, str]]:
+        """US-listed funds that aim at 2x a stock's daily move: [{symbol, name}] (NVDA -> NVDL, NVDU ...)."""
+        ticker = symbol.upper().strip()
+        named = re.compile(rf"(?:\blong|\bultra)\s+{re.escape(ticker)}\b|\bdaily\s+{re.escape(ticker)}\s+bull\b", re.IGNORECASE)
+
+        def load() -> list[dict[str, str]]:
+            found: dict[str, str] = {}
+            for query in (f"2X Long {ticker}", f"{ticker} Bull 2X"):
+                quotes = yf.Search(query, max_results=12, news_count=0).quotes or []
+                for q in quotes:
+                    fund, name = str(q.get("symbol") or ""), str(q.get("longname") or q.get("shortname") or "")
+                    if not fund or fund == ticker or not re.fullmatch(r"[A-Z]{2,5}", fund):
+                        continue                         # US listings only (no .MX, no index symbols)
+                    if q.get("quoteType") not in ("ETF", "EQUITY") or not named.search(name):
+                        continue
+                    if fund_leverage(name) == 2.0:
+                        found.setdefault(fund, name)
+            return [{"symbol": fund, "name": name} for fund, name in sorted(found.items())]
+        try:
+            return list(self._cached("funds2x", ticker, load))
+        except Exception as exc:  # noqa: BLE001 - a failed lookup is "none found" for this scan
+            log.warning("2x fund lookup failed for %s (%s)", ticker, type(exc).__name__)
+            return []
 
     # ------------------------------------------------------------------------------ funds
     def fund_profile(self, symbol: str) -> dict[str, Any]:

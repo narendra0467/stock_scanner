@@ -31,6 +31,7 @@ from nrscanner import fmt
 from nrscanner.datatypes import finite
 from nrscanner.etf import SECTOR_NAMES, _is_fund, reset_cost
 from nrscanner.fundkind import is_leveraged, kind_label, leverage
+from nrscanner.swing.calls import swing_status
 from nrscanner.models import (
     CurrencyShare,
     Exposure,
@@ -644,6 +645,13 @@ def _alerts(held: list[Position], view: PortfolioView, daily_total: Callable[...
         alerts.append(PortfolioAlert(level="fail", symbol=p.symbol,
                                      title=f"{p.symbol} is a {p.kind_label or 'leveraged fund'}: built for day-trading, not for holding",
                                      detail=detail))
+        if p.leverage and p.leverage > 1:                   # a 2x or 3x bull fund: hold it against the tested swing plan
+            p.swing = swing_status(daily_total(p.symbol), p.leverage, p.first_bought, gain_pct=p.gain_pct,
+                                   weight=p.weight, symbol=p.symbol)
+            if p.swing and p.swing.action == "sell":
+                alerts.append(PortfolioAlert(level="warn", symbol=p.symbol,
+                                             title=f"{p.symbol}: the quick-swing plan would sell at the next open",
+                                             detail="Why: " + p.swing.text.split(" — ", 1)[-1]))
 
     for row in view.companies:
         if row.weight <= STOCK_LIMIT:

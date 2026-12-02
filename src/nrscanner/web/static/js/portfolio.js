@@ -114,6 +114,7 @@ function holdingsSection(v, go) {
       h("tbody", null, rows.map((p) => h("tr", null,
         h("td", null, symButton(p.symbol, go), " ", p.kind === "leveraged" ? tag(p.kind_label || "Leveraged ETF", "s-weak", true) : p.kind === "etf" ? tag("ETF") : null,
           h("span", { class: "why", text: p.error ? p.error : [p.name, p.sector].filter(Boolean).join(" · ") }),
+          p.swing ? h("span", { class: `why swingline ${p.swing.action === "sell" ? "s-mixed" : ""}`, text: p.swing.text }) : null,
           (p.notes || []).length ? h("span", { class: "why", style: { "font-style": "italic" }, text: p.notes[p.notes.length - 1] }) : null),
         h("td", { class: "n", text: isNum(p.shares) ? p.shares.toLocaleString("en-US", { maximumFractionDigits: 4 }) : DASH }),
         h("td", { class: "n", text: price(p.avg_cost, p.currency) }),

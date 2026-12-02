@@ -426,3 +426,13 @@ th.n .sorter { justify-content: flex-end; }
 th[aria-sort="ascending"] .sorter, th[aria-sort="descending"] .sorter { color: var(--ink); }
 th[aria-sort="ascending"] .arrow, th[aria-sort="descending"] .arrow { opacity: 1; color: var(--accent); }
 
+/* swings page */
+.setup { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+.setup p { margin: 0; line-height: 1.55; }
+.swingform { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: start; }
+form .check { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+td .why.swingline { margin-top: 3px; max-width: 46ch; white-space: normal; }
+td .why.swingline.s-mixed { color: var(--ci); }
+table.swings th:first-child, table.swings td:first-child { min-width: 190px; }
+.risebox > b { display: block; margin-bottom: 4px; }
+.risebox .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }

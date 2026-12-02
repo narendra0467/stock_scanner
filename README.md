@@ -92,6 +92,34 @@ lets you run the technical plan even for a stock that missed the 70-point gate.
 7. **Verdict** — a ranking and the pick. Only a company that clears the gate can be the pick; if none
    does, it says so.
 
+## Quick swings through 2x funds
+
+The **Swings** page is for short trades in US momentum stocks through funds that move twice the stock each
+day (NVDL for NVDA, TSLL for TSLA ...). It tests before it suggests:
+
+- **Momentum stocks today** — of the 450 largest US companies, the strongest fifth by six-month gain that
+  are still in an uptrend, each with its 2x fund when one exists (found by name on Yahoo; thinly traded
+  funds are marked).
+- **Dip setups** — the one entry that had an edge in the test: a momentum stock that has just fallen
+  sharply for two or three days. The tested plan buys the 2x fund at the next open, sells at the open after
+  the stock first closes back above its 5-day average (or after 10 trading days), with a 20% safety stop and
+  no more than 10% of your money. Setups that would be held through an earnings report are flagged.
+- **Does any of this work?** — every plan on every past setup since 2010, as a 2x position after costs,
+  beside the same plan entered on a random momentum day, and what a small account taking the trades would
+  have made against simply holding the S&P 500. Buying new highs and tight 3–5% stops lose money in this
+  test; the dip plan has an edge per trade but has not beaten the index.
+- **Test your own exit plan** — any profit target, stop-loss and day limit, on every past dip or on one
+  stock, beside the tested plan.
+- **Paper trades** — every dip setup with a 2x fund is written down on the day (`~/.nrscanner/swings.db`),
+  bought on paper at the next open and graded with the fund's real prices, against the S&P 500 over the
+  same days and against your own plan.
+- **Portfolio** — a 2x or 3x fund you hold is measured against the same plan: days held, whether it has
+  bounced, whether it is past the safety stop or too large a share of your money.
+
+Each stock's 2x fund is simulated from the stock's own daily prices (most single-stock 2x funds are only a
+few years old), with costs set to match real funds. The stock list is today's large companies, which all
+survived, so every figure is better than a person would have got at the time. Earnings days are not tested.
+
 ## How the scanner checks itself
 
 A score is only worth acting on if the numbers under it are right, the answer would not flip on a small

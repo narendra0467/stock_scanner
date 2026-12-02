@@ -5,6 +5,7 @@ import { buildChart } from "./chart.js";
 import { etfView, moodCard } from "./funds.js";
 import { listsView, ownershipCard, scansView, screenerView, timingCard, timingRecordSection, watchButton } from "./timing.js";
 import { portfolioButton, portfolioView } from "./portfolio.js";
+import { swingsView } from "./swings.js";
 
 const main = document.getElementById("main");
 const STAGES = [["resolve", "Resolve the ticker"], ["data", "Load financials and prices"], ["peers", "Find competitors"],
@@ -36,6 +37,7 @@ function route() {
   else if (location.hash === "#/track") { cancelScan(); showTrackRecord(); }
   else if (location.hash === "#/mood") { cancelScan(); showMood(); }
   else if (location.hash === "#/scans") { cancelScan(); showScans(); }
+  else if (location.hash === "#/swings") { cancelScan(); showSwings(); }
   else if (location.hash === "#/screener") { cancelScan(); showScreener(); }
   else if (location.hash === "#/lists") { cancelScan(); showLists(); }
   else if (location.hash.startsWith("#/portfolio")) { cancelScan(); showPortfolio(); }
@@ -171,6 +173,46 @@ async function showScans(force = false) {
   scanPoll = setTimeout(() => { if (location.hash === "#/scans") showScans(); }, 1500);
 }
 
+let swingPoll = null;
+async function showSwings(force = false) {
+  current = null;
+  clearTimeout(swingPoll);
+  document.title = "Quick swings — NR Stock Scanner";
+  let job = null;
+  try { const r = await fetch("/api/swings", { method: force ? "POST" : "GET" }); job = r.ok ? await r.json() : null; } catch { job = null; }
+  if (location.hash !== "#/swings") return;
+  if (!job) { showError({ code: "offline", message: "The scanner is not reachable. Is it still running?", suggestions: [] }, ""); return; }
+  if (job.result && (job.state === "ready" || job.state === "running")) {
+    const nodes = swingsView(job.result, { go, rerun: () => showSwings(true) });
+    if (job.state === "running") {
+      const note = h("div", { class: "notice s-none", "aria-live": "polite", text: `Refreshing in the background: ${job.label} (${Math.round(job.pct)}%)` });
+      nodes.splice(1, 0, note);
+      const poll = async () => {
+        if (location.hash !== "#/swings") return;
+        let next = null;
+        try { const r = await fetch("/api/swings"); next = r.ok ? await r.json() : null; } catch { next = null; }
+        if (location.hash !== "#/swings") return;
+        if (next && next.state === "running") { note.textContent = `Refreshing in the background: ${next.label} (${Math.round(next.pct)}%)`; swingPoll = setTimeout(poll, 3000); }
+        else showSwings();
+      };
+      swingPoll = setTimeout(poll, 3000);
+    }
+    setView(h("div", { class: "simple wide" }, ...nodes));
+    return;
+  }
+  if (job.state === "failed") {
+    setView(h("section", { class: "errorbox card s-weak" }, h("h1", { text: "The swing scan failed" }), h("p", { text: text(job.error) }),
+      h("div", null, h("button", { type: "button", class: "btn", text: "Try again", on: { click: () => showSwings(true) } }))));
+    return;
+  }
+  const fill = h("i", { style: { width: `${Math.max(2, job.pct || 0)}%` } });
+  setView(h("section", { class: "progress card" }, h("h1", { text: "Scanning for quick swings" }),
+    h("p", { class: "muted", text: "Daily prices for the 450 largest US companies: which are momentum stocks, which have a 2x fund, and how each exit plan did on every past setup. A minute or two the first time each trading day." }),
+    h("div", { class: "meter", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(job.pct || 0)), "aria-label": "Swing scan progress" }, fill),
+    h("p", { class: "muted", "aria-live": "polite", text: text(job.label || "Starting…") })));
+  swingPoll = setTimeout(() => { if (location.hash === "#/swings") showSwings(); }, 1500);
+}
+
 async function showScreener() {
   current = null;
   document.title = "Screener — NR Stock Scanner";
@@ -230,6 +272,7 @@ function showLanding() {
       h("div", { class: "chips", role: "group", "aria-label": "Example ETFs" }, ETF_EXAMPLES.map((sym) => h("button", { type: "button", class: "chip", text: sym, on: { click: () => go(sym) } })))),
     h("div", { class: "tools" }, [["#/scans", "Timing scans", "Which large companies are at the low of their price swing, or entering a seasonal window — and an honest test of whether that has ever helped."],
       ["#/screener", "Screener", "Filter every US or Canadian company by profit, growth, price, debt and dividends."],
+      ["#/swings", "Quick swings", "US momentum stocks through 2x funds: the one setup that has had an edge, a tester for your own profit target and stop-loss, and paper trades that keep score."],
       ["#/lists", "Watchlists", "Your companies and funds in one place, with their cycle, season and insider buying."],
       ["#/portfolio", "Portfolio", "What you own: one company or industry carrying too much, what your funds really hold, a bad year's cost, and you against the S&P 500."]]
       .map(([href, title, body]) => h("a", { class: "tool", href }, h("b", { text: title }), h("span", { text: body })))),
@@ -771,13 +814,21 @@ function ladderBlock(plan) {
 
 function planCard(plan) {
   const ccy = plan.currency;
+  const r = plan.if_rises;
+  const riseBlock = r ? h("div", { class: "notice s-good risebox" }, h("b", { text: "If the price goes up instead of dipping" }), h("span", { text: text(r.text) }),
+    h("div", { class: "levels", style: { "margin-top": "10px" } },
+      h("div", { class: "lvl entry" }, h("div", { class: "k", text: "Close above" }), h("div", { class: "v", text: price(r.trigger, ccy) }), h("div", { class: "d", text: `${pct(r.trigger_pct, 1, true)} vs last` })),
+      h("div", { class: "lvl entry" }, h("div", { class: "k", text: "Then buy near" }), h("div", { class: "v", text: price(r.entry, ccy) }), isNum(r.shares) ? h("div", { class: "d", text: `${r.shares.toLocaleString("en-US")} shares` }) : null),
+      h("div", { class: "lvl stop" }, h("div", { class: "k", text: "Stop-loss" }), h("div", { class: "v", text: price(r.stop, ccy) }), h("div", { class: "d", text: `${pct(r.stop_pct, 1)} risk per share` })),
+      h("div", { class: "lvl tp" }, h("div", { class: "k", text: "First target" }), h("div", { class: "v", text: price(r.tp1, ccy) }), isNum(r.reward_risk) ? h("div", { class: "d", text: `${num(r.reward_risk, 1)}R` }) : null)),
+    h("p", { class: "small muted", style: { "margin-top": "8px" }, text: text(r.why) })) : null;
   const list = (title, items) => ((items || []).length ? h("div", null, h("h4", { class: "small", style: { "margin-bottom": "4px" }, text: title }), h("ul", { class: "bullets small" }, items.map((x) => h("li", { text: x })))) : null);
   if (!plan.has_entry) {
     return h("div", { class: "plan wait s-mixed" },
       h("div", { class: "spread" }, h("div", { class: "action", text: text(plan.action_label) }), tag(text(plan.setup_label), "s-mixed", true)),
       h("p", { class: "small muted", text: plan.ladder ? "No order is justified yet. This is what has to happen first:" : "No entry, stop or targets are shown because none is justified yet. This is what has to happen first:" }),
       list("Triggers", plan.triggers), list("Why", plan.rationale), list("If it triggers", plan.management), list("Warnings", plan.warnings),
-      ladderBlock(plan));
+      ladderBlock(plan), riseBlock);
   }
   const p = plan.position;
   return h("div", { class: "plan" },
@@ -801,6 +852,7 @@ function planCard(plan) {
           fact("Share of account", pct(p.position_pct, 1)), fact("Money at risk", money(p.risk_amount, ccy))),
         h("div", { class: "small muted", text: `Account ${money(p.account_size, ccy)}, ${pct(p.risk_pct, 2)} risk per trade${p.capped_by ? `; limited by ${p.capped_by}` : ""}.` }),
         (p.notes || []).map((n) => h("div", { class: "small muted", text: n }))) : null),
+    riseBlock,
     h("div", { class: "grid-2" }, h("div", { class: "stack", style: { gap: "10px" } }, list("Why this plan", plan.rationale), list("Managing the trade", plan.management)),
       h("div", { class: "stack", style: { gap: "10px" } }, list("What cancels it", plan.invalidation), list("Warnings", plan.warnings))),
     (plan.evidence || []).length ? h("div", { class: "notice" }, h("b", { text: "How reliable is a plan like this? " }), plan.evidence.join(" ")) : null);

@@ -20,6 +20,11 @@
     DELETE /api/portfolio/trades/{id}     -> PortfolioFile
     POST /api/portfolio/base              {base: "CAD" | "USD"} -> PortfolioFile
     GET /api/quote?symbol=                name, price, currency and kind of one symbol (Quote)
+    GET /api/swings                       US momentum stocks with a 2x fund, dip setups, tested exit plans
+                                          (ScanJob holding a SwingScan; starts a scan when a session has closed since)
+    POST /api/swings                      run the swing scan again now
+    GET /api/swings/plan?target=&stop=&days=&bounce=&symbol=   an exit plan (percent) on every past dip (SwingPlanTest)
+    GET /api/swings/record?mine=&target=&stop=&days=&bounce=   paper trades, graded (SwingRecord)
 
 An ETF query (e.g. VFV.TO) answers /api/scan with an EtfReport (``"kind": "etf"``) instead of a ScanResult.
     GET /                                 the dashboard (web/static)
@@ -47,7 +52,8 @@ from nrscanner.data import DiskCache, YahooProvider
 from nrscanner.errors import ScanFailure
 from nrscanner.market_mood import load_mood
 from nrscanner.portfolio import PortfolioStore, build_portfolio, quote
-from nrscanner.models import MarketMood, ScanError, ScanResult, ScanSettings, TimingRecord, TrackRecord
+from nrscanner.models import MarketMood, ScanError, ScanResult, ScanSettings, SwingRecord, TimingRecord, TrackRecord
+from nrscanner.swing.calls import SwingLedger, review_swings
 from nrscanner.timing.calls import TimingLedger, review_timing
 from nrscanner.trust import Ledger, review
 from nrscanner.watchlist import WatchStore, build_view
@@ -59,6 +65,8 @@ TRACK_TTL_SECONDS = 600.0
 MOOD_TTL_SECONDS = 600.0
 TIMING_SCAN_KEY = "timing:scan:latest"
 TIMING_SCAN_TTL = 7 * 86400.0           # a saved scan is shown (and refreshed) for up to a week
+SWING_SCAN_KEY = "swing:scan:latest"
+MAX_PLAN_TESTS = 48
 MAX_CACHED_RESULTS = 32
 SCORE_BATCH = 6                         # companies scored together (one market backdrop per batch)
 SYMBOL_RE = re.compile(r"^[A-Z0-9^][A-Z0-9.\-=^]{0,14}$")
@@ -122,7 +130,7 @@ def _error(code: str, message: str, status: int) -> Response:
 def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger] = None,
                timing_ledger: Optional[TimingLedger] = None, watch: Optional[WatchStore] = None,
                portfolio: Optional[PortfolioStore] = None, access_code: Optional[str] = None,
-               backup: Any = None) -> FastAPI:
+               backup: Any = None, swing_ledger: Optional[SwingLedger] = None) -> FastAPI:
     """``ledger`` is the track record and ``timing_ledger`` the record of timing calls. The real app (no provider
     given) keeps both in the user's home folder; an app built around a stand-in provider records nothing unless
     they are passed. ``access_code`` asks every other device for that passcode (see nrscanner.access);
@@ -133,6 +141,7 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
         try:
             ledger = ledger or Ledger()
             timing_ledger = timing_ledger or TimingLedger()
+            swing_ledger = swing_ledger or SwingLedger()
         except Exception:  # noqa: BLE001 - an unwritable home folder must not stop the dashboard
             log.exception("track-record ledger unavailable")
     watch = watch or WatchStore()
@@ -320,6 +329,123 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
             except Exception as exc:  # noqa: BLE001
                 log.exception("timing record failed")
                 return _error("internal", f"The timing record could not be built ({type(exc).__name__}).", 500)
+        return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    # ------------------------------------------------------------------------------ swings (2x funds on momentum stocks)
+    swing: dict[str, Any] = {"state": "idle", "pct": 0.0, "label": "", "started_at": None, "error": None, "result": None,
+                             "as_of": "", "data": None}
+    swing_lock = threading.Lock()
+    swing_data_lock = threading.Lock()
+    plan_tests: dict[tuple, str] = {}
+
+    def record_swings(payload: str) -> None:
+        if swing_ledger is None:
+            return
+        try:
+            from nrscanner.models import SwingScan
+            swing_ledger.record(SwingScan.model_validate_json(payload))
+        except Exception:  # noqa: BLE001 - the record must not cost the user the scan
+            log.exception("swing ledger failed")
+
+    def start_swing_scan() -> None:
+        from nrscanner.swing.scan import run_swing_scan
+        with swing_lock:
+            if swing["state"] == "running":
+                return
+            swing.update(state="running", pct=0.0, label="Starting…", error=None, started_at=time.strftime("%Y-%m-%dT%H:%M:%S"))
+
+        def progress(label: str, pct: float) -> None:
+            swing.update(label=label, pct=round(min(max(pct, swing["pct"]), 100.0), 1))
+
+        def work() -> None:
+            try:
+                found, data = run_swing_scan(provider, progress=progress)
+                payload = found.model_dump_json()
+                cache = getattr(provider, "cache", None)
+                if cache is not None:
+                    cache.set(SWING_SCAN_KEY, payload)
+                record_swings(payload)
+                plan_tests.clear()
+                swing.update(state="ready", result=payload, as_of=found.as_of, data=data, pct=100.0, label="Done")
+            except Exception as exc:  # noqa: BLE001
+                log.exception("swing scan failed")
+                swing.update(state="failed", error=f"The swing scan failed ({type(exc).__name__}: {exc}).")
+
+        threading.Thread(target=work, name="swing-scan", daemon=True).start()
+
+    def swing_body() -> str:
+        head = {k: swing[k] for k in ("state", "pct", "label", "started_at", "error")}
+        if swing["result"] and head["state"] != "running":
+            head["state"] = "ready"
+        return json.dumps(head)[:-1] + ', "result": ' + (swing["result"] or "null") + "}"
+
+    @app.get("/api/swings")
+    def swings_status() -> Response:
+        """The latest swing scan; starts a new one when a trading session has closed since it was made."""
+        from nrscanner.swing.scan import is_stale
+        if swing["result"] is None:
+            cache = getattr(provider, "cache", None)
+            saved = cache.get(SWING_SCAN_KEY, TIMING_SCAN_TTL) if cache is not None else None
+            if isinstance(saved, str):
+                try:
+                    swing.update(result=saved, as_of=json.loads(saved).get("as_of", ""))
+                    record_swings(saved)
+                except ValueError:
+                    swing.update(result=None, as_of="")
+        if (swing["result"] is None or is_stale(swing["as_of"])) and swing["state"] not in ("running", "failed"):
+            start_swing_scan()
+        return Response(content=swing_body(), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    @app.post("/api/swings")
+    def swings_run() -> Response:
+        start_swing_scan()
+        return Response(content=swing_body(), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    def swing_plan(target: float, stop: float, days: int, bounce: bool) -> Any:
+        from nrscanner.swing.core import clean_plan
+        return clean_plan(target / 100.0, stop / 100.0, days, bounce)
+
+    @app.get("/api/swings/plan")
+    def swings_plan(target: float = Query(0.0, ge=0, le=500), stop: float = Query(0.0, ge=0, le=95),
+                    days: int = Query(10, ge=1, le=60), bounce: bool = False,
+                    symbol: str = Query("", max_length=12)) -> Response:
+        """An exit plan (target and stop in percent of the buy price) on every past dip, beside the tested plan."""
+        from nrscanner.swing.scan import load_data, test_plan
+        plan = swing_plan(target, stop, days, bounce)
+        ticker = symbol.strip().upper()
+        if ticker and not SYMBOL_RE.match(ticker):
+            return _error("bad_request", "That does not look like a ticker.", 422)
+        key = (swing["as_of"], plan, ticker)
+        if key in plan_tests:
+            return Response(content=plan_tests[key], media_type="application/json", headers={"Cache-Control": "no-store"})
+        if swing["data"] is None and swing["state"] == "running":
+            return _error("busy", "The swing scan is still loading prices. Try again when it has finished.", 409)
+        try:
+            with swing_data_lock:
+                if swing["data"] is None:               # after a restart: rebuild from the cached prices
+                    swing["data"] = load_data(provider)
+                body = test_plan(swing["data"], plan, ticker or None).model_dump_json()
+        except Exception as exc:  # noqa: BLE001
+            log.exception("swing plan test failed")
+            return _error("internal", f"The plan could not be tested ({type(exc).__name__}: {exc}).", 500)
+        if len(plan_tests) >= MAX_PLAN_TESTS:
+            plan_tests.pop(next(iter(plan_tests)))
+        plan_tests[key] = body
+        return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    @app.get("/api/swings/record")
+    def swings_record(mine: bool = False, target: float = Query(0.0, ge=0, le=500), stop: float = Query(0.0, ge=0, le=95),
+                      days: int = Query(10, ge=1, le=60), bounce: bool = False) -> Response:
+        """Paper trades graded by the tested plan and, with ``mine``, by a plan of your own."""
+        if swing_ledger is None:
+            body = SwingRecord(headline="Paper trades are switched off for this session.").model_dump_json()
+        else:
+            try:
+                yours = swing_plan(target, stop, days, bounce) if mine else None
+                body = review_swings(swing_ledger, provider.bars, yours=yours).model_dump_json()
+            except Exception as exc:  # noqa: BLE001
+                log.exception("swing record failed")
+                return _error("internal", f"The paper trades could not be graded ({type(exc).__name__}).", 500)
         return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
 
     # ------------------------------------------------------------------------------ screener

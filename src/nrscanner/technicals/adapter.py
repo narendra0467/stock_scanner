@@ -31,6 +31,7 @@ from nrscanner.models import (
     Pillar,
     PositionSizing,
     PriceLadder,
+    RisePlan,
     RiskReport,
     ScanSettings,
     Target,
@@ -152,8 +153,11 @@ def plain_trigger(trigger: dict, money) -> str:
         return (f"The share price closes back above its 200-day average (about {at}). That is its average price over "
                 "roughly the last ten months; getting back above it suggests the long fall is over.")
     if kind == "reclaim":
-        return (f"The share price closes back above its 50-day average (about {at}), its average price over roughly "
-                "the last ten weeks. That would be a first sign of recovery.")
+        return (f"The share price closes back above its 50-day average (about {at} today), its average price over "
+                "roughly the last ten weeks. That would be a first sign of recovery. This is the signal to watch if the "
+                "share starts rising from here: the average moves, and comes down a little every day the share stays "
+                "below it, so the price to beat gets nearer. In a test on 150 large US companies (2020–2025) the share "
+                "got back above this line within a year almost every time, typically in about two weeks.")
     if kind == "capitulation":
         return f"A sharp drop to around {at}, where buyers have stepped in before, followed by a clear bounce."
     if kind == "close_above":
@@ -396,6 +400,34 @@ def _used(result: TechResult, role: str) -> Optional[dict[str, Any]]:
     return next((u for u in result.plan.levels_used if u.get("role") == role), None)
 
 
+RISE_WHY = ("Why there is a second way in: an order that only waits for a dip is never filled in the shares that keep "
+            "rising. In a test on 150 large US companies over 2020–2025, the dip price was not reached within a year "
+            "in about one plan in four, and those shares were typically a third higher by then. Waiting for the dip or "
+            "for this close, whichever came first, did about as well as buying straight away and never ended with "
+            "nothing bought.")
+
+
+def _rise(result: TechResult, currency: str) -> Optional[RisePlan]:
+    """The core's "if it rises instead" entry as a plain model (None when the core offers none)."""
+    rise = getattr(result.plan, "rise", None)
+    if rise is None or not rise.entry or not rise.stop:
+        return None
+    trigger = next((t.get("price") for t in rise.triggers if t.get("kind") == "close_above"), None) or rise.entry
+    basis = next((str(t.get("text")) for t in rise.triggers if t.get("kind") == "close_above"), "")
+    money = lambda value: fmt.price(value, currency)           # noqa: E731
+    gap = trigger / result.close - 1.0
+    text = (f"If the price rises instead of dipping: buy after it closes a day above {money(trigger)} "
+            f"({fmt.pct(gap, 1)} above today's {money(result.close)}), at about {money(rise.entry)}. "
+            f"Stop {money(rise.stop)}, {fmt.pct(rise.risk_pct, 1)} below that buy. First target {money(rise.tp1)}"
+            + (f", {rise.rr1:.1f} times the risk." if rise.rr1 is not None else "."))
+    if rise.shares:
+        text += f" Size for your settings: {int(rise.shares):,} shares (about {money(rise.shares * rise.entry)})."
+    text += " Whichever comes first, the dip or this close, is the one to act on; then cancel the other."
+    return RisePlan(trigger=trigger, trigger_pct=gap, basis=basis, entry=rise.entry, stop=rise.stop, stop_pct=rise.risk_pct,
+                    tp1=rise.tp1, tp2=rise.tp2, reward_risk=rise.rr1, shares=int(rise.shares) if rise.shares else None,
+                    position_value=rise.shares * rise.entry if rise.shares else None, text=text, why=RISE_WHY)
+
+
 def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extra_notes: list[str]) -> TradePlan:
     core = result.plan
     currency = company.profile.currency
@@ -411,6 +443,7 @@ def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extr
     rationale = list(core.reasoning) + [t for t in flags_text if t not in warnings
                                         and not ("risk-off" in t and "risk-off" in said)]
     plain_triggers = [plain_trigger(t, price_text) for t in core.triggers if t.get("text")]
+    rise = _rise(result, currency)
 
     atr = finite(result.cls.features.get("atr"))
     if core.entry_type == "limit_pullback" and core.entry and core.stop and atr and atr > 0 \
@@ -420,7 +453,9 @@ def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extr
         zone = f"{price_text(core.buy_zone_low)} – {price_text(core.buy_zone_high)}"
         ladder = "/".join(price_text(v) for v in (core.tp1, core.tp2, core.tp3) if v)
         return TradePlan(
-            action="wait", action_label="Wait for a pullback — nothing to buy at today's price", setup=core.setup,
+            action="wait", action_label=("Two ways in: a dip to the buy zone, or a close above "
+                                         f"{price_text(rise.trigger)}" if rise else
+                                         "Wait for a pullback — nothing to buy at today's price"), setup=core.setup,
             setup_label=setup_label, has_entry=False, currency=currency, last_price=result.close,
             rationale=[f"The nearest solid support is {fmt.pct(gap, 1)} below today's price, at {zone}. Buying up here "
                        "would put the stop too far away for the reward on offer.", evidence.FAR_PULLBACK] + rationale + extra_notes,
@@ -430,7 +465,7 @@ def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extr
                             "If it gets there, run the scan again."],
             management=[f"If the price does reach that zone, the plan would be to buy near {price_text(core.entry)} with a stop at "
                         f"{price_text(core.stop)} and targets {ladder}. Re-run the scan first: levels move."],
-            warnings=warnings,
+            warnings=warnings, if_rises=rise,
             ladder=price_ladder(core, "pending", f"Not an order yet: the buy zone is {fmt.pct(gap, 1)} below today's price. "
                                                  "These prices apply only if the share falls that far."))
 
@@ -456,7 +491,7 @@ def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extr
                          has_entry=False, currency=currency, last_price=result.close, rationale=rationale + extra_notes,
                          triggers=triggers, invalidation=list(core.invalidation), management=management,
                          warnings=warnings, triggers_plain=plain_triggers, wait_plain=PLAIN_WAIT.get(core.wait_reason or ""),
-                         ladder=ladder_model)
+                         ladder=ladder_model, if_rises=rise)
 
     risk = core.entry - core.stop
     targets: list[Target] = []
@@ -512,7 +547,7 @@ def _plan(result: TechResult, company: CompanyData, settings: ScanSettings, extr
         stop_basis=stop_basis, targets=targets, reward_risk=core.rr2 if core.rr2 is not None else core.rr1,
         position=position, horizon=horizon, rationale=rationale, triggers=[str(t.get("text")) for t in core.triggers if t.get("text")],
         invalidation=list(core.invalidation), management=list(core.management), warnings=warnings,
-        triggers_plain=plain_triggers, ladder=price_ladder(core, "live"),
+        triggers_plain=plain_triggers, ladder=price_ladder(core, "live"), if_rises=rise,
         evidence=list({"buy_limit_pullback": evidence.NEAR_PULLBACK, "buy_stop_breakout": evidence.BREAKOUT}.get(action, evidence.MARKET)))
 
 
