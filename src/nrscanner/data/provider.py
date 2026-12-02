@@ -72,6 +72,18 @@ _PREF_NAME_RE = re.compile(r"\bPREF(ERRED)?\b|\bPFD\b|\bPRF\b", re.IGNORECASE)
 _NON_COMMON_SYMBOL_RE = re.compile(r"-(P[A-Z]{1,3}|PF[A-Z]|WT[A-Z]?|RT|DB[A-Z]?|NT[A-Z]?|IR)\.(TO|V|CN|NE)$")
 
 
+REFUSAL_CANARY = "AAPL"             # a company Yahoo always has: no profile for it means no profiles at all
+REFUSED_MESSAGE = ("Yahoo Finance is refusing to give this server company details, although it still answers "
+                   "searches. Yahoo does this to many cloud hosting services; the scanner on your own computer "
+                   "is not affected. Open /api/yahoo-check to see exactly what Yahoo allows here.")
+
+
+def company_data_refused(provider: Any) -> bool:
+    """``provider.company_data_refused()`` for any provider; stand-ins without the check are never refused."""
+    check = getattr(provider, "company_data_refused", None)
+    return bool(check()) if callable(check) else False
+
+
 class DataError(Exception):
     """A dataset could not be fetched."""
 
@@ -328,6 +340,7 @@ class YahooProvider:
         self.retries = retries
         self.refresh = refresh               # True = ignore cached entries (still writes new ones)
         self.request_count = 0               # uncached loader invocations, for diagnostics
+        self._refused: tuple[float, bool] = (0.0, False)     # when Yahoo was last asked, and its answer
 
     # ------------------------------------------------------------------------------ plumbing
     def _call(self, loader: Callable[[], Any]) -> Any:
@@ -383,6 +396,23 @@ class YahooProvider:
                 raise SymbolNotFound(symbol)
             return _json_safe(raw)
         return fix_quote_type(self._cached("info", symbol, load))
+
+    def company_data_refused(self) -> bool:
+        """True when Yahoo will not give this computer any company's profile — its answer to many cloud
+        hosts, which can still search and read prices. A lookup that found nothing asks this before it
+        blames the symbol. Yahoo is asked at most once every five minutes."""
+        asked, refused = self._refused
+        if time.time() - asked < 5 * MINUTE:
+            return refused
+        try:
+            raw = self.ticker(REFUSAL_CANARY).info
+            refused = not (isinstance(raw, dict) and raw.get("quoteType") and finite(raw.get("regularMarketPrice")))
+        except Exception:  # noqa: BLE001
+            refused = True
+        self._refused = (time.time(), refused)
+        if refused:
+            log.warning("Yahoo Finance is refusing company details to this computer (asked for %s)", REFUSAL_CANARY)
+        return refused
 
     def try_info(self, symbol: str) -> Optional[dict[str, Any]]:
         """``info`` or None (never raises) — for vetting many candidate symbols."""

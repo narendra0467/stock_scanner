@@ -16,7 +16,7 @@ from typing import Any, Optional
 import yfinance as yf
 
 from nrscanner import fmt
-from nrscanner.data.provider import normalise_screen_quotes
+from nrscanner.data.provider import REFUSED_MESSAGE, company_data_refused, normalise_screen_quotes
 from nrscanner.models import ScreenerSpec, ScreenFilter, ScreenPreset, ScreenResult, ScreenRow
 from nrscanner.rank import cached_score
 
@@ -129,6 +129,8 @@ def run_screen(provider: Any, values: dict[str, float], *, region: str = "us", s
             quotes, total = provider.screen_query(region, query, size=PAGE, offset=max(offset, 0), sort_field=sort,
                                                   sort_asc=sort in ASCENDING)
     except Exception as exc:  # noqa: BLE001
+        if company_data_refused(provider):
+            return ScreenResult(error=f"The screener cannot run here. {REFUSED_MESSAGE}")
         return ScreenResult(error=f"Yahoo Finance's screener did not answer ({type(exc).__name__}). Try again shortly.")
     frame = normalise_screen_quotes(quotes)
     order = {q.get("symbol"): i for i, q in enumerate(quotes)}

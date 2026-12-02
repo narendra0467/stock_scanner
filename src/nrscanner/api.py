@@ -1,6 +1,7 @@
 """HTTP API + static dashboard.
 
     GET /api/health
+    GET /api/yahoo-check                  what Yahoo Finance allows from this computer, in plain words
     GET /api/search?q=...                 autocomplete (SymbolSuggestion[])
     GET /api/scan?q=...                   full scan (ScanResult | ScanError)
     GET /api/scan/stream?q=...            same scan as Server-Sent Events with progress
@@ -691,6 +692,13 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/api/yahoo-check")
+    def yahoo_check(fresh: bool = False) -> Response:
+        """What Yahoo Finance allows from the computer this runs on, in plain words."""
+        from nrscanner.data import yahoocheck
+        body = json.dumps(yahoocheck.run(fresh=fresh), indent=2, ensure_ascii=False)
+        return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
 
     @app.get("/api/backup")
     def backup_status() -> Response:

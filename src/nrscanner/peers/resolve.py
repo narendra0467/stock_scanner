@@ -20,7 +20,8 @@ import re
 from typing import Any, Optional
 
 from nrscanner.fundkind import is_leveraged, kind_label, leverage
-from nrscanner.data.provider import YahooProvider, looks_like_cdr, looks_like_preferred
+from nrscanner.data.provider import (REFUSED_MESSAGE, YahooProvider, company_data_refused, looks_like_cdr,
+                                     looks_like_preferred)
 from nrscanner.errors import ScanFailure
 from nrscanner.models import Resolution, SymbolSuggestion
 from nrscanner.peers import config as C
@@ -270,6 +271,8 @@ def resolve_query(query: str, provider: YahooProvider) -> Resolution:
     except Exception as exc:  # noqa: BLE001
         raise ScanFailure("data_unavailable", f"Could not reach Yahoo Finance to look up “{text}” "
                           f"({type(exc).__name__}).", text) from exc
+    if company_data_refused(provider):                      # nothing was wrong with what was typed
+        raise ScanFailure("data_unavailable", f"“{text}” could not be scanned. {REFUSED_MESSAGE}", text, hits)
     foreign = [r for r in raw_hits if r.get("quote_type") == "EQUITY"]
     if foreign:
         first = foreign[0]

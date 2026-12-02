@@ -251,7 +251,79 @@ def test_hosted_start_with_backup_saves_once_more_when_stopped(tmp_path, monkeyp
             (home / "portfolio.json").write_text('{"base": "CAD", "trades": []}')
 
     monkeypatch.setattr("uvicorn.run", run)
+    monkeypatch.setattr("nrscanner.data.yahoocheck.report_to_log_soon", lambda: seen.update(yahoo_check=True))
     assert cli._serve("0.0.0.0", 10000, False) == 0
+    assert seen["yahoo_check"]                                              # a host's log says what Yahoo allows there
     assert seen["host"] == "0.0.0.0" and seen["port"] == 10000 and seen["proxy_headers"] is True
     assert "data/portfolio.json" in github.files                            # saved on the way down
     assert "passcode 12345678" not in capsys.readouterr().out               # a host's log is not the place for it
+
+
+# ------------------------------------------------------------------------------------------ Yahoo refusing a cloud host
+def test_yahoo_check_says_in_plain_words_what_is_refused():
+    from nrscanner.data import yahoocheck
+
+    def fail():
+        raise RuntimeError("HTTP 429 Too Many Requests")
+
+    open_only = {name: (lambda: "fine") if name in ("search", "prices", "statements") else fail
+                 for name in yahoocheck.PROBES}
+    result = yahoocheck.run(probes=open_only)
+    assert result["state"] == "refused" and "refuses company details" in result["summary"]
+    assert [c["check"] for c in result["checks"] if not c["ok"]] == ["token", "profile", "screener", "options"]
+    assert "429" in next(c["detail"] for c in result["checks"] if c["check"] == "token")
+
+    assert yahoocheck.run(probes={name: (lambda: "fine") for name in yahoocheck.PROBES})["state"] == "ok"
+    assert yahoocheck.run(probes={name: fail for name in yahoocheck.PROBES})["state"] == "unreachable"
+
+
+def test_yahoo_check_is_behind_the_passcode(tmp_path, monkeypatch):
+    from nrscanner.data import yahoocheck
+    monkeypatch.setattr(yahoocheck, "run", lambda fresh=False: {"state": "ok", "summary": "fine", "checks": []})
+    client = _client(tmp_path)
+    assert client.get("/api/yahoo-check").status_code == 401
+    assert client.post("/login", data={"passcode": "12345678"}).status_code == 303
+    assert client.get("/api/yahoo-check").json()["state"] == "ok"
+
+
+class _RefusedYahoo:
+    """Yahoo as a refused cloud host sees it: searches answer, no company profile ever does."""
+
+    def __init__(self, refused=True):
+        self.refused = refused
+
+    def infos(self, symbols):
+        return {symbol: None for symbol in symbols}
+
+    def try_info(self, symbol):
+        return None
+
+    def search(self, text, limit=10):
+        return [{"symbol": "AMD", "exchange": "NMS", "quote_type": "EQUITY", "name": "Advanced Micro Devices, Inc.",
+                 "short_name": "Advanced Micro Devices, Inc.", "score": 1.0}]
+
+    def company_data_refused(self):
+        return self.refused
+
+    def screen_query(self, *args, **kwargs):
+        raise RuntimeError("HTTP Error 401")
+
+
+def test_a_refused_host_is_not_blamed_on_the_ticker():
+    from nrscanner.errors import ScanFailure
+    from nrscanner.peers.resolve import resolve_query
+
+    with pytest.raises(ScanFailure) as refused:
+        resolve_query("AMD", _RefusedYahoo())
+    assert refused.value.code == "data_unavailable" and "refusing" in refused.value.message
+    assert "not listed" not in refused.value.message and refused.value.suggestions[0].symbol == "AMD"
+
+    with pytest.raises(ScanFailure) as unknown:                # Yahoo is fine: the old, specific answer stands
+        resolve_query("AMD", _RefusedYahoo(refused=False))
+    assert unknown.value.code == "unsupported_market"
+
+
+def test_a_refused_host_says_so_on_the_screener():
+    from nrscanner import screener
+    assert "refusing" in screener.run_screen(_RefusedYahoo(), {}).error
+    assert "Try again shortly" in screener.run_screen(_RefusedYahoo(refused=False), {}).error

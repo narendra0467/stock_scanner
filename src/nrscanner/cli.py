@@ -257,6 +257,9 @@ def _serve(host: str, port: int, open_browser: bool) -> int:
     if open_browser:
         threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     extra = {"proxy_headers": True, "forwarded_allow_ips": "*"} if hosted else {}
+    if hosted:                               # a cloud host: say in its log what Yahoo allows from there
+        from nrscanner.data import yahoocheck
+        yahoocheck.report_to_log_soon()
     uvicorn.run(app, host=host, port=port, log_level="warning", **extra)
     return 0
 
