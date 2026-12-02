@@ -154,10 +154,51 @@ def test_stale_file_id_is_refreshed(tmp_path):
     github.files["data/watchlists.json"] = (b"old", "remote-sha")
     home = tmp_path / "home"
     home.mkdir()
-    (home / "watchlists.json").write_text("new")
     backup = cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=github)
+    assert backup.restore() == ["watchlists.json"]
+    github.files["data/watchlists.json"] = (b"old", "changed-behind-our-back")
+    (home / "watchlists.json").write_text("new")
     assert backup.sync_once() == 1 and github.files["data/watchlists.json"][0] == b"new"
     assert backup.status()["error"] is None and backup.status()["last_saved"]
+
+
+def test_nothing_is_saved_until_the_backup_has_been_read(tmp_path):
+    github = FakeGitHub(branch_exists=True)
+    github.files["data/portfolio.json"] = (b'{"base": "CAD", "trades": [1, 2, 3]}', "remote-sha")     # months of history
+    up = {"ok": False}
+
+    def flaky(method, url, headers, body):
+        return github(method, url, headers, body) if up["ok"] else (503, b"")
+
+    home = tmp_path / "home"
+    home.mkdir()
+    backup = cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=flaky)
+    assert backup.restore() == [] and "Restore failed" in backup.status()["error"]     # GitHub was down when the host woke
+    (home / "portfolio.json").write_text('{"base": "CAD", "trades": []}')               # so the app starts empty
+    assert backup.sync_once() == 0 and github.puts == 0                                 # and must not replace the history
+    up["ok"] = True
+    assert backup.sync_once() == 0 and "[1, 2, 3]" in (home / "portfolio.json").read_text()   # read first
+    assert backup.status()["error"] is None and backup.status()["restored"] == ["portfolio.json"]
+    (home / "portfolio.json").write_text('{"base": "CAD", "trades": [1, 2, 3, 4]}')
+    assert backup.sync_once() == 1 and github.files["data/portfolio.json"][0].endswith(b"4]}")
+
+
+def test_backup_starts_working_once_the_token_is_given_access(tmp_path):
+    github = FakeGitHub()                                      # the repository exists; its data branch does not yet
+    allowed = {"ok": False}
+
+    def gate(method, url, headers, body):
+        return github(method, url, headers, body) if allowed["ok"] else (404, b"")
+
+    home = tmp_path / "home"
+    home.mkdir()
+    (home / "watchlists.json").write_text("{}")
+    backup = cloudsync.GitHubBackup("me/scanner", "t", home=home, transport=gate)
+    assert backup.restore() == [] and "HTTP 404" in backup.status()["error"]
+    assert backup.sync_once() == 0 and github.puts == 0
+    allowed["ok"] = True                                       # fixed on GitHub; the app is not restarted
+    assert backup.sync_once() == 1 and "nrscanner-data" in github.branches and "data/watchlists.json" in github.files
+    assert backup.status()["error"] is None
 
 
 def test_a_public_repository_is_never_written_to(tmp_path):

@@ -8,7 +8,8 @@ Free hosts wipe their disk whenever the app sleeps or restarts. With these set o
 
 the app restores the track record, timing calls, paper swing trades, watchlists and portfolio when it starts, saves whichever
 changed every 30 seconds, and saves once more when the host stops it. The files live in data/ on that branch,
-which is kept apart from the code. The repository must be private: the files include your portfolio, so a
+which is kept apart from the code. Nothing is saved until the restore has succeeded (it is tried again every
+30 seconds), so a failed restore can never replace your saved history with an empty one. The repository must be private: the files include your portfolio, so a
 repository anyone can read is refused and nothing is saved there.
 """
 
@@ -94,6 +95,7 @@ class GitHubBackup:
         self.last_error: Optional[str] = None
         self.restored: list[str] = []
         self.private: Optional[bool] = None     # None until GitHub has been asked
+        self.ready = False                      # True once a restore has succeeded; nothing is saved before that
         self._lock = threading.Lock()
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
@@ -130,6 +132,11 @@ class GitHubBackup:
             raise RuntimeError(f"{self.repo} is a public repository, so nothing is saved there: anyone could read your "
                                "portfolio and track record. Set NRSCANNER_BACKUP_REPO to a private repository.")
 
+    def _failed(self, message: str) -> None:
+        if message != self.last_error:          # logged once per problem, not every 30 seconds
+            log.error("%s", message)
+        self.last_error = message
+
     def ensure_branch(self) -> None:
         status, _ = self._call("GET", f"git/ref/heads/{self.branch}")
         if status == 200:
@@ -149,6 +156,7 @@ class GitHubBackup:
     # ---------------------------------------------------------------------------------------- restore
     def restore(self) -> list[str]:
         """Copy every saved file from GitHub into the data folder. Returns the names restored."""
+        restored: list[str] = []
         try:
             self.require_private()
             self.ensure_branch()
@@ -167,11 +175,10 @@ class GitHubBackup:
                 os.replace(tmp, target)
                 self.shas[name] = meta["sha"]
                 self.saved[name] = hashlib.sha256(data).hexdigest()
-                self.restored.append(name)
-            self.last_error = None
+                restored.append(name)
+            self.restored, self.ready, self.last_error = restored, True, None
         except Exception as exc:  # noqa: BLE001 - the app still starts; status shows what went wrong
-            self.last_error = f"Restore failed: {exc}"
-            log.error("backup restore failed: %s", exc)
+            self._failed(f"Restore failed: {exc}")
         return self.restored
 
     # ---------------------------------------------------------------------------------------- save
@@ -196,8 +203,11 @@ class GitHubBackup:
         """Save every file that changed since it was last saved. Returns how many were saved."""
         count = 0
         with self._lock:
+            if not self.ready:                     # the saved copy has not been read yet: read it before writing over it
+                self.restore()
+                if not self.ready:
+                    return 0
             try:
-                self.require_private()
                 for name in self.files:
                     data = snapshot(self.home / name)
                     if data is None:
@@ -211,8 +221,7 @@ class GitHubBackup:
                 self.last_saved = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 self.last_error = None
             except Exception as exc:  # noqa: BLE001
-                self.last_error = f"Backup failed: {exc}"
-                log.error("backup failed: %s", exc)
+                self._failed(f"Backup failed: {exc}")
         return count
 
     def start(self) -> None:
