@@ -21,11 +21,11 @@
     DELETE /api/portfolio/trades/{id}     -> PortfolioFile
     POST /api/portfolio/base              {base: "CAD" | "USD"} -> PortfolioFile
     GET /api/quote?symbol=                name, price, currency and kind of one symbol (Quote)
-    GET /api/swings                       US momentum stocks with a 2x fund, dip setups, tested exit plans
+    GET /api/swings                       what to buy at the next open, every stock with a 2x fund, the tested plans
                                           (ScanJob holding a SwingScan; starts a scan when a session has closed since)
     POST /api/swings                      run the swing scan again now
     GET /api/swings/plan?target=&stop=&days=&bounce=&symbol=   an exit plan (percent) on every past dip (SwingPlanTest)
-    GET /api/swings/record?mine=&target=&stop=&days=&bounce=   paper trades, graded (SwingRecord)
+    GET /api/swings/record?mine=&target=&stop=&days=&bounce=   practice trades, graded (SwingRecord)
 
 An ETF query (e.g. VFV.TO) answers /api/scan with an EtfReport (``"kind": "etf"``) instead of a ScanResult.
     GET /                                 the dashboard (web/static)
@@ -454,14 +454,14 @@ def create_app(provider: Optional[YahooProvider] = None, ledger: Optional[Ledger
                       days: int = Query(10, ge=1, le=60), bounce: bool = False) -> Response:
         """Paper trades graded by the tested plan and, with ``mine``, by a plan of your own."""
         if swing_ledger is None:
-            body = SwingRecord(headline="Paper trades are switched off for this session.").model_dump_json()
+            body = SwingRecord(headline="Practice trades are switched off for this session.").model_dump_json()
         else:
             try:
                 yours = swing_plan(target, stop, days, bounce) if mine else None
                 body = review_swings(swing_ledger, provider.bars, yours=yours).model_dump_json()
             except Exception as exc:  # noqa: BLE001
                 log.exception("swing record failed")
-                return _error("internal", f"The paper trades could not be graded ({type(exc).__name__}).", 500)
+                return _error("internal", f"The practice trades could not be graded ({type(exc).__name__}).", 500)
         return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
 
     # ------------------------------------------------------------------------------ screener

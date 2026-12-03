@@ -272,7 +272,7 @@ function showLanding() {
       h("div", { class: "chips", role: "group", "aria-label": "Example ETFs" }, ETF_EXAMPLES.map((sym) => h("button", { type: "button", class: "chip", text: sym, on: { click: () => go(sym) } })))),
     h("div", { class: "tools" }, [["#/scans", "Timing scans", "Which large companies are at the low of their price swing, or entering a seasonal window — and an honest test of whether that has ever helped."],
       ["#/screener", "Screener", "Filter every US or Canadian company by profit, growth, price, debt and dividends."],
-      ["#/swings", "Quick swings", "US momentum stocks through 2x funds: the one setup that has had an edge, a tester for your own profit target and stop-loss, and paper trades that keep score."],
+      ["#/swings", "Quick swings", "Short trades in strong US stocks through 2x funds: what to buy at the next open, when to sell, and practice trades that keep score."],
       ["#/lists", "Watchlists", "Your companies and funds in one place, with their cycle, season and insider buying."],
       ["#/portfolio", "Portfolio", "What you own: one company or industry carrying too much, what your funds really hold, a bad year's cost, and you against the S&P 500."]]
       .map(([href, title, body]) => h("a", { class: "tool", href }, h("b", { text: title }), h("span", { text: body })))),

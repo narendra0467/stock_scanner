@@ -56,7 +56,8 @@ TTL = {
     "universe": 1 * DAY,
     "screener": 1 * HOUR,
     "daily_panel": 4 * DAY,          # daily bars for many symbols; also checked against the trading day
-    "funds2x": 14 * DAY,             # which 2x funds follow a stock
+    "funds2x": 14 * DAY,             # which 2x funds follow a stock (looked up one stock at a time)
+    "leveraged_etfs": 3 * DAY,       # every leveraged equity ETF, from the fund screener
 }
 MONTHLY_CHUNK = 80                   # symbols per bulk download request
 DAILY_CHUNK = 60
@@ -72,6 +73,7 @@ _PREF_NAME_RE = re.compile(r"\bPREF(ERRED)?\b|\bPFD\b|\bPRF\b", re.IGNORECASE)
 _NON_COMMON_SYMBOL_RE = re.compile(r"-(P[A-Z]{1,3}|PF[A-Z]|WT[A-Z]?|RT|DB[A-Z]?|NT[A-Z]?|IR)\.(TO|V|CN|NE)$")
 
 
+LEVERAGED_CATEGORIES = ("Trading--Leveraged Equity", "Trading - Leveraged/Inverse Equity")
 REFUSAL_CANARY = "AAPL"             # a company Yahoo always has: no profile for it means no profiles at all
 REFUSED_MESSAGE = ("Yahoo Finance is refusing to give this server company details, although it still answers "
                    "searches. Yahoo does this to many cloud hosting services; the scanner on your own computer "
@@ -545,6 +547,31 @@ class YahooProvider:
             self.cache.set(key, {"session": session.isoformat(), "frames": have})
         return have
 
+    def leveraged_etfs(self) -> list[dict[str, Any]]:
+        """Every US-listed leveraged equity ETF in Yahoo's fund screener, most traded first:
+        [{symbol, name, price, dollar_volume}] (dollars traded a day, three-month average). Three requests.
+        Raises when the screener does not answer."""
+        def load() -> list[dict[str, Any]]:
+            query = yf.ETFQuery("and", [yf.ETFQuery("eq", ["region", "us"]),
+                                        yf.ETFQuery("is-in", ["categoryname", *LEVERAGED_CATEGORIES])])
+            out: list[dict[str, Any]] = []
+            offset = 0
+            while offset < 3000:
+                result = yf.screen(query, size=250, offset=offset, sortField="avgdailyvol3m", sortAsc=False) or {}
+                page = result.get("quotes") or []
+                for q in page:
+                    price, volume = finite(q.get("regularMarketPrice")), finite(q.get("averageDailyVolume3Month"))
+                    if q.get("symbol"):
+                        out.append({"symbol": str(q["symbol"]), "name": str(q.get("longName") or q.get("shortName") or ""),
+                                    "price": price, "dollar_volume": price * volume if price and volume else None})
+                offset += len(page)
+                if not page or offset >= int(finite(result.get("total")) or 0):
+                    break
+            if not out:
+                raise DataError("Yahoo's fund screener listed no leveraged funds")
+            return out
+        return list(self._cached("leveraged_etfs", "us", load))
+
     def leveraged_funds(self, symbol: str) -> list[dict[str, str]]:
         """US-listed funds that aim at 2x a stock's daily move: [{symbol, name}] (NVDA -> NVDL, NVDU ...)."""
         ticker = symbol.upper().strip()
@@ -560,11 +587,13 @@ class YahooProvider:
                         continue                         # US listings only (no .MX, no index symbols)
                     if q.get("quoteType") not in ("ETF", "EQUITY") or not named.search(name):
                         continue
+                    if len(name) >= 30 and name.upper().endswith(ticker) and not q.get("longname"):
+                        continue                         # a name cut short: "…2X Long O" is ORCL's fund, not O's
                     if fund_leverage(name) == 2.0:
                         found.setdefault(fund, name)
             return [{"symbol": fund, "name": name} for fund, name in sorted(found.items())]
         try:
-            return list(self._cached("funds2x", ticker, load))
+            return list(self._cached("funds2x", f"v2:{ticker}", load))
         except Exception as exc:  # noqa: BLE001 - a failed lookup is "none found" for this scan
             log.warning("2x fund lookup failed for %s (%s)", ticker, type(exc).__name__)
             return []

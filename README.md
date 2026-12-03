@@ -103,31 +103,41 @@ lets you run the technical plan even for a stock that missed the 70-point gate.
 
 ## Quick swings through 2x funds
 
-The **Swings** page is for short trades in US momentum stocks through funds that move twice the stock each
-day (NVDL for NVDA, TSLL for TSLA ...). It tests before it suggests:
+The **Swings** page is for short trades in strong US stocks through funds that move twice the stock each
+day (NVDL for NVDA, TSLL for TSLA ...). It reads top to bottom as one plan:
 
-- **Momentum stocks today** — of the 450 largest US companies, the strongest fifth by six-month gain that
-  are still in an uptrend, each with its 2x fund when one exists (found by name on Yahoo; thinly traded
-  funds are marked).
-- **Dip setups** — the one entry that had an edge in the test: a momentum stock that has just fallen
-  sharply for two or three days. The tested plan buys the 2x fund at the next open, sells at the open after
-  the stock first closes back above its 5-day average (or after 10 trading days), with a 20% safety stop and
-  no more than 10% of your money. Setups that would be held through an earnings report are flagged.
-- **Does any of this work?** — every plan on every past setup since 2010, as a 2x position after costs,
-  beside the same plan entered on a random momentum day, and what a small account taking the trades would
-  have made against simply holding the S&P 500. Buying new highs and tight 3–5% stops lose money in this
-  test; the dip plan has an edge per trade but has not beaten the index.
-- **Test your own exit plan** — any profit target, stop-loss and day limit, on every past dip or on one
-  stock, beside the tested plan.
-- **Paper trades** — every dip setup with a 2x fund is written down on the day (`~/.nrscanner/swings.db`),
-  bought on paper at the next open and graded with the fund's real prices, against the S&P 500 over the
-  same days and against your own plan.
-- **Portfolio** — a 2x or 3x fund you hold is measured against the same plan: days held, whether it has
-  bounced, whether it is past the safety stop or too large a share of your money.
+1. **The plan in three steps** — pick a strong stock that has a 2x fund; buy the fund at the next open after
+   the stock has fallen for two or three days, with no more than a tenth of your swing money; sell at the
+   open after the stock first closes back above its 5-day average, or after 10 trading days, or at once if
+   the fund is 20% below what you paid.
+2. **What to do at the next open** — one line ("Buy ... " or "Nothing to buy"), and for each buy the four
+   steps with the fund, the date, the stop-loss price and the last day to hold. A buy that would be held
+   through an earnings report is flagged. Dates skip weekends and US market holidays.
+3. **Trades in progress** — every buy signal is written down on the day (`~/.nrscanner/swings.db`) and
+   followed as a practice trade with the fund's real prices: hold, day 3 of 10; sell at the next open; and
+   how the finished ones did. Nothing is bought for you.
+4. **Where the momentum is** — every stock that has a 2x fund trading more than $2 million a day, sorted
+   into strong (buy the next dip), rising but not among the strongest, and not in an uptrend.
+5. **Does this make money?** — the plan on every past trade since 2010 as a 2x position after costs: how
+   often it won, a typical winner and loser, and what a small account would have made against simply
+   holding the S&P 500. The plan has had an edge per trade but has not beaten the index. Buying new highs
+   and tight 3–5% stops lost money in the same test.
 
-Each stock's 2x fund is simulated from the stock's own daily prices (most single-stock 2x funds are only a
-few years old), with costs set to match real funds. The stock list is today's large companies, which all
-survived, so every figure is better than a person would have got at the time. Earnings days are not tested.
+Folded under **More detail**: every tested plan beside the same plan entered on a random strong day, a
+tester for your own profit target, stop-loss and day limit, every practice trade (against the S&P 500 and
+your own plan), and all of today's strong stocks with or without a fund. On the **Portfolio** page a 2x or
+3x fund you hold is measured against the same plan.
+
+Where the funds come from: Yahoo's fund screener lists every leveraged equity ETF; the stock each 2x fund
+follows is read from the fund's name, and the pairing is then checked against prices (a fund that does not
+move about twice its stock each day is dropped). "Strong" means among the top fifth of the 450 largest US
+companies by six-month gain and still above a rising 50-day average; a stock outside those 450 that has a
+2x fund is judged by the same cut-off and marked as not part of the test.
+
+In the test each stock's 2x fund is simulated from the stock's own daily prices (most single-stock 2x funds
+are only a few years old), with costs set to match real funds. The stock list is today's large companies,
+which all survived, so every figure is better than a person would have got at the time. Earnings days are
+not tested.
 
 ## How the scanner checks itself
 

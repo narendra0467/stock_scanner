@@ -1601,6 +1601,9 @@ class SwingRow(Model):
     fund: Optional[SwingFund] = None
     other_funds: list[str] = Field(default_factory=list)
     dip: bool = False
+    status: str = ""                       # buy | strong | uptrend | weak (set for stocks that have a 2x fund)
+    tested: bool = True                    # False: outside the list the plan was tested on
+    sell_by: Optional[date] = None         # the tenth trading day after the buy
     fall_3d: Num = None
     bounce_level: Num = None               # today's 5-day average: a close above it is "the bounce"
     day_range: Num = None                  # a 2x position's typical daily high-to-low range
@@ -1622,6 +1625,10 @@ class SwingScan(Model):
     text: str = ""
     tested_plan: Optional[SwingPlan] = None
     setups: list[SwingRow] = Field(default_factory=list)
+    board: list[SwingRow] = Field(default_factory=list)     # every stock with a 2x fund that trades enough
+    buy_on: Optional[date] = None          # the next trading day: a setup is bought at its open
+    watching: int = 0                      # strong stocks on the board, waiting for a dip
+    funds_listed: int = 0                  # 2x funds that follow one stock, before the "trades enough" cut
     rows: list[SwingRow] = Field(default_factory=list)
     evidence: list[SwingPlanResult] = Field(default_factory=list)
     bottom_line: str = ""

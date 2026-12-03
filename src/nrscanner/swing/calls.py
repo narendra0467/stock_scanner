@@ -156,7 +156,7 @@ def review_swings(ledger: SwingLedger, bars: Bars, *, yours: Optional[Plan] = No
     rows = ledger.calls()
     record = SwingRecord(plan_label=core.TESTED.label, yours_label=yours.label if yours else "", calls=len(rows))
     if not rows:
-        record.headline = "No paper trades yet. The first one appears the next time a momentum stock with a 2x fund dips."
+        record.headline = "No practice trades yet. The first one appears the next time a strong stock with a 2x fund dips."
         return record
     cache: dict[str, Optional[pd.DataFrame]] = {}
 
@@ -191,8 +191,8 @@ def review_swings(ledger: SwingLedger, bars: Bars, *, yours: Optional[Plan] = No
     record.recent = out[:recent]
     record.closed = len(done)
     if not done:
-        record.headline = (f"{len(out)} paper trade{'s' if len(out) != 1 else ''} written down; none has closed yet. "
-                           "A trade closes within about two weeks.")
+        record.headline = (f"{len(out)} practice trade{'s' if len(out) != 1 else ''} written down; none has finished yet. "
+                           "A trade finishes within about two weeks.")
         return record
     record.wins = sum(1 for c in done if c.win)
     record.win_rate = record.wins / len(done)
@@ -204,7 +204,7 @@ def review_swings(ledger: SwingLedger, bars: Bars, *, yours: Optional[Plan] = No
         record.yours_closed = len(mine_done)
         record.yours_wins = sum(1 for c in mine_done if c.yours_ret > 0)
         record.yours_avg = sum(c.yours_ret for c in mine_done) / len(mine_done)
-    record.headline = (f"{record.wins} of {len(done)} closed paper trades made money ({fmt.pct(record.win_rate, 0)}); "
+    record.headline = (f"{record.wins} of {len(done)} finished practice trades made money ({fmt.pct(record.win_rate, 0)}); "
                        f"{fmt.pct(record.avg, 1, signed=True)} a trade on average"
                        + (f", against {fmt.pct(record.index_avg, 1, signed=True)} for the S&P 500 fund over the same days"
                           if record.index_avg is not None else "") + "."

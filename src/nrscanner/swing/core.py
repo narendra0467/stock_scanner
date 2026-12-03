@@ -24,6 +24,10 @@ from typing import Optional
 
 import numpy as np
 import pandas as pd
+from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay, USMartinLutherKingJr,
+                                    USMemorialDay, USPresidentsDay, USThanksgivingDay, nearest_workday,
+                                    sunday_to_monday)
+from pandas.tseries.offsets import CustomBusinessDay
 
 FACTOR = 2.0
 DRAG = 0.10                 # a year: fees plus the cost of borrowing the second half of the position
@@ -387,6 +391,43 @@ def curve_stats(value: pd.Series, since: Optional[str] = None) -> dict:
     return {"per_year": float((value.iloc[-1] / value.iloc[0]) ** (1 / years) - 1.0),
             "deepest_fall": float((value / value.cummax() - 1.0).min()), "years": float(years),
             "from": str(value.index[0].date())}
+
+
+class _MarketHolidays(AbstractHolidayCalendar):
+    """The days the US stock market is shut. New Year's Day on a Saturday is not made up for on the Friday."""
+
+    rules = [
+        Holiday("New Year's Day", month=1, day=1, observance=sunday_to_monday),
+        USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay,
+        Holiday("Juneteenth", month=6, day=19, start_date="2022-06-19", observance=nearest_workday),
+        Holiday("Independence Day", month=7, day=4, observance=nearest_workday),
+        USLaborDay, USThanksgivingDay,
+        Holiday("Christmas Day", month=12, day=25, observance=nearest_workday),
+    ]
+
+
+_TRADING_DAY = CustomBusinessDay(calendar=_MarketHolidays())
+
+
+def trading_days_after(day, count: int) -> list:
+    """The next ``count`` days the US market is open after ``day`` (weekends and market holidays left out)."""
+    start = pd.Timestamp(day).normalize() + pd.Timedelta(days=1)
+    return [stamp.date() for stamp in pd.date_range(start=start, periods=count, freq=_TRADING_DAY)]
+
+
+def lone_signals(close: np.ndarray) -> Optional[dict]:
+    """Today's signals for one stock that is not in the panel, by the panel's own rules:
+    {price, gain, uptrend, rsi, bounce_level, day_range}. None with under 200 days of prices."""
+    c = np.asarray(close, dtype=float).reshape(-1, 1)
+    c = c[np.isfinite(c[:, 0]) & (c[:, 0] > 0)]
+    if len(c) <= max(200, LOOKBACK):
+        return None
+    ma50, ma200, ma5 = (float(_roll_mean(c, n)[-1, 0]) for n in (50, 200, BOUNCE_DAYS))
+    price = float(c[-1, 0])
+    moves = np.abs(np.diff(c[-61:, 0]) / c[-61:-1, 0])
+    return {"price": price, "gain": float(price / c[-1 - LOOKBACK, 0] - 1.0), "uptrend": bool(price > ma50 > ma200),
+            "rsi": float(wilder_rsi(c, RSI_DAYS)[-1, 0]), "bounce_level": ma5,
+            "day_range": float(np.median(moves) * FACTOR * 2.0) if len(moves) >= 10 else None}
 
 
 def normal_range(panel: Panel, j: int, days: int = 60) -> Optional[float]:

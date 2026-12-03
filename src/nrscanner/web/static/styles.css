@@ -427,6 +427,31 @@ th[aria-sort="ascending"] .sorter, th[aria-sort="descending"] .sorter { color: v
 th[aria-sort="ascending"] .arrow, th[aria-sort="descending"] .arrow { opacity: 1; color: var(--accent); }
 
 /* swings page */
+.steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+.steps.three .step b { font-size: 15px; margin: 2px 0 6px; }
+.steps.three .step span { font-size: 13.5px; line-height: 1.5; }
+.steps.three .step .n { display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+@media (max-width: 760px) { .steps.three { grid-template-columns: minmax(0, 1fr); } }
+.answer-line { font-size: clamp(19px, 2.6vw, 25px); font-weight: 650; line-height: 1.3; color: var(--ink); margin: 0; }
+.card.today.s-good { border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, transparent); }
+.ticket { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); }
+.ticket-h { font-size: 18px; }
+.ticket p { margin: 0; }
+ol.todo { margin: 0; padding-left: 22px; display: grid; gap: 8px; line-height: 1.5; }
+ol.todo li::marker { color: var(--accent); font-weight: 700; }
+ul.points { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.55; list-style: disc; }
+ul.points.small { gap: 6px; }
+ul.points li::marker { color: var(--muted); }
+details.fold { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+details.fold > summary { cursor: pointer; padding: 10px 12px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "▸"; color: var(--muted); transition: transform 0.15s; }
+details.fold[open] > summary::before { transform: rotate(90deg); }
+details.fold > summary span { font-size: 12.5px; }
+details.fold > .body { padding: 2px 12px 14px; }
+.namelist { gap: 6px 16px; font-size: 13px; }
+.namelist .pair { white-space: nowrap; }
+.result { white-space: nowrap; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
 .setup { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
 .setup p { margin: 0; line-height: 1.55; }
 .swingform { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: start; }
