@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:12:46.948Z",
+  "updated": "2026-12-04T10:49:27.430Z",
   "rows": [
     {
       "symbol": "SOFI",
@@ -10,7 +10,7 @@
       "stage": "Stage 4: declining",
       "zoneA": "$13.01-$14.45",
       "from200d": "-20%",
-      "rsiW": 38.6,
+      "rsiW": 38.1,
       "fired": [],
       "suppressed": [],
       "holding": false
@@ -22,9 +22,9 @@
       "timing": "ACCUMULATE",
       "action": "ACCUMULATE (DCA)",
       "stage": "Stage 2 pullback / possible Stage 3",
-      "zoneA": "$403.00-$461.53",
+      "zoneA": "$402.60-$461.93",
       "from200d": "12%",
-      "rsiW": 51.4,
+      "rsiW": 51.2,
       "fired": [],
       "suppressed": [],
       "holding": false

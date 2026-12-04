@@ -75,7 +75,7 @@ Sector: Financial Services / Credit Services · Mode: **Bank / lender / fintech*
 ## 4. Valuation: Attractive (85/100)
 | Multiple | Value | Ideal | Status | Vs own history | Note |
 | --- | --- | --- | --- | --- | --- |
-| Trailing P/E | 24.5x | Below 30x | ✅ pass |  | Price divided by the last 12 months of earnings per share. |
+| Trailing P/E | 25.0x | Below 30x | ✅ pass |  | Price divided by the last 12 months of earnings per share. |
 | Forward P/E | 15.0x | Below 20x | ✅ pass |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
 | PEG (P/E to growth) | 5.39x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 3.7x | Below 6x | ✅ pass | middle of its own range | Useful when profits are small or volatile. |
@@ -99,11 +99,11 @@ Analyst context (not a signal): 22 analysts, mean target $20.51, 11 buy / 9 hold
  Stage .................. Stage 4: declining — Price below a falling 30-week average.
  50-day / 200-day SMA ... $15.22 / $16.86  (death cross)
  200-day slope (20d) .... -4.5%   Distance from 200-day: -20.1%
- 30-wk / 40-wk / 200-wk . $16.48 / $16.55 / $13.59
- Weekly RSI / Daily RSI . 38.6 / 40.1
- Monthly MACD ........... hist -1.197 (falling)
+ 30-wk / 40-wk / 200-wk . $16.47 / $16.54 / $13.59
+ Weekly RSI / Daily RSI . 38.1 / 40.1
+ Monthly MACD ........... hist -1.208 (falling)
  Rel. strength vs SPY . 6m -18.4% · 12m -59.0%
- Volume up/down (26w) ... 0.77x   Last week vs avg: 0.16x
+ Volume up/down (26w) ... 0.78x   Last week vs avg: 0.16x
  3-yr range ............. $6.01 – $32.73  (-59% from 3-yr high)
 ```
 **Support zones (below price)**
@@ -120,7 +120,7 @@ Analyst context (not a signal): 22 analysts, mean target $20.51, 11 buy / 9 hold
 | $14.16 – $15.60 | 4 | 100 | 2026-07-27 | 10.4% |
 | $16.63 – $18.07 | 3 | 95 | 2026-11-02 | 28.7% |
 | $18.42 – $20.13 | 5 | 100 | 2026-08-24 | 43.3% |
-Moving-average levels: 50-day SMA $15.22 (resistance) · 200-day SMA $16.86 (resistance) · 30-week SMA $16.48 (resistance) · 40-week SMA $16.55 (resistance) · 200-week SMA $13.59 (resistance)
+Moving-average levels: 50-day SMA $15.22 (resistance) · 200-day SMA $16.86 (resistance) · 30-week SMA $16.47 (resistance) · 40-week SMA $16.54 (resistance) · 200-week SMA $13.59 (resistance)
 Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.8% $16.22
 
 ## 6. Entry plan: TREND REPAIR WATCH → **WAIT**
@@ -131,7 +131,7 @@ Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.
 | Buy zone A | $13.01 – $14.45 | tested support zone (2 touches) |
 | Buy zone B | $9.73 – $11.17 | next support (4 touches, last 2023-12-25) |
 | Reclaim level | $14.88 | first sign the trend is repairing |
-| Confirmation | $16.55 | trend confirmed |
+| Confirmation | $16.54 | trend confirmed |
 | Breakout add | $33.62 | above the highest resistance / 52-week high |
 | Invalidation | $11.05 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
@@ -139,9 +139,9 @@ Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.
 | --- | --- | --- |
 | 25% | zone A $13.01-$14.45 only | starter in a downtrend; accept it may go lower |
 | 25% | weekly close above $14.88 | trend repair begins |
-| 50% | weekly close above $16.55 | trend confirmed |
+| 50% | weekly close above $16.54 | trend confirmed |
 From zone A midpoint: -20% to invalidation vs 8% to the next upside level → reward/risk 0.4:1.
-Next earnings: 2027-01-29 (in 57 days). Beat rate 75%.
+Next earnings: 2027-01-29 (in 56 days). Beat rate 75%.
 
 ## 7. Data quality
 Financials: SEC XBRL + Yahoo fallback, 4 fiscal years (2022-12-31 → 2025-12-31). Prices: 263 weekly / 501 daily bars.

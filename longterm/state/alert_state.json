@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:12:46.948Z",
+  "updated": "2026-12-04T10:49:27.430Z",
   "symbols": {
     "SOFI": {
       "lastSent": {
@@ -15,7 +15,7 @@
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-04"
     },
     "AMD": {
       "lastSent": {
@@ -33,7 +33,7 @@
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2026-12-03"
+      "checkedOn": "2026-12-04"
     }
   }
 }

@@ -86,7 +86,7 @@ Sector: Technology / Semiconductors · Mode: **Semiconductor / hardware** · Key
 | PEG (P/E to growth) | 12.93x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 17.9x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
 | Price / book | 11.76x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
-| EV / EBITDA | 66.8x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
+| EV / EBITDA | 71.6x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
 | Price / free cash flow | 110.3x | Below 22x | ❌ fail | upper part of its range | What you pay for each dollar of real cash generated. |
 | Free-cash-flow yield | 0.9% | 4%+ | ❌ fail |  | Inverse of P/FCF. Compare with bond yields. |
 | Dividend yield | 0.0% | context | ⚪ |  | Income component, if any. |
@@ -108,26 +108,26 @@ Analyst context (not a signal): 49 analysts, mean target $646.82, 48 buy / 6 hol
  Stage .................. Stage 2 pullback / possible Stage 3 — Price has dipped below a rising 30-week average.
  50-day / 200-day SMA ... $534.46 / $439.13  (golden cross)
  200-day slope (20d) .... 6.0%   Distance from 200-day: 11.7%
- 30-wk / 40-wk / 200-wk . $509.45 / $455.22 / $206.76
- Weekly RSI / Daily RSI . 51.4 / 50.7
- Monthly MACD ........... hist 16.591 (falling)
- Rel. strength vs SPY . 6m -3.8% · 12m 124.2%
- Volume up/down (26w) ... 0.85x   Last week vs avg: 0.21x
+ 30-wk / 40-wk / 200-wk . $510.53 / $456.03 / $206.93
+ Weekly RSI / Daily RSI . 51.2 / 50.7
+ Monthly MACD ........... hist 17.785 (falling)
+ Rel. strength vs SPY . 6m -3.8% · 12m 124.3%
+ Volume up/down (26w) ... 0.86x   Last week vs avg: 0.22x
  3-yr range ............. $76.48 – $658.52  (-26% from 3-yr high)
 ```
 **Support zones (below price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $403.00 – $461.53 | 2 | 72 | 2026-08-31 | -11.9% |
-| $237.76 – $296.28 | 2 | 69 | 2026-01-19 | -45.6% |
-| $198.04 – $256.56 | 1 | 36 | 2024-03-04 | -53.6% |
-| $159.41 – $217.94 | 6 | 100 | 2026-03-02 | -61.5% |
+| $402.60 – $461.93 | 2 | 72 | 2026-08-31 | -11.9% |
+| $237.35 – $296.69 | 2 | 69 | 2026-01-19 | -45.6% |
+| $197.63 – $256.97 | 1 | 36 | 2024-03-04 | -53.6% |
+| $159.01 – $218.35 | 6 | 100 | 2026-03-02 | -61.5% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $560.10 – $618.63 | 2 | 74 | 2026-11-09 | 20.2% |
-| $629.26 – $687.78 | 1 | 51 | 2026-10-05 | 34.3% |
-Moving-average levels: 50-day SMA $534.46 (resistance) · 200-day SMA $439.13 (support) · 30-week SMA $509.45 (resistance) · 40-week SMA $455.22 (support) · 200-week SMA $206.76 (support)
+| $559.70 – $619.03 | 2 | 74 | 2026-11-09 | 20.2% |
+| $628.85 – $688.19 | 1 | 51 | 2026-10-05 | 34.3% |
+Moving-average levels: 50-day SMA $534.46 (resistance) · 200-day SMA $439.13 (support) · 30-week SMA $510.53 (resistance) · 40-week SMA $456.03 (support) · 200-week SMA $206.93 (support)
 Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 61.8% $298.82
 
 ## 6. Entry plan: ACCUMULATE → **ACCUMULATE (DCA)**
@@ -136,20 +136,20 @@ Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 6
 
 | Level | Price | Basis |
 | --- | --- | --- |
-| Buy zone A | $403.00 – $461.53 | nearest strong support (2 touches, last 2026-08-31) |
-| Buy zone B | $237.76 – $296.28 | next support (2 touches, last 2026-01-19) |
+| Buy zone A | $402.60 – $461.93 | nearest strong support (2 touches, last 2026-08-31) |
+| Buy zone B | $237.35 – $296.69 | next support (2 touches, last 2026-01-19) |
 | Next resistance | $589.36 | first overhead level to clear |
 | Second resistance | $658.52 | next level above |
-| Breakout add | $691.22 | above the highest resistance / 52-week high |
-| Invalidation | $348.13 | weekly close below: stop adding, re-check the thesis |
+| Breakout add | $691.63 | above the highest resistance / 52-week high |
+| Invalidation | $346.97 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
 | Size | When | Why |
 | --- | --- | --- |
 | 34% | now | trend is healthy |
-| 33% | zone A $403.00-$461.53 | first pullback |
-| 33% | zone B $237.76-$296.28 or 2 months later | time or price diversification |
-From zone A midpoint: -19% to invalidation vs 36% to the next upside level → reward/risk 1.9:1.
-Next earnings: 2027-02-02 (in 61 days). Beat rate 100%.
+| 33% | zone A $402.60-$461.93 | first pullback |
+| 33% | zone B $237.35-$296.69 or 2 months later | time or price diversification |
+From zone A midpoint: -20% to invalidation vs 36% to the next upside level → reward/risk 1.8:1.
+Next earnings: 2027-02-02 (in 60 days). Beat rate 100%.
 
 ## 7. Data quality
 Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 263 weekly / 501 daily bars.
