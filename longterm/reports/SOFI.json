@@ -5,10 +5,10 @@
   "exchange": "NasdaqGS",
   "currency": "USD",
   "benchmark": "SPY",
-  "asOf": "2026-12-04T10:49:26.462Z",
-  "priceDate": "2026-12-03",
-  "price": 13.48,
-  "marketCap": 17494888448,
+  "asOf": "2026-12-05T03:08:59.201Z",
+  "priceDate": "2026-12-04",
+  "price": 12.94,
+  "marketCap": 16794053632,
   "business": {
     "sector": "Financial Services",
     "industry": "Credit Services",
@@ -33,7 +33,7 @@
     "businessGrade": "C",
     "businessScore": 65,
     "businessLabel": "Watch list: promising but unproven",
-    "valuationScore": 85,
+    "valuationScore": 88,
     "valuationLabel": "Attractive",
     "timing": "TREND REPAIR WATCH",
     "timingScore": 20,
@@ -448,13 +448,13 @@
   },
   "valuation": {
     "applicable": true,
-    "score": 85,
+    "score": 88,
     "label": "Attractive",
     "multiples": [
       {
         "label": "Trailing P/E",
-        "value": 24.96,
-        "display": "25.0x",
+        "value": 23.53,
+        "display": "23.5x",
         "ideal": "Below 30x",
         "status": "pass",
         "weight": 3,
@@ -464,8 +464,8 @@
       },
       {
         "label": "Forward P/E",
-        "value": 15.02,
-        "display": "15.0x",
+        "value": 14.42,
+        "display": "14.4x",
         "ideal": "Below 20x",
         "status": "pass",
         "weight": 3,
@@ -486,19 +486,19 @@
       },
       {
         "label": "Price / sales",
-        "value": 3.73,
-        "display": "3.7x",
+        "value": 3.58,
+        "display": "3.6x",
         "ideal": "Below 6x",
         "status": "pass",
         "weight": 1,
-        "ownHistoryPercentile": 0.5,
-        "ownHistoryRead": "middle of its own range",
+        "ownHistoryPercentile": 0.3,
+        "ownHistoryRead": "below its usual range",
         "note": "Useful when profits are small or volatile."
       },
       {
         "label": "Price / book",
-        "value": 1.55,
-        "display": "1.55x",
+        "value": 1.49,
+        "display": "1.49x",
         "ideal": "Below 3x",
         "status": "pass",
         "weight": 3,
@@ -559,14 +559,14 @@
         "pfcf": null
       }
     ],
-    "ownHistoryAverage": 0.5,
-    "ownHistoryRead": "middle of its own range",
+    "ownHistoryAverage": 0.4,
+    "ownHistoryRead": "below its usual range",
     "fairValue": {
       "low": 19.75,
       "high": 28.72,
       "mid": 24.23,
       "blended": false,
-      "upsideToMid": 0.7977,
+      "upsideToMid": 0.8728,
       "methods": [
         {
           "method": "Earnings: 0.90 forward EPS x 22-32 P/E for 47% growth",
@@ -596,9 +596,9 @@
     "growthUsed": 0.3193
   },
   "levels": {
-    "asOf": "2026-12-03",
-    "close": 13.48,
-    "barsWeekly": 263,
+    "asOf": "2026-12-04",
+    "close": 12.94,
+    "barsWeekly": 262,
     "barsDaily": 501,
     "stage": {
       "stage": 4,
@@ -606,187 +606,187 @@
       "reason": "Price below a falling 30-week average."
     },
     "movingAverages": {
-      "sma50d": 15.22,
-      "sma200d": 16.86,
-      "slope200d20d": -0.0447,
-      "sma10w": 14.62,
-      "sma30w": 16.47,
-      "slope30w10w": -0.0416,
-      "sma40w": 16.54,
+      "sma50d": 15.14,
+      "sma200d": 16.83,
+      "slope200d20d": -0.0439,
+      "sma10w": 14.51,
+      "sma30w": 16.43,
+      "slope30w10w": -0.0437,
+      "sma40w": 16.51,
       "sma200w": 13.59,
       "goldenCross": false,
       "crossedRecently": null
     },
-    "distanceFrom200d": -0.2005,
-    "distanceFrom40w": -0.185,
+    "distanceFrom200d": -0.2311,
+    "distanceFrom40w": -0.2164,
     "momentum": {
-      "rsiWeekly": 38.1,
-      "rsiDaily": 40.1,
-      "macdMonthlyHistogram": -1.208,
+      "rsiWeekly": 36.4,
+      "rsiDaily": 36.2,
+      "macdMonthlyHistogram": -1.259,
       "macdMonthlyRising": false,
       "macdMonthlyAboveSignal": false
     },
     "relativeStrength": {
-      "m6": -0.1835,
-      "m12": -0.5901
+      "m6": -0.2011,
+      "m12": -0.5936
     },
     "volume": {
-      "upDownRatio26w": 0.78,
-      "lastWeekVsAverage": 0.16
+      "upDownRatio26w": 0.68,
+      "lastWeekVsAverage": 0.22
     },
     "range": {
       "high52": 29.86,
       "low52": 11.95,
-      "pctFromHigh52": -0.5486,
-      "pctAboveLow52": 0.128,
+      "pctFromHigh52": -0.5666,
+      "pctAboveLow52": 0.0828,
       "high3y": 32.73,
       "low3y": 6.01,
-      "pctFromHigh3y": -0.5881
+      "pctFromHigh3y": -0.6046
     },
-    "atrWeekly": 1.8,
-    "atrWeeklyPct": 0.1333,
+    "atrWeekly": 1.83,
+    "atrWeeklyPct": 0.1418,
     "supports": [
       {
         "type": "support",
-        "low": 10.98,
-        "high": 12.42,
+        "low": 10.97,
+        "high": 12.43,
         "center": 11.7,
         "touches": 1,
         "strength": 32,
         "lastTouch": "2023-07-31",
-        "distancePct": -0.132
+        "distancePct": -0.0958
       },
       {
         "type": "support",
-        "low": 9.73,
-        "high": 11.17,
+        "low": 9.72,
+        "high": 11.18,
         "center": 10.45,
         "touches": 4,
         "strength": 100,
         "lastTouch": "2023-12-25",
-        "distancePct": -0.2248
+        "distancePct": -0.1924
       },
       {
         "type": "support",
-        "low": 8.55,
-        "high": 9.99,
+        "low": 8.54,
+        "high": 10.01,
         "center": 9.27,
         "touches": 3,
         "strength": 79,
         "lastTouch": "2024-02-26",
-        "distancePct": -0.3121
+        "distancePct": -0.2834
       },
       {
         "type": "support",
-        "low": 7.84,
-        "high": 9.28,
+        "low": 7.83,
+        "high": 9.29,
         "center": 8.56,
         "touches": 2,
         "strength": 64,
         "lastTouch": "2025-04-07",
-        "distancePct": -0.365
+        "distancePct": -0.3385
       },
       {
         "type": "support",
-        "low": 7.32,
-        "high": 8.75,
+        "low": 7.3,
+        "high": 8.77,
         "center": 8.03,
         "touches": 5,
         "strength": 100,
         "lastTouch": "2024-07-15",
-        "distancePct": -0.404
+        "distancePct": -0.3791
       },
       {
         "type": "support",
-        "low": 6.6,
-        "high": 8.04,
+        "low": 6.59,
+        "high": 8.05,
         "center": 7.32,
         "touches": 2,
         "strength": 59,
         "lastTouch": "2024-06-10",
-        "distancePct": -0.457
+        "distancePct": -0.4344
       },
       {
         "type": "support",
-        "low": 6.06,
-        "high": 7.5,
+        "low": 6.05,
+        "high": 7.52,
         "center": 6.78,
         "touches": 2,
         "strength": 61,
         "lastTouch": "2024-09-09",
-        "distancePct": -0.4968
+        "distancePct": -0.4759
       },
       {
         "type": "support",
-        "low": 5.65,
-        "high": 7.08,
+        "low": 5.63,
+        "high": 7.1,
         "center": 6.37,
         "touches": 6,
         "strength": 100,
         "lastTouch": "2024-08-05",
-        "distancePct": -0.5278
+        "distancePct": -0.5081
       },
       {
         "type": "support",
-        "low": 4.4,
-        "high": 5.84,
+        "low": 4.39,
+        "high": 5.85,
         "center": 5.12,
         "touches": 2,
         "strength": 52,
         "lastTouch": "2023-03-13",
-        "distancePct": -0.6202
+        "distancePct": -0.6043
       },
       {
         "type": "support",
-        "low": 4.08,
-        "high": 5.51,
+        "low": 4.06,
+        "high": 5.53,
         "center": 4.8,
         "touches": 2,
         "strength": 49,
         "lastTouch": "2022-10-10",
-        "distancePct": -0.6443
+        "distancePct": -0.6294
       },
       {
         "type": "support",
-        "low": 3.59,
-        "high": 5.03,
+        "low": 3.58,
+        "high": 5.04,
         "center": 4.31,
         "touches": 3,
         "strength": 75,
         "lastTouch": "2023-05-15",
-        "distancePct": -0.6803
+        "distancePct": -0.6669
       }
     ],
     "resistances": [
       {
         "type": "resistance",
-        "low": 13.01,
-        "high": 14.45,
+        "low": 13,
+        "high": 14.46,
         "center": 13.73,
         "touches": 2,
         "strength": 73,
         "lastTouch": "2026-10-12",
-        "distancePct": 0.0185
+        "distancePct": 0.0611
       },
       {
         "type": "resistance",
-        "low": 14.16,
-        "high": 15.6,
+        "low": 14.14,
+        "high": 15.61,
         "center": 14.88,
         "touches": 4,
         "strength": 100,
         "lastTouch": "2026-07-27",
-        "distancePct": 0.1037
+        "distancePct": 0.1497
       },
       {
         "type": "resistance",
-        "low": 16.63,
-        "high": 18.07,
+        "low": 16.61,
+        "high": 18.08,
         "center": 17.35,
         "touches": 3,
         "strength": 95,
         "lastTouch": "2026-11-02",
-        "distancePct": 0.2868
+        "distancePct": 0.3405
       },
       {
         "type": "resistance",
@@ -796,79 +796,70 @@
         "touches": 5,
         "strength": 100,
         "lastTouch": "2026-08-24",
-        "distancePct": 0.4329
+        "distancePct": 0.4927
       },
       {
         "type": "resistance",
         "low": 23.52,
-        "high": 25.23,
+        "high": 25.24,
         "center": 24.51,
         "touches": 3,
         "strength": 90,
         "lastTouch": "2025-12-15",
-        "distancePct": 0.8182
+        "distancePct": 0.8941
       },
       {
         "type": "resistance",
-        "low": 29.36,
-        "high": 30.8,
+        "low": 29.35,
+        "high": 30.81,
         "center": 30.08,
         "touches": 2,
         "strength": 69,
         "lastTouch": "2026-01-05",
-        "distancePct": 1.2315
+        "distancePct": 1.3246
       },
       {
         "type": "resistance",
-        "low": 32.01,
-        "high": 33.45,
+        "low": 32,
+        "high": 33.46,
         "center": 32.73,
         "touches": 1,
         "strength": 46,
         "lastTouch": "2025-11-10",
-        "distancePct": 1.428
+        "distancePct": 1.5294
       }
     ],
-    "inSupportZone": {
-      "type": "support",
-      "low": 13.01,
-      "high": 14.45,
-      "center": 13.73,
-      "touches": 2,
-      "strength": 73,
-      "lastTouch": "2026-10-12",
-      "distancePct": 0.0185
-    },
+    "inSupportZone": null,
     "dynamicLevels": [
       {
         "label": "50-day SMA",
-        "price": 15.22,
+        "price": 15.14,
         "role": "resistance",
-        "distancePct": 0.129
+        "distancePct": 0.1701
       },
       {
         "label": "200-day SMA",
-        "price": 16.86,
+        "price": 16.83,
         "role": "resistance",
-        "distancePct": 0.2508
+        "distancePct": 0.3006
       },
       {
         "label": "30-week SMA",
-        "price": 16.47,
+        "price": 16.43,
         "role": "resistance",
-        "distancePct": 0.2215
+        "distancePct": 0.2697
       },
       {
         "label": "40-week SMA",
-        "price": 16.54,
+        "price": 16.51,
         "role": "resistance",
-        "distancePct": 0.227
+        "distancePct": 0.2761
       },
       {
         "label": "200-week SMA",
         "price": 13.59,
         "role": "resistance",
-        "distancePct": 0.0083
+        "distancePct": 0.0499
       }
     ],
     "fibonacci": {
@@ -888,38 +879,38 @@
     "timingScore": 20,
     "action": "WAIT",
     "zoneA": {
-      "low": 13.01,
-      "high": 14.45,
-      "basis": "tested support zone (2 touches)"
+      "low": 9.72,
+      "high": 11.18,
+      "basis": "nearest strong support (4 touches, last 2023-12-25)"
     },
     "zoneB": {
-      "low": 9.73,
-      "high": 11.17,
-      "basis": "next support (4 touches, last 2023-12-25)"
+      "low": 8.54,
+      "high": 10.01,
+      "basis": "next support (3 touches, last 2024-02-26)"
     },
-    "reclaim": 14.88,
-    "confirm": 16.54,
-    "breakout": 33.62,
-    "invalidation": 11.05,
-    "rewardRisk": 0.4,
+    "reclaim": 13.73,
+    "confirm": 14.88,
+    "breakout": 33.63,
+    "invalidation": 9.06,
+    "rewardRisk": 2.4,
     "openEndedUpside": false,
-    "upsideToConfirm": 0.0838,
-    "upsideTarget": 14.88,
-    "downsideToInvalidation": -0.1952,
+    "upsideToConfirm": 0.3139,
+    "upsideTarget": 13.73,
+    "downsideToInvalidation": -0.133,
     "tranches": [
       {
         "pct": 25,
-        "when": "zone A $13.01-$14.45 only",
+        "when": "zone A $9.72-$11.18 only",
         "why": "starter in a downtrend; accept it may go lower"
       },
       {
         "pct": 25,
-        "when": "weekly close above $14.88",
+        "when": "weekly close above $13.73",
         "why": "trend repair begins"
       },
       {
         "pct": 50,
-        "when": "weekly close above $16.54",
+        "when": "weekly close above $14.88",
         "why": "trend confirmed"
       }
     ],
@@ -930,7 +921,7 @@
       "Lagging the index by 59 points over 12 months.",
       "Red flag: Share count grew 39% over 3 years (heavy dilution)."
     ],
-    "earningsInDays": 56,
+    "earningsInDays": 55,
     "capitulation": false
   },
   "snapshot": {
@@ -970,9 +961,9 @@
     "fiscalYears": 4,
     "firstFiscalYear": "2022-12-31",
     "latestFiscalYear": "2025-12-31",
-    "weeklyBars": 263,
+    "weeklyBars": 262,
     "dailyBars": 501,
-    "benchmarkBars": 263,
+    "benchmarkBars": 262,
     "metricsUnavailable": [
       "5-yr revenue CAGR",
       "3-yr net income CAGR",
