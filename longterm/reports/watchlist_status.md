@@ -1,6 +1,6 @@
-# Watchlist status 2026-12-09
+# Watchlist status 2026-12-10
 
 | Symbol | Price | Grade | Timing | Action | Stage | Zone A | vs 200d | Weekly RSI | Alerts |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SOFI | $13.08 | C | TREND REPAIR WATCH | WAIT | Stage 4: declining | $11.13-$12.52 | -22% | 37.1 | - |
-| AMD | $418.96 | B | WAIT FOR PULLBACK | WAIT FOR $398.72 | Stage 2 pullback / possible Stage 3 | $342.08-$398.72 | -5% | 44.6 | - |
+| SOFI | $13.33 | C | TREND REPAIR WATCH | WAIT | Stage 4: declining | $11.12-$12.53 | -20% | 38.3 | - |
+| AMD | $437.85 | B | BUY ZONE NOW | BUY NOW | Stage 2 pullback / possible Stage 3 | $403.81-$460.72 | -1% | 46.2 | - |
