@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T11:11:14.931Z",
+  "updated": "2026-12-12T11:32:05.431Z",
   "symbols": {
     "SOFI": {
       "lastSent": {
@@ -7,7 +7,7 @@
       },
       "lastGrade": "C",
       "lastStage": 4,
-      "lastClose": 12.65,
+      "lastClose": 12.74,
       "lastAbove200d": false,
       "lastTiming": "TREND REPAIR WATCH",
       "lastAction": "WAIT",
@@ -15,7 +15,7 @@
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-12"
     },
     "AMD": {
       "lastSent": {
@@ -25,15 +25,15 @@
       },
       "lastGrade": "B",
       "lastStage": 3,
-      "lastClose": 407.45,
+      "lastClose": 420.28,
       "lastAbove200d": false,
-      "lastTiming": "WAIT FOR PULLBACK",
-      "lastAction": "WAIT FOR $399.68",
+      "lastTiming": "BUY ZONE NOW",
+      "lastAction": "BUY NOW",
       "redFlagCount": 0,
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2026-12-11"
+      "checkedOn": "2026-12-12"
     }
   }
 }
