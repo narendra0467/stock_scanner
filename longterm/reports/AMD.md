@@ -1,11 +1,11 @@
 # AMD · Advanced Micro Devices, Inc.
-NasdaqGS · Price $420.28 (2026-12-11) · Market cap $695.59B · 52-wk $188.22-$658.52 (-36% from high)
+NasdaqGS · Price $408.65 (2026-12-15) · Market cap $676.34B · 52-wk $188.22-$658.52 (-38% from high)
 
 ```
  BUSINESS VERDICT ........ B  (78/100)  Quality growth / durable business
- VALUATION ............... Expensive (10/100)
- PRICE / TIMING .......... BUY ZONE NOW  (Stage 2 pullback / possible Stage 3)
- COMBINED ACTION ......... BUY NOW
+ VALUATION ............... Expensive (13/100)
+ PRICE / TIMING .......... WAIT FOR PULLBACK  (Stage 2 pullback / possible Stage 3)
+ COMBINED ACTION ......... WAIT FOR $397.80
 ```
 
 ## 1. The business
@@ -78,16 +78,16 @@ Sector: Technology / Semiconductors · Mode: **Semiconductor / hardware** · Key
 | Pricing power (gross margin level) | 49.5% | 50%+ | 🟡 near | Very high gross margin is hard to copy. |
 | Scale economics (op margin 20%+ with steady growth) | 10.7% | Yes | ❌ fail | Margins that hold while growing imply a durable advantage. |
 
-## 4. Valuation: Expensive (10/100)
+## 4. Valuation: Expensive (13/100)
 | Multiple | Value | Ideal | Status | Vs own history | Note |
 | --- | --- | --- | --- | --- | --- |
-| Trailing P/E | 89.8x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
-| Forward P/E | 23.8x | Below 22x | 🟡 near |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
-| PEG (P/E to growth) | 11.83x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
-| Price / sales | 15.3x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
-| Price / book | 10.08x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
-| EV / EBITDA | 59.4x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
-| Price / free cash flow | 94.5x | Below 22x | ❌ fail | upper part of its range | What you pay for each dollar of real cash generated. |
+| Trailing P/E | 87.3x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
+| Forward P/E | 23.2x | Below 22x | 🟡 near |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
+| PEG (P/E to growth) | 11.54x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
+| Price / sales | 14.9x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
+| Price / book | 9.80x | Below 6x | 🟡 near | upper part of its range | Less relevant outside banks and asset-heavy companies. |
+| EV / EBITDA | 59.5x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
+| Price / free cash flow | 91.9x | Below 22x | ❌ fail | upper part of its range | What you pay for each dollar of real cash generated. |
 | Free-cash-flow yield | 1.1% | 4%+ | ❌ fail |  | Inverse of P/FCF. Compare with bond yields. |
 | Dividend yield | 0.0% | context | ⚪ |  | Income component, if any. |
 Historical multiples at fiscal year-ends (price / P/E / P/S / P/B / P/FCF):
@@ -98,60 +98,60 @@ Historical multiples at fiscal year-ends (price / P/E / P/S / P/B / P/FCF):
 | 2023-12-30 | $138.58 | 261.5x | 9.9x | 4.03x | 200.9x |
 | 2024-12-28 | $125.37 | 125.4x | 8.0x | 3.57x | 85.3x |
 | 2025-12-27 | $223.47 | 84.3x | 10.6x | 5.80x | 54.3x |
-**Fair-value range: $529.16 – $793.75** (mid $661.45, 57% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
-- Earnings: 17.64 forward EPS x 30-45 P/E for 50% growth → $529.16–$793.75 (primary)
+**Fair-value range: $529.22 – $793.83** (mid $661.52, 62% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
+- Earnings: 17.64 forward EPS x 30-45 P/E for 50% growth → $529.22–$793.83 (primary)
 - Cash flow: 4.45 FCF/share at a 3.5%-6.0% yield → $74.09–$127.01 (cross-check (not blended))
-Analyst context (not a signal): 49 analysts, mean target $646.19, 48 buy / 6 hold / 0 sell.
+Analyst context (not a signal): 49 analysts, mean target $643.13, 48 buy / 6 hold / 0 sell.
 
 ## 5. Long-term technicals
 ```
  Stage .................. Stage 2 pullback / possible Stage 3 — Price has dipped below a rising 30-week average.
- 50-day / 200-day SMA ... $511.69 / $445.81  (golden cross)
- 200-day slope (20d) .... 5.7%   Distance from 200-day: -5.7%
- 30-wk / 40-wk / 200-wk . $505.31 / $458.97 / $208.09
- Weekly RSI / Daily RSI . 44.7 / 43.2
- Monthly MACD ........... hist 11.873 (falling)
- Rel. strength vs SPY . 6m -16.2% · 12m 93.3%
- Volume up/down (26w) ... 0.76x   Last week vs avg: 0.18x
- 3-yr range ............. $76.48 – $658.52  (-36% from 3-yr high)
+ 50-day / 200-day SMA ... $502.72 / $447.90  (golden cross)
+ 200-day slope (20d) .... 5.5%   Distance from 200-day: -8.8%
+ 30-wk / 40-wk / 200-wk . $501.34 / $463.86 / $209.68
+ Weekly RSI / Daily RSI . 43.6 / 41.7
+ Monthly MACD ........... hist 11.131 (falling)
+ Rel. strength vs SPY . 6m -17.0% · 12m 89.4%
+ Volume up/down (26w) ... 0.8x   Last week vs avg: 0.05x
+ 3-yr range ............. $76.48 – $658.52  (-38% from 3-yr high)
 ```
 **Support zones (below price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $341.68 – $399.12 | 1 | 52 | 2026-11-23 | -11.9% |
-| $238.30 – $295.74 | 2 | 69 | 2026-01-19 | -36.5% |
-| $198.58 – $256.02 | 1 | 35 | 2024-03-04 | -45.9% |
-| $159.96 – $217.40 | 6 | 100 | 2026-03-02 | -55.1% |
+| $343.00 – $397.80 | 1 | 52 | 2026-11-23 | -9.4% |
+| $239.62 – $294.42 | 2 | 69 | 2026-01-19 | -34.7% |
+| $199.90 – $254.70 | 1 | 35 | 2024-03-04 | -44.4% |
+| $161.28 – $216.08 | 6 | 100 | 2026-03-02 | -53.8% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $403.54 – $460.99 | 2 | 72 | 2026-08-31 | 2.9% |
-| $560.64 – $618.09 | 2 | 73 | 2026-11-09 | 40.2% |
-| $629.80 – $687.24 | 1 | 51 | 2026-10-05 | 56.7% |
-Moving-average levels: 50-day SMA $511.69 (resistance) · 200-day SMA $445.81 (resistance) · 30-week SMA $505.31 (resistance) · 40-week SMA $458.97 (resistance) · 200-week SMA $208.09 (support)
+| $404.86 – $459.67 | 2 | 72 | 2026-08-31 | 5.8% |
+| $561.96 – $616.77 | 2 | 73 | 2026-11-09 | 44.2% |
+| $631.12 – $685.92 | 1 | 51 | 2026-10-05 | 61.2% |
+Moving-average levels: 50-day SMA $502.72 (resistance) · 200-day SMA $447.90 (resistance) · 30-week SMA $501.34 (resistance) · 40-week SMA $463.86 (resistance) · 200-week SMA $209.68 (support)
 Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 61.8% $298.82
 
-## 6. Entry plan: BUY ZONE NOW → **BUY NOW**
-- Price is inside a tested support zone $403.54-$460.99 (2 touches).
-- Leading the index by 93 points over 12 months.
+## 6. Entry plan: WAIT FOR PULLBACK → **WAIT FOR $397.80**
+- Stage 3 topping pattern: the long-term average has flattened after an advance.
+- Leading the index by 89 points over 12 months.
 
 | Level | Price | Basis |
 | --- | --- | --- |
-| Buy zone A | $403.54 – $460.99 | tested support zone (2 touches) |
-| Buy zone B | $341.68 – $399.12 | next support (1 touches, last 2026-11-23) |
-| Next resistance | $589.36 | first overhead level to clear |
-| Second resistance | $658.52 | next level above |
-| Breakout add | $690.68 | above the highest resistance / 52-week high |
-| Invalidation | $349.69 | weekly close below: stop adding, re-check the thesis |
+| Buy zone A | $343.00 – $397.80 | nearest strong support (1 touches, last 2026-11-23) |
+| Buy zone B | $239.62 – $294.42 | next support (2 touches, last 2026-01-19) |
+| Next resistance | $432.26 | first overhead level to clear |
+| Second resistance | $447.90 | next level above |
+| Breakout add | $689.35 | above the highest resistance / 52-week high |
+| Invalidation | $291.63 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
 | Size | When | Why |
 | --- | --- | --- |
-| 50% | now, $403.54-$460.99 | price is in the zone |
-| 25% | zone B $341.68-$399.12 | if the market gives a deeper dip |
-| 25% | after the next earnings report or on a weekly close above $589.36 | confirmation |
-From zone A midpoint: -19% to invalidation vs 36% to the next upside level → reward/risk 1.9:1.
-Next earnings: 2027-02-02 (in 52 days). Beat rate 100%.
+| 0% | now | price is extended; patience is the edge |
+| 50% | zone A $343.00-$397.80 | first real pullback |
+| 50% | zone B $239.62-$294.42 | deeper pullback |
+From zone A midpoint: -21% to invalidation vs 17% to the next upside level → reward/risk 0.8:1.
+Next earnings: 2027-02-02 (in 49 days). Beat rate 100%.
 
 ## 7. Data quality
-Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 501 daily bars.
+Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 263 weekly / 501 daily bars.
 _Research tool, not financial advice. Verify key numbers in the company's filings before investing._
