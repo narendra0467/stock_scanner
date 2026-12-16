@@ -1,9 +1,9 @@
 # 📊 stock-scanner
 
 A **free, shareable** command-line tool that generates a clean, printable
-**fundamental research report** for any **NASDAQ** or **TSX** ticker — in the style of a
-BDInvesting-style scorecard (Valuation / Financial Health / Growth, with a BEAT/MISS
-checklist, a 0–100 score, and a plain-English bull/bear verdict).
+**fundamental research report** for any **NASDAQ** or **TSX** ticker — the Narendra Reddy
+Scanner scorecard (Valuation / Financial Health / Growth, with a BEAT/MISS checklist, a
+0–100 score, and a plain-English bull/bear verdict).
 
 No API key. No paid data feed. No account. Just Node.js + free Yahoo Finance data.
 

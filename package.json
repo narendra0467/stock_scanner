@@ -1,7 +1,7 @@
 {
   "name": "stock-scanner",
   "version": "1.0.0",
-  "description": "Free, shareable fundamental stock report scanner (BDInvesting-style) for NASDAQ + TSX tickers. Data via Yahoo Finance. Educational / informational only.",
+  "description": "Narendra Reddy Scanner: free, shareable fundamental stock report scanner for NASDAQ + TSX tickers. Data via Yahoo Finance. Educational / informational only.",
   "type": "module",
   "main": "cli.js",
   "bin": {
