@@ -1,5 +1,5 @@
 # SOFI · SoFi Technologies, Inc.
-NasdaqGS · Price $12.04 (2026-12-15) · Market cap $15.63B · 52-wk $11.95-$29.86 (-60% from high)
+NasdaqGS · Price $11.98 (2026-12-16) · Market cap $15.55B · 52-wk $11.70-$29.86 (-60% from high)
 
 ```
  BUSINESS VERDICT ........ C  (65/100)  Watch list: promising but unproven
@@ -7,7 +7,7 @@ NasdaqGS · Price $12.04 (2026-12-15) · Market cap $15.63B · 52-wk $11.95-$29.
  PRICE / TIMING .......... TREND REPAIR WATCH  (Stage 4: declining)
  COMBINED ACTION ......... WAIT
 ```
-> ⚠ Lagging the index by 55 points over 12 months.
+> ⚠ Lagging the index by 57 points over 12 months.
 > ⚠ Red flag: Share count grew 39% over 3 years (heavy dilution).
 
 ## 1. The business
@@ -75,8 +75,8 @@ Sector: Financial Services / Credit Services · Mode: **Bank / lender / fintech*
 ## 4. Valuation: Attractive (91/100)
 | Multiple | Value | Ideal | Status | Vs own history | Note |
 | --- | --- | --- | --- | --- | --- |
-| Trailing P/E | 21.9x | Below 30x | ✅ pass |  | Price divided by the last 12 months of earnings per share. |
-| Forward P/E | 13.4x | Below 20x | ✅ pass |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
+| Trailing P/E | 21.8x | Below 30x | ✅ pass |  | Price divided by the last 12 months of earnings per share. |
+| Forward P/E | 13.3x | Below 20x | ✅ pass |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
 | PEG (P/E to growth) | 4.87x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 3.3x | Below 6x | ✅ pass | below its usual range | Useful when profits are small or volatile. |
 | Price / book | 1.38x | Below 3x | ✅ pass | below its usual range | For a bank, book value is the anchor. Higher ROE justifies a higher multiple. |
@@ -89,7 +89,7 @@ Historical multiples at fiscal year-ends (price / P/E / P/S / P/B / P/FCF):
 | 2023-12-31 | $8.22 | n/a | 3.7x | 1.48x | n/a |
 | 2024-12-31 | $14.84 | 38.0x | 6.1x | 2.50x | n/a |
 | 2025-12-31 | $27.46 | 70.4x | 9.5x | 3.28x | n/a |
-**Fair-value range: $19.79 – $28.79** (mid $24.29, 102% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
+**Fair-value range: $19.79 – $28.79** (mid $24.29, 103% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
 - Earnings: 0.90 forward EPS x 22-32 P/E for 47% growth → $19.79–$28.79 (primary)
 - Book value: 8.71 BVPS x 0.7-1.1 P/B for 7% ROE → $6.40–$9.15 (cross-check (not blended))
 Analyst context (not a signal): 22 analysts, mean target $20.47, 11 buy / 10 hold / 3 sell.
@@ -97,52 +97,52 @@ Analyst context (not a signal): 22 analysts, mean target $20.47, 11 buy / 10 hol
 ## 5. Long-term technicals
 ```
  Stage .................. Stage 4: declining — Price below a falling 30-week average.
- 50-day / 200-day SMA ... $14.77 / $16.65  (death cross)
- 200-day slope (20d) .... -3.9%   Distance from 200-day: -27.7%
- 30-wk / 40-wk / 200-wk . $16.11 / $16.25 / $13.64
- Weekly RSI / Daily RSI . 33.6 / 36
- Monthly MACD ........... hist -1.317 (falling)
- Rel. strength vs SPY . 6m -27.1% · 12m -55.3%
- Volume up/down (26w) ... 0.55x   Last week vs avg: 0.27x
+ 50-day / 200-day SMA ... $14.69 / $16.62  (death cross)
+ 200-day slope (20d) .... -3.8%   Distance from 200-day: -27.9%
+ 30-wk / 40-wk / 200-wk . $16.10 / $16.24 / $13.64
+ Weekly RSI / Daily RSI . 33.5 / 33.2
+ Monthly MACD ........... hist -1.321 (falling)
+ Rel. strength vs SPY . 6m -28.5% · 12m -56.6%
+ Volume up/down (26w) ... 0.54x   Last week vs avg: 0.2x
  3-yr range ............. $6.01 – $32.73  (-63% from 3-yr high)
 ```
 **Support zones (below price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $11.15 – $12.50 | 2 | 74 | 2026-11-23 | -1.8% |
-| $9.78 – $11.12 | 4 | 100 | 2023-12-25 | -13.2% |
-| $8.60 – $9.95 | 3 | 79 | 2024-02-26 | -23.0% |
-| $7.89 – $9.23 | 2 | 64 | 2025-04-07 | -28.9% |
+| $11.14 – $12.51 | 2 | 74 | 2026-11-23 | -1.3% |
+| $9.77 – $11.13 | 4 | 100 | 2023-12-25 | -12.8% |
+| $8.59 – $9.95 | 3 | 79 | 2024-02-26 | -22.6% |
+| $7.88 – $9.24 | 2 | 64 | 2025-04-07 | -28.5% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $13.06 – $14.40 | 2 | 73 | 2026-10-12 | 14.0% |
-| $14.20 – $15.55 | 4 | 100 | 2026-07-27 | 23.6% |
-| $16.67 – $18.02 | 3 | 95 | 2026-11-02 | 44.1% |
-| $18.42 – $20.13 | 5 | 100 | 2026-08-24 | 60.4% |
-Moving-average levels: 50-day SMA $14.77 (resistance) · 200-day SMA $16.65 (resistance) · 30-week SMA $16.11 (resistance) · 40-week SMA $16.25 (resistance) · 200-week SMA $13.64 (resistance)
+| $13.05 – $14.41 | 2 | 73 | 2026-10-12 | 14.6% |
+| $14.20 – $15.56 | 4 | 100 | 2026-07-27 | 24.2% |
+| $16.67 – $18.03 | 3 | 95 | 2026-11-02 | 44.8% |
+| $18.42 – $20.13 | 5 | 100 | 2026-08-24 | 61.2% |
+Moving-average levels: 50-day SMA $14.69 (resistance) · 200-day SMA $16.62 (resistance) · 30-week SMA $16.10 (resistance) · 40-week SMA $16.24 (resistance) · 200-week SMA $13.64 (resistance)
 Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.8% $16.22
 
 ## 6. Entry plan: TREND REPAIR WATCH → **WAIT**
 - Price below a falling 30-week average.
-- Capitulation reading (weekly RSI 33.6, daily RSI 36): bounces are likely, but the trend is still down.
+- Capitulation reading (weekly RSI 33.5, daily RSI 33.2): bounces are likely, but the trend is still down.
 
 | Level | Price | Basis |
 | --- | --- | --- |
-| Buy zone A | $11.15 – $12.50 | tested support zone (2 touches) |
-| Buy zone B | $9.78 – $11.12 | next support (4 touches, last 2023-12-25) |
+| Buy zone A | $11.14 – $12.51 | tested support zone (2 touches) |
+| Buy zone B | $9.77 – $11.13 | next support (4 touches, last 2023-12-25) |
 | Reclaim level | $13.73 | first sign the trend is repairing |
 | Confirmation | $14.88 | trend confirmed |
-| Breakout add | $33.57 | above the highest resistance / 52-week high |
-| Invalidation | $9.88 | weekly close below: stop adding, re-check the thesis |
+| Breakout add | $33.58 | above the highest resistance / 52-week high |
+| Invalidation | $9.87 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
 | Size | When | Why |
 | --- | --- | --- |
-| 25% | zone A $11.15-$12.50 only | starter in a downtrend; accept it may go lower |
+| 25% | zone A $11.14-$12.51 only | starter in a downtrend; accept it may go lower |
 | 25% | weekly close above $13.73 | trend repair begins |
 | 50% | weekly close above $14.88 | trend confirmed |
-From zone A midpoint: -16% to invalidation vs 16% to the next upside level → reward/risk 1:1.
-Next earnings: 2027-01-29 (in 44 days). Beat rate 75%.
+From zone A midpoint: -17% to invalidation vs 16% to the next upside level → reward/risk 1:1.
+Next earnings: 2027-01-29 (in 43 days). Beat rate 75%.
 
 ## 7. Data quality
 Financials: SEC XBRL + Yahoo fallback, 4 fiscal years (2022-12-31 → 2025-12-31). Prices: 263 weekly / 500 daily bars.
