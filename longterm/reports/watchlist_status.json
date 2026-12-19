@@ -1,33 +1,13 @@
 {
-  "updated": "2026-12-18T01:00:44.842Z",
+  "updated": "2026-12-19T00:54:59.642Z",
   "rows": [
     {
       "symbol": "SOFI",
-      "price": 12.61,
-      "grade": "C",
-      "timing": "TREND REPAIR WATCH",
-      "action": "WAIT",
-      "stage": "Stage 4: declining",
-      "zoneA": "$9.75-$11.15",
-      "from200d": "-24%",
-      "rsiW": 37,
-      "fired": [],
-      "suppressed": [],
-      "holding": false
+      "error": "HTTP 429 for https://query1.finance.yahoo.com/v8/finance/chart/SOFI?range=5y&interval=1wk&events=div%2Csplit"
     },
     {
       "symbol": "AMD",
-      "price": 507.18,
-      "grade": "B",
-      "timing": "ACCUMULATE",
-      "action": "ACCUMULATE (DCA)",
-      "stage": "Stage 2: advancing",
-      "zoneA": "$403.10-$461.43",
-      "from200d": "13%",
-      "rsiW": 53.5,
-      "fired": [],
-      "suppressed": [],
-      "holding": false
+      "error": "HTTP 429 for https://query1.finance.yahoo.com/v8/finance/chart/AMD?range=5y&interval=1wk&events=div%2Csplit"
     }
   ],
   "alertsSent": []
