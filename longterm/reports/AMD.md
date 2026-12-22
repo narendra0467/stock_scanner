@@ -1,10 +1,10 @@
 # AMD · Advanced Micro Devices, Inc.
-NasdaqGS · Price $507.18 (2026-12-17) · Market cap $839.42B · 52-wk $188.22-$658.52 (-23% from high)
+NasdaqGS · Price $504.94 (2026-12-21) · Market cap $835.71B · 52-wk $188.22-$658.52 (-23% from high)
 
 ```
  BUSINESS VERDICT ........ B  (78/100)  Quality growth / durable business
  VALUATION ............... Expensive (3/100)
- PRICE / TIMING .......... ACCUMULATE  (Stage 2: advancing)
+ PRICE / TIMING .......... ACCUMULATE  (Stage 2 pullback / possible Stage 3)
  COMBINED ACTION ......... ACCUMULATE (DCA)
 ```
 
@@ -81,13 +81,13 @@ Sector: Technology / Semiconductors · Mode: **Semiconductor / hardware** · Key
 ## 4. Valuation: Expensive (3/100)
 | Multiple | Value | Ideal | Status | Vs own history | Note |
 | --- | --- | --- | --- | --- | --- |
-| Trailing P/E | 108.4x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
-| Forward P/E | 28.8x | Below 22x | ❌ fail |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
-| PEG (P/E to growth) | 12.84x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
-| Price / sales | 18.5x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
-| Price / book | 12.16x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
-| EV / EBITDA | 74.1x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
-| Price / free cash flow | 114.1x | Below 22x | ❌ fail | upper part of its range | What you pay for each dollar of real cash generated. |
+| Trailing P/E | 107.9x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
+| Forward P/E | 28.6x | Below 22x | ❌ fail |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
+| PEG (P/E to growth) | 14.32x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
+| Price / sales | 18.4x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
+| Price / book | 12.11x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
+| EV / EBITDA | 73.7x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
+| Price / free cash flow | 113.6x | Below 22x | ❌ fail | upper part of its range | What you pay for each dollar of real cash generated. |
 | Free-cash-flow yield | 0.9% | 4%+ | ❌ fail |  | Inverse of P/FCF. Compare with bond yields. |
 | Dividend yield | 0.0% | context | ⚪ |  | Income component, if any. |
 Historical multiples at fiscal year-ends (price / P/E / P/S / P/B / P/FCF):
@@ -98,59 +98,59 @@ Historical multiples at fiscal year-ends (price / P/E / P/S / P/B / P/FCF):
 | 2023-12-30 | $138.58 | 261.5x | 9.9x | 4.03x | 200.9x |
 | 2024-12-28 | $125.37 | 125.4x | 8.0x | 3.57x | 85.3x |
 | 2025-12-27 | $223.47 | 84.3x | 10.6x | 5.80x | 54.3x |
-**Fair-value range: $529.22 – $793.83** (mid $661.52, 30% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
+**Fair-value range: $529.22 – $793.83** (mid $661.52, 31% vs price). Price is below the fair-value range. Methods disagree sharply, so only the earnings-based range is used; treat it with extra caution.
 - Earnings: 17.64 forward EPS x 30-45 P/E for 50% growth → $529.22–$793.83 (primary)
 - Cash flow: 4.45 FCF/share at a 3.5%-6.0% yield → $74.09–$127.01 (cross-check (not blended))
-Analyst context (not a signal): 49 analysts, mean target $643.13, 48 buy / 6 hold / 0 sell.
+Analyst context (not a signal): 49 analysts, mean target $643.13, 47 buy / 7 hold / 0 sell.
 
 ## 5. Long-term technicals
 ```
- Stage .................. Stage 2: advancing — Price above a rising 30-week average.
- 50-day / 200-day SMA ... $498.96 / $449.25  (golden cross)
- 200-day slope (20d) .... 5.5%   Distance from 200-day: 12.9%
- 30-wk / 40-wk / 200-wk . $506.15 / $467.47 / $210.40
- Weekly RSI / Daily RSI . 53.5 / 49.6
- Monthly MACD ........... hist 17.419 (falling)
- Rel. strength vs SPY . 6m -1.4% · 12m 131.7%
- Volume up/down (26w) ... 0.87x   Last week vs avg: 0.24x
+ Stage .................. Stage 2 pullback / possible Stage 3 — Price has dipped below a rising 30-week average.
+ 50-day / 200-day SMA ... $491.97 / $453.91  (golden cross)
+ 200-day slope (20d) .... 5.6%   Distance from 200-day: 11.2%
+ 30-wk / 40-wk / 200-wk . $508.03 / $468.87 / $210.68
+ Weekly RSI / Daily RSI . 52.8 / 56.2
+ Monthly MACD ........... hist 17.276 (falling)
+ Rel. strength vs SPY . 6m -3.5% · 12m 128.9%
+ Volume up/down (26w) ... 0.88x   Last week vs avg: 0.15x
  3-yr range ............. $76.48 – $658.52  (-23% from 3-yr high)
 ```
 **Support zones (below price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $403.10 – $461.43 | 2 | 72 | 2026-08-31 | -14.8% |
-| $341.23 – $399.57 | 1 | 52 | 2026-11-23 | -27.0% |
-| $237.85 – $296.19 | 2 | 69 | 2026-01-19 | -47.3% |
-| $198.13 – $256.47 | 1 | 35 | 2024-03-04 | -55.2% |
+| $402.63 – $461.90 | 2 | 72 | 2026-08-31 | -14.4% |
+| $340.76 – $400.04 | 1 | 52 | 2026-11-23 | -26.6% |
+| $237.38 – $296.66 | 2 | 69 | 2026-01-19 | -47.1% |
+| $197.66 – $256.94 | 1 | 35 | 2024-03-04 | -55.0% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $560.20 – $618.53 | 2 | 73 | 2026-11-09 | 16.2% |
-| $629.35 – $687.69 | 1 | 51 | 2026-10-05 | 29.8% |
-Moving-average levels: 50-day SMA $498.96 (support) · 200-day SMA $449.25 (support) · 30-week SMA $506.15 (support) · 40-week SMA $467.47 (support) · 200-week SMA $210.40 (support)
+| $559.73 – $619.00 | 2 | 73 | 2026-11-09 | 16.7% |
+| $628.88 – $688.16 | 1 | 51 | 2026-10-05 | 30.4% |
+Moving-average levels: 50-day SMA $491.97 (support) · 200-day SMA $453.91 (support) · 30-week SMA $508.03 (resistance) · 40-week SMA $468.87 (support) · 200-week SMA $210.68 (support)
 Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 61.8% $298.82
 
 ## 6. Entry plan: ACCUMULATE → **ACCUMULATE (DCA)**
 - Healthy Stage 2 uptrend, not extended. Buy in tranches rather than all at once.
-- Leading the index by 132 points over 12 months.
+- Leading the index by 129 points over 12 months.
 
 | Level | Price | Basis |
 | --- | --- | --- |
-| Buy zone A | $403.10 – $461.43 | nearest strong support (2 touches, last 2026-08-31) |
-| Buy zone B | $341.23 – $399.57 | next support (1 touches, last 2026-11-23) |
+| Buy zone A | $402.63 – $461.90 | nearest strong support (2 touches, last 2026-08-31) |
+| Buy zone B | $340.76 – $400.04 | next support (1 touches, last 2026-11-23) |
 | Next resistance | $589.36 | first overhead level to clear |
 | Second resistance | $658.52 | next level above |
-| Breakout add | $691.13 | above the highest resistance / 52-week high |
-| Invalidation | $355.03 | weekly close below: stop adding, re-check the thesis |
+| Breakout add | $691.60 | above the highest resistance / 52-week high |
+| Invalidation | $353.46 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
 | Size | When | Why |
 | --- | --- | --- |
 | 34% | now | trend is healthy |
-| 33% | zone A $403.10-$461.43 | first pullback |
-| 33% | zone B $341.23-$399.57 or 2 months later | time or price diversification |
+| 33% | zone A $402.63-$461.90 | first pullback |
+| 33% | zone B $340.76-$400.04 or 2 months later | time or price diversification |
 From zone A midpoint: -18% to invalidation vs 36% to the next upside level → reward/risk 2:1.
-Next earnings: 2027-02-02 (in 46 days). Beat rate 100%.
+Next earnings: 2027-02-02 (in 42 days). Beat rate 100%.
 
 ## 7. Data quality
-Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 263 weekly / 500 daily bars.
+Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 500 daily bars.
 _Research tool, not financial advice. Verify key numbers in the company's filings before investing._
