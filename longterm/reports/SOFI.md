@@ -77,7 +77,7 @@ Sector: Financial Services / Credit Services · Mode: **Bank / lender / fintech*
 | --- | --- | --- | --- | --- | --- |
 | Trailing P/E | 24.3x | Below 30x | ✅ pass |  | Price divided by the last 12 months of earnings per share. |
 | Forward P/E | 14.9x | Below 20x | ✅ pass |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
-| PEG (P/E to growth) | 5.11x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
+| PEG (P/E to growth) | 5.22x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 3.7x | Below 6x | ✅ pass | middle of its own range | Useful when profits are small or volatile. |
 | Price / book | 1.53x | Below 3x | ✅ pass | middle of its own range | For a bank, book value is the anchor. Higher ROE justifies a higher multiple. |
 | Free-cash-flow yield | n/a | 4%+ | ⚪ |  | Inverse of P/FCF. Compare with bond yields. |
@@ -97,13 +97,13 @@ Analyst context (not a signal): 22 analysts, mean target $20.38, 11 buy / 10 hol
 ## 5. Long-term technicals
 ```
  Stage .................. Stage 4: declining — Price below a falling 30-week average.
- 50-day / 200-day SMA ... $14.36 / $16.44  (death cross)
- 200-day slope (20d) .... -3.6%   Distance from 200-day: -18.8%
+ 50-day / 200-day SMA ... $14.35 / $16.42  (death cross)
+ 200-day slope (20d) .... -3.5%   Distance from 200-day: -18.6%
  30-wk / 40-wk / 200-wk . $16.09 / $16.26 / $13.69
- Weekly RSI / Daily RSI . 39.2 / 48.9
+ Weekly RSI / Daily RSI . 39.1 / 49.5
  Monthly MACD ........... hist -1.233 (falling)
  Rel. strength vs SPY . 6m -26.1% · 12m -59.7%
- Volume up/down (26w) ... 0.59x   Last week vs avg: 0.09x
+ Volume up/down (26w) ... 0.6x   Last week vs avg: 0.09x
  3-yr range ............. $6.01 – $32.73  (-59% from 3-yr high)
 ```
 **Support zones (below price)**
@@ -111,16 +111,16 @@ Analyst context (not a signal): 22 analysts, mean target $20.38, 11 buy / 10 hol
 | --- | --- | --- | --- | --- |
 | $11.05 – $12.35 | 1 | 32 | 2023-07-31 | -12.4% |
 | $9.80 – $11.10 | 4 | 100 | 2023-12-25 | -21.8% |
-| $8.62 – $9.92 | 3 | 79 | 2024-02-26 | -30.6% |
+| $8.62 – $9.93 | 3 | 79 | 2024-02-26 | -30.6% |
 | $7.91 – $9.21 | 2 | 64 | 2025-04-07 | -35.9% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
 | $13.08 – $14.38 | 2 | 73 | 2026-10-12 | 2.8% |
-| $14.23 – $15.53 | 4 | 100 | 2026-07-27 | 11.4% |
-| $16.70 – $18.00 | 3 | 95 | 2026-11-02 | 29.8% |
+| $14.22 – $15.53 | 4 | 100 | 2026-07-27 | 11.4% |
+| $16.69 – $18.00 | 3 | 95 | 2026-11-02 | 29.8% |
 | $18.42 – $20.13 | 5 | 100 | 2026-08-24 | 44.6% |
-Moving-average levels: 50-day SMA $14.36 (resistance) · 200-day SMA $16.44 (resistance) · 30-week SMA $16.09 (resistance) · 40-week SMA $16.26 (resistance) · 200-week SMA $13.69 (resistance)
+Moving-average levels: 50-day SMA $14.35 (resistance) · 200-day SMA $16.42 (resistance) · 30-week SMA $16.09 (resistance) · 40-week SMA $16.26 (resistance) · 200-week SMA $13.69 (resistance)
 Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.8% $16.22
 
 ## 6. Entry plan: TREND REPAIR WATCH → **WAIT**
@@ -129,7 +129,7 @@ Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.
 | Level | Price | Basis |
 | --- | --- | --- |
 | Buy zone A | $9.80 – $11.10 | nearest strong support (4 touches, last 2023-12-25) |
-| Buy zone B | $8.62 – $9.92 | next support (3 touches, last 2024-02-26) |
+| Buy zone B | $8.62 – $9.93 | next support (3 touches, last 2024-02-26) |
 | Reclaim level | $14.88 | first sign the trend is repairing |
 | Confirmation | $16.26 | trend confirmed |
 | Breakout add | $33.55 | above the highest resistance / 52-week high |
@@ -141,9 +141,9 @@ Fibonacci (retracement of the 3-year advance): 38.2% $22.52 · 50% $19.37 · 61.
 | 25% | weekly close above $14.88 | trend repair begins |
 | 50% | weekly close above $16.26 | trend confirmed |
 From zone A midpoint: -11% to invalidation vs 42% to the next upside level → reward/risk 4:1.
-Next earnings: 2027-01-29 (in 35 days). Beat rate 75%.
+Next earnings: 2027-01-29 (in 34 days). Beat rate 75%.
 
 ## 7. Data quality
-Financials: SEC XBRL + Yahoo fallback, 4 fiscal years (2022-12-31 → 2025-12-31). Prices: 262 weekly / 500 daily bars.
+Financials: SEC XBRL + Yahoo fallback, 4 fiscal years (2022-12-31 → 2025-12-31). Prices: 262 weekly / 501 daily bars.
 Unavailable metrics: 5-yr revenue CAGR, 3-yr net income CAGR, Pricing power (gross margin level).
 _Research tool, not financial advice. Verify key numbers in the company's filings before investing._

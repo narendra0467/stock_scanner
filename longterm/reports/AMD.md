@@ -83,7 +83,7 @@ Sector: Technology / Semiconductors · Mode: **Semiconductor / hardware** · Key
 | --- | --- | --- | --- | --- | --- |
 | Trailing P/E | 102.8x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
 | Forward P/E | 27.3x | Below 22x | 🟡 near |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
-| PEG (P/E to growth) | 14.26x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
+| PEG (P/E to growth) | 13.59x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 17.5x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
 | Price / book | 11.54x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
 | EV / EBITDA | 70.2x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
@@ -106,13 +106,13 @@ Analyst context (not a signal): 49 analysts, mean target $643.33, 47 buy / 7 hol
 ## 5. Long-term technicals
 ```
  Stage .................. Stage 2 pullback / possible Stage 3 — Price has dipped below a rising 30-week average.
- 50-day / 200-day SMA ... $487.24 / $456.70  (golden cross)
- 200-day slope (20d) .... 5.7%   Distance from 200-day: 5.3%
- 30-wk / 40-wk / 200-wk . $507.94 / $475.42 / $212.60
- Weekly RSI / Daily RSI . 50.5 / 53.1
+ 50-day / 200-day SMA ... $485.44 / $458.08  (golden cross)
+ 200-day slope (20d) .... 5.8%   Distance from 200-day: 5.0%
+ 30-wk / 40-wk / 200-wk . $507.72 / $475.26 / $212.56
+ Weekly RSI / Daily RSI . 50.6 / 52
  Monthly MACD ........... hist 15.754 (falling)
  Rel. strength vs SPY . 6m -6.5% · 12m 106.9%
- Volume up/down (26w) ... 0.92x   Last week vs avg: 0.07x
+ Volume up/down (26w) ... 0.91x   Last week vs avg: 0.07x
  3-yr range ............. $76.48 – $658.52  (-27% from 3-yr high)
 ```
 **Support zones (below price)**
@@ -127,7 +127,7 @@ Analyst context (not a signal): 49 analysts, mean target $643.33, 47 buy / 7 hol
 | --- | --- | --- | --- | --- |
 | $560.61 – $618.12 | 2 | 73 | 2026-11-09 | 22.5% |
 | $629.77 – $687.27 | 1 | 51 | 2026-10-05 | 36.9% |
-Moving-average levels: 50-day SMA $487.24 (resistance) · 200-day SMA $456.70 (support) · 30-week SMA $507.94 (resistance) · 40-week SMA $475.42 (support) · 200-week SMA $212.60 (support)
+Moving-average levels: 50-day SMA $485.44 (resistance) · 200-day SMA $458.08 (support) · 30-week SMA $507.72 (resistance) · 40-week SMA $475.26 (support) · 200-week SMA $212.56 (support)
 Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 61.8% $298.82
 
 ## 6. Entry plan: BUY ZONE NOW → **BUY NOW**
@@ -149,8 +149,8 @@ Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 6
 | 25% | zone B $341.65-$399.15 | if the market gives a deeper dip |
 | 25% | after the next earnings report or on a weekly close above $589.36 | confirmation |
 From zone A midpoint: -19% to invalidation vs 36% to the next upside level → reward/risk 1.9:1.
-Next earnings: 2027-02-02 (in 39 days). Beat rate 100%.
+Next earnings: 2027-02-02 (in 38 days). Beat rate 100%.
 
 ## 7. Data quality
-Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 500 daily bars.
+Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 501 daily bars.
 _Research tool, not financial advice. Verify key numbers in the company's filings before investing._

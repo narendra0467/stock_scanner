@@ -5,7 +5,7 @@
   "exchange": "NasdaqGS",
   "currency": "USD",
   "benchmark": "SPY",
-  "asOf": "2026-12-25T01:53:46.078Z",
+  "asOf": "2026-12-26T01:49:44.006Z",
   "priceDate": "2026-12-24",
   "price": 13.36,
   "marketCap": 17339146240,
@@ -475,8 +475,8 @@
       },
       {
         "label": "PEG (P/E to growth)",
-        "value": 5.11,
-        "display": "5.11x",
+        "value": 5.22,
+        "display": "5.22x",
         "ideal": "Below 1.5x",
         "status": "fail",
         "weight": 2,
@@ -599,29 +599,29 @@
     "asOf": "2026-12-24",
     "close": 13.36,
     "barsWeekly": 262,
-    "barsDaily": 500,
+    "barsDaily": 501,
     "stage": {
       "stage": 4,
       "label": "Stage 4: declining",
       "reason": "Price below a falling 30-week average."
     },
     "movingAverages": {
-      "sma50d": 14.36,
-      "sma200d": 16.44,
-      "slope200d20d": -0.0358,
-      "sma10w": 13.97,
+      "sma50d": 14.35,
+      "sma200d": 16.42,
+      "slope200d20d": -0.035,
+      "sma10w": 13.98,
       "sma30w": 16.09,
-      "slope30w10w": -0.0546,
+      "slope30w10w": -0.0545,
       "sma40w": 16.26,
       "sma200w": 13.69,
       "goldenCross": false,
       "crossedRecently": null
     },
-    "distanceFrom200d": -0.1876,
-    "distanceFrom40w": -0.1781,
+    "distanceFrom200d": -0.1863,
+    "distanceFrom40w": -0.1782,
     "momentum": {
-      "rsiWeekly": 39.2,
-      "rsiDaily": 48.9,
+      "rsiWeekly": 39.1,
+      "rsiDaily": 49.5,
       "macdMonthlyHistogram": -1.233,
       "macdMonthlyRising": false,
       "macdMonthlyAboveSignal": false
@@ -631,7 +631,7 @@
       "m12": -0.597
     },
     "volume": {
-      "upDownRatio26w": 0.59,
+      "upDownRatio26w": 0.6,
       "lastWeekVsAverage": 0.09
     },
     "range": {
@@ -643,8 +643,8 @@
       "low3y": 6.01,
       "pctFromHigh3y": -0.5918
     },
-    "atrWeekly": 1.63,
-    "atrWeeklyPct": 0.1219,
+    "atrWeekly": 1.64,
+    "atrWeeklyPct": 0.1224,
     "supports": [
       {
         "type": "support",
@@ -669,7 +669,7 @@
       {
         "type": "support",
         "low": 8.62,
-        "high": 9.92,
+        "high": 9.93,
         "center": 9.27,
         "touches": 3,
         "strength": 79,
@@ -698,7 +698,7 @@
       },
       {
         "type": "support",
-        "low": 6.67,
+        "low": 6.66,
         "high": 7.97,
         "center": 7.32,
         "touches": 2,
@@ -709,7 +709,7 @@
       {
         "type": "support",
         "low": 6.13,
-        "high": 7.43,
+        "high": 7.44,
         "center": 6.78,
         "touches": 2,
         "strength": 60,
@@ -770,7 +770,7 @@
       },
       {
         "type": "resistance",
-        "low": 14.23,
+        "low": 14.22,
         "high": 15.53,
         "center": 14.88,
         "touches": 4,
@@ -780,7 +780,7 @@
       },
       {
         "type": "resistance",
-        "low": 16.7,
+        "low": 16.69,
         "high": 18,
         "center": 17.35,
         "touches": 3,
@@ -833,33 +833,33 @@
     "dynamicLevels": [
       {
         "label": "50-day SMA",
-        "price": 14.36,
+        "price": 14.35,
         "role": "resistance",
-        "distancePct": 0.0751
+        "distancePct": 0.0738
       },
       {
         "label": "200-day SMA",
-        "price": 16.44,
+        "price": 16.42,
         "role": "resistance",
-        "distancePct": 0.2309
+        "distancePct": 0.2289
       },
       {
         "label": "30-week SMA",
         "price": 16.09,
         "role": "resistance",
-        "distancePct": 0.2041
+        "distancePct": 0.2043
       },
       {
         "label": "40-week SMA",
         "price": 16.26,
         "role": "resistance",
-        "distancePct": 0.2167
+        "distancePct": 0.2168
       },
       {
         "label": "200-week SMA",
         "price": 13.69,
         "role": "resistance",
-        "distancePct": 0.0243
+        "distancePct": 0.0244
       }
     ],
     "fibonacci": {
@@ -885,7 +885,7 @@
     },
     "zoneB": {
       "low": 8.62,
-      "high": 9.92,
+      "high": 9.93,
       "basis": "next support (3 touches, last 2024-02-26)"
     },
     "reclaim": 14.88,
@@ -921,7 +921,7 @@
       "Lagging the index by 60 points over 12 months.",
       "Red flag: Share count grew 39% over 3 years (heavy dilution)."
     ],
-    "earningsInDays": 35,
+    "earningsInDays": 34,
     "capitulation": false
   },
   "snapshot": {
@@ -962,7 +962,7 @@
     "firstFiscalYear": "2022-12-31",
     "latestFiscalYear": "2025-12-31",
     "weeklyBars": 262,
-    "dailyBars": 500,
+    "dailyBars": 501,
     "benchmarkBars": 262,
     "metricsUnavailable": [
       "5-yr revenue CAGR",

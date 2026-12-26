@@ -5,7 +5,7 @@
   "exchange": "NasdaqGS",
   "currency": "USD",
   "benchmark": "SPY",
-  "asOf": "2026-12-25T01:53:46.640Z",
+  "asOf": "2026-12-26T01:49:44.549Z",
   "priceDate": "2026-12-24",
   "price": 481.1,
   "marketCap": 796252045312,
@@ -629,8 +629,8 @@
       },
       {
         "label": "PEG (P/E to growth)",
-        "value": 14.26,
-        "display": "14.26x",
+        "value": 13.59,
+        "display": "13.59x",
         "ideal": "Below 1.5x",
         "status": "fail",
         "weight": 2,
@@ -783,29 +783,29 @@
     "asOf": "2026-12-24",
     "close": 481.1,
     "barsWeekly": 262,
-    "barsDaily": 500,
+    "barsDaily": 501,
     "stage": {
       "stage": 2,
       "label": "Stage 2 pullback / possible Stage 3",
       "reason": "Price has dipped below a rising 30-week average."
     },
     "movingAverages": {
-      "sma50d": 487.24,
-      "sma200d": 456.7,
-      "slope200d20d": 0.0572,
-      "sma10w": 468.98,
-      "sma30w": 507.94,
-      "slope30w10w": 0.0636,
-      "sma40w": 475.42,
-      "sma200w": 212.6,
+      "sma50d": 485.44,
+      "sma200d": 458.08,
+      "slope200d20d": 0.058,
+      "sma10w": 468.33,
+      "sma30w": 507.72,
+      "slope30w10w": 0.0631,
+      "sma40w": 475.26,
+      "sma200w": 212.56,
       "goldenCross": true,
       "crossedRecently": null
     },
-    "distanceFrom200d": 0.0534,
-    "distanceFrom40w": 0.012,
+    "distanceFrom200d": 0.0503,
+    "distanceFrom40w": 0.0123,
     "momentum": {
-      "rsiWeekly": 50.5,
-      "rsiDaily": 53.1,
+      "rsiWeekly": 50.6,
+      "rsiDaily": 52,
       "macdMonthlyHistogram": 15.754,
       "macdMonthlyRising": false,
       "macdMonthlyAboveSignal": true
@@ -815,7 +815,7 @@
       "m12": 1.0693
     },
     "volume": {
-      "upDownRatio26w": 0.92,
+      "upDownRatio26w": 0.91,
       "lastWeekVsAverage": 0.07
     },
     "range": {
@@ -1027,33 +1027,33 @@
     "dynamicLevels": [
       {
         "label": "50-day SMA",
-        "price": 487.24,
+        "price": 485.44,
         "role": "resistance",
-        "distancePct": 0.0128
+        "distancePct": 0.009
       },
       {
         "label": "200-day SMA",
-        "price": 456.7,
+        "price": 458.08,
         "role": "support",
-        "distancePct": -0.0507
+        "distancePct": -0.0479
       },
       {
         "label": "30-week SMA",
-        "price": 507.94,
+        "price": 507.72,
         "role": "resistance",
-        "distancePct": 0.0558
+        "distancePct": 0.0553
       },
       {
         "label": "40-week SMA",
-        "price": 475.42,
+        "price": 475.26,
         "role": "support",
-        "distancePct": -0.0118
+        "distancePct": -0.0121
       },
       {
         "label": "200-week SMA",
-        "price": 212.6,
+        "price": 212.56,
         "role": "support",
-        "distancePct": -0.5581
+        "distancePct": -0.5582
       }
     ],
     "fibonacci": {
@@ -1113,7 +1113,7 @@
       "Leading the index by 107 points over 12 months."
     ],
     "warnings": [],
-    "earningsInDays": 39,
+    "earningsInDays": 38,
     "capitulation": false
   },
   "snapshot": {
@@ -1154,7 +1154,7 @@
     "firstFiscalYear": "2016-12-31",
     "latestFiscalYear": "2025-12-27",
     "weeklyBars": 262,
-    "dailyBars": 500,
+    "dailyBars": 501,
     "benchmarkBars": 262,
     "metricsUnavailable": [],
     "warnings": [],

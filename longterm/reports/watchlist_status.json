@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T01:53:47.042Z",
+  "updated": "2026-12-26T01:49:44.951Z",
   "rows": [
     {
       "symbol": "SOFI",
@@ -10,7 +10,7 @@
       "stage": "Stage 4: declining",
       "zoneA": "$9.80-$11.10",
       "from200d": "-19%",
-      "rsiW": 39.2,
+      "rsiW": 39.1,
       "fired": [],
       "suppressed": [],
       "holding": false
@@ -24,7 +24,7 @@
       "stage": "Stage 2 pullback / possible Stage 3",
       "zoneA": "$403.51-$461.02",
       "from200d": "5%",
-      "rsiW": 50.5,
+      "rsiW": 50.6,
       "fired": [],
       "suppressed": [
         "buy-zone"
