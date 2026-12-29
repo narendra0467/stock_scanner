@@ -1,30 +1,30 @@
 {
-  "updated": "2026-12-26T01:49:44.951Z",
+  "updated": "2026-12-29T04:01:40.849Z",
   "rows": [
     {
       "symbol": "SOFI",
-      "price": 13.36,
+      "price": 13.15,
       "grade": "C",
       "timing": "TREND REPAIR WATCH",
       "action": "WAIT",
       "stage": "Stage 4: declining",
-      "zoneA": "$9.80-$11.10",
-      "from200d": "-19%",
-      "rsiW": 39.1,
+      "zoneA": "$9.79-$11.11",
+      "from200d": "-20%",
+      "rsiW": 38.4,
       "fired": [],
       "suppressed": [],
       "holding": false
     },
     {
       "symbol": "AMD",
-      "price": 481.1,
+      "price": 484.13,
       "grade": "B",
       "timing": "BUY ZONE NOW",
       "action": "BUY NOW",
       "stage": "Stage 2 pullback / possible Stage 3",
-      "zoneA": "$403.51-$461.02",
+      "zoneA": "$403.38-$461.15",
       "from200d": "5%",
-      "rsiW": 50.6,
+      "rsiW": 50.9,
       "fired": [],
       "suppressed": [
         "buy-zone"
