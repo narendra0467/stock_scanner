@@ -10,6 +10,8 @@
   "scripts": {
     "report": "node cli.js",
     "serve": "node server.js",
+    "movers:digest": "node src/movers/digest.js",
+    "movers:test": "node --test test/movers.test.js",
     "lt:scan": "node longterm/cli.js",
     "lt:monitor": "node longterm/monitor/monitorCli.js",
     "lt:watchlist": "node longterm/monitor/watchlistCli.js",

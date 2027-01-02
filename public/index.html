@@ -139,6 +139,7 @@
   .hidden { display:none; }
   @media (max-width:620px){ .hero h1{ font-size:30px; } th:nth-child(2),td:nth-child(2){ display:none; } }
 </style>
+<link rel="stylesheet" href="/movers.css" />
 </head>
 <body>
 <div class="aurora"></div>
@@ -148,9 +149,13 @@
 <div class="wrap">
   <header>
     <div class="brand"><span class="logo"><b>◆</b></span><span>Stock<span class="grad-text">Scanner</span></span></div>
-    <span class="pill-tag">NASDAQ · TSX · free</span>
+    <nav class="scanner-nav" aria-label="Stock Scanner">
+      <a href="#reports" aria-current="page">Stock reports</a>
+      <a href="#biggest-movers">Biggest Movers</a>
+    </nav>
   </header>
 
+  <main id="reports">
   <section class="hero">
     <h1>Understand <span class="g">any stock</span><br/>in seconds.</h1>
     <p>Type a ticker for a full fundamental report — sector-aware 0–100 score, bull &amp; bear case, and plain-English explanations. Built for learning.</p>
@@ -189,6 +194,113 @@
   <div class="footer-note">
     Educational / informational only — not financial advice. Data via Yahoo Finance (unofficial; may be delayed).
   </div>
+  </main>
+
+  <main id="biggest-movers" hidden>
+    <div class="mv-heading">
+      <h1>Biggest Movers</h1>
+      <div class="mv-switch" id="mv-period" role="group" aria-label="Return period">
+        <button data-value="month" aria-pressed="true">This month</button>
+        <button data-value="week">This week</button>
+        <button data-value="day">Today</button>
+      </div>
+    </div>
+    <div id="mv-loading" role="status" class="mv-panel">
+      <p id="mv-message">Gathering three months of daily prices…</p>
+      <progress id="mv-progress" aria-label="Stocks loaded"></progress>
+      <button id="mv-retry" hidden>Try again</button>
+    </div>
+    <div id="mv-results" hidden>
+      <div class="mv-meta">
+        <span id="mv-dates"></span>
+        <button id="mv-refresh" title="Checks the latest available 15-minute snapshot">↻ Refresh</button>
+      </div>
+      <div id="mv-coverage" hidden></div>
+      <section class="mv-hero mv-panel" id="mv-summary" aria-live="polite"></section>
+      <section class="mv-panel">
+        <div class="mv-heading">
+          <h2>Market strength</h2>
+          <div class="mv-switch" id="mv-universe" role="group" aria-label="Rank by">
+            <button data-value="groups" aria-pressed="true">Groups</button>
+            <button data-value="sectors">Sectors</button>
+          </div>
+        </div>
+        <p class="mv-note" id="mv-method"></p>
+        <div id="mv-ranks"></div>
+        <button class="mv-more" id="mv-expand"></button>
+        <details class="mv-guide">
+          <summary>How to read these rankings</summary>
+          <p>Today uses the latest regular-session price against the prior close. This week compares completed closes five trading days apart. This month starts at the last close on or before 30 calendar days ago.</p>
+          <p>Groups use the simple average of available stock returns. Sector returns come from their own ETFs. Breadth counts how many S&amp;P 500 members in that sector rose. SPY tracks the S&amp;P 500.</p>
+          <p><b>Still running</b> beat SPY over the month and week. <b>Cooling off</b> beat SPY over the month and fell at least 2% this week. This takes priority if both apply. <b>Turning up</b> fell over the month, then rose at least 1% this week and beat SPY. Other groups are <b>Mixed</b>.</p>
+          <p>A weak match has a daily return correlation below 0.20 with the rest of its group over the last 30 completed sessions, using at least 15 shared observations.</p>
+        </details>
+      </section>
+
+      <section class="mv-stocks">
+        <div class="mv-heading">
+          <h2>Stock movers</h2>
+          <div class="mv-tools">
+            <input type="search" id="mv-search" aria-label="Search by ticker or company" placeholder="Search ticker or company" maxlength="60">
+            <button id="mv-edit">Edit list</button>
+          </div>
+        </div>
+        <div class="mv-filters">
+          <div class="mv-switch" id="mv-filters" role="group" aria-label="Filter stocks">
+            <button data-value="gains" aria-pressed="true">Biggest gains</button>
+            <button data-value="drops">Biggest drops</button>
+          </div>
+          <div class="mv-switch" id="mv-scope" role="group" aria-label="Stock list">
+            <button data-value="all" aria-pressed="true">All stocks</button>
+            <button data-value="index">S&amp;P 500</button>
+            <button data-value="mine">My stocks</button>
+          </div>
+        </div>
+        <p class="mv-note" id="mv-count" role="status"></p>
+        <div id="mv-cards"></div>
+        <button id="mv-next" class="mv-more">Show more stocks</button>
+      </section>
+      <div class="mv-sources" id="mv-sources"></div>
+    </div>
+
+    <section class="mv-panel" id="mv-alerts">
+      <h2>Email alerts</h2>
+      <div class="mv-mail">
+        <form id="mv-settings">
+          <label for="mv-email">Email address</label>
+          <input type="email" id="mv-email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
+          <label><input type="checkbox" id="mv-day"> Every day <small>including weekends</small></label>
+          <label><input type="checkbox" id="mv-week"> Every Friday <small>after the US close</small></label>
+          <label><input type="checkbox" id="mv-month"> Every month <small>on the 1st</small></label>
+          <button type="submit" class="mv-primary">Save preferences</button>
+          <p class="mv-note" id="mv-saved" role="status"></p>
+        </form>
+        <div class="mv-preview">
+          <label for="mv-frequency">Email preview</label>
+          <select id="mv-frequency"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select>
+          <pre id="mv-copy">Waiting for verified prices…</pre>
+        </div>
+      </div>
+      <p class="mv-note">Daily updates use the latest close on weekends and holidays. Saving here does not start or change scheduled emails.
+        <a href="https://github.com/narendra0467/stock_scanner#email-delivery" target="_blank" rel="noopener noreferrer">Set up personal email delivery ↗</a></p>
+    </section>
+    <p class="mv-footer">A big move is not a buy signal. Strong sectors can cool off fast.<br>For education only, not investment advice.</p>
+
+    <dialog id="mv-detail" aria-labelledby="mv-detail-title">
+      <form method="dialog"><button aria-label="Close chart" class="mv-close">×</button></form>
+      <div id="mv-chart"></div>
+    </dialog>
+    <dialog id="mv-editor" aria-labelledby="mv-edit-title">
+      <h2 id="mv-edit-title">My stocks</h2>
+      <form id="mv-list">
+        <label for="mv-symbols">US tickers separated by commas or spaces</label>
+        <textarea id="mv-symbols" rows="5" spellcheck="false" maxlength="600" required></textarea>
+        <p class="mv-note" id="mv-list-note" role="status"></p>
+        <button type="button" id="mv-cancel">Cancel</button>
+        <button type="submit" class="mv-primary">Save list</button>
+      </form>
+    </dialog>
+  </main>
 </div>
 
 <script>
@@ -294,5 +406,6 @@ $('addBtn').onclick = addToCompare;
 tickerInput.addEventListener('keydown', e=>{ if(e.key==='Enter') loadReport(); });
 renderChips();
 </script>
+<script type="module" src="/movers.js"></script>
 </body>
 </html>

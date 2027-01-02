@@ -1,0 +1,40 @@
+name: Biggest Movers
+on:
+  schedule:
+    - cron: '10 17 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      period:
+        description: Preview only, no email
+        type: choice
+        options: [day, week, month]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biggest-movers-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preview without sending
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PERIOD: ${{ inputs.period }}
+        run: node src/movers/digest.js "$PERIOD"
+      - name: Refresh and deliver to the configured personal mailbox
+        if: github.event_name == 'schedule'
+        env:
+          MOVERS_GMAIL: ${{ secrets.MOVERS_GMAIL }}
+          MOVERS_APP_PASSWORD: ${{ secrets.MOVERS_APP_PASSWORD }}
+          MOVERS_PERIODS: ${{ vars.MOVERS_PERIODS || 'day' }}
+        run: python3 src/movers/send_digest.py

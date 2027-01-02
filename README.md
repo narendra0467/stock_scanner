@@ -11,6 +11,54 @@ No API key. No paid data feed. No account. Just Node.js + free Yahoo Finance dat
 
 ---
 
+## Biggest Movers
+
+Run `npm run serve` and open [Biggest Movers](http://localhost:5050/#biggest-movers).
+Switch between 30 calendar days, five trading sessions and the latest session.
+Select a group or sector to see its members, or a stock to inspect the candles.
+Press Enter in search to look up another US ticker. **Edit list** saves up to 50
+tickers in the current browser.
+
+The first visit loads the [S&P 500 list](https://github.com/datasets/s-and-p-500-companies),
+all 22 groups, the [11 sector ETFs](https://www.ssga.com/us/en/individual/capabilities/equities/sector-investing/select-sector-etfs)
+and SPY. [Yahoo Finance](https://finance.yahoo.com/quote/SPY/history/) supplies three
+months of daily OHLC prices in USD, adjusted for splits. The server shares a snapshot
+for 15 minutes. Quotes can be delayed. Missing comparisons are listed and excluded.
+Group averages use equal weights and sector rankings use ETF returns. The news notes
+match headlines about leading companies to the selected dates. Check the linked
+articles before attributing a move to any event.
+
+### Email delivery
+
+The page saves preferences and previews the digest. Preferences stay in the current
+browser on hosted sites. On localhost they are saved in the ignored
+`.movers-alerts.json` file. The public dashboard cannot change a private GitHub schedule.
+
+The **Biggest Movers** GitHub Actions workflow runs at 5:10 pm Eastern every day.
+It skips email until the repository owner configures both
+[Actions secrets](https://github.com/narendra0467/stock_scanner/settings/secrets/actions).
+
+| Secret | Value |
+| --- | --- |
+| `MOVERS_GMAIL` | Personal Gmail address used as both sender and recipient |
+| `MOVERS_APP_PASSWORD` | A [Google app password](https://support.google.com/mail/answer/185833) for that account with two-step verification enabled |
+
+Keep credentials in secrets. Never enter your Google sign-in password or commit
+credentials. The default is one daily digest, including the most recent close on
+weekends and holidays. To change this, set the repository variable `MOVERS_PERIODS`
+to a comma-separated selection of `day`, `week` (Fridays), and `month` (the first).
+Disable the workflow or remove its secrets to stop delivery.
+
+Each digest fetches fresh SPY and group prices. Missing data or an open session
+blocks delivery. A manual workflow run only previews the digest. To preview locally
+or run the offline checks, use the following commands.
+
+```bash
+npm run movers:digest -- day   # also accepts week or month
+npm run movers:test
+python3 -B -m unittest discover -s test
+```
+
 ## Long-Term Investor Scanner (`longterm/`)
 
 A second, standalone scanner for 1–3+ year holds lives in `longterm/`: business grade A–D from 5–10 years of SEC/Yahoo statements, valuation vs the stock's own history, long-term support/resistance and stage analysis, an entry plan with buy zones and invalidation, and a 20–25 name watchlist that sends Telegram alerts from GitHub Actions. It shares no code with the report scanner described below.

@@ -1,5 +1,5 @@
 // server.js — tiny zero-dependency local dashboard for the stock scanner.
-// Serves public/index.html and two JSON/HTML endpoints that reuse the same engine.
+// Serves the fundamental report and Biggest Movers tabs.
 //   GET /                     -> dashboard page
 //   GET /api/report?ticker=MU -> { facts, scored, narrative }
 //   GET /api/html?ticker=MU   -> full rendered HTML report (self-contained doc)
@@ -13,6 +13,7 @@ import { fetchFundamentals } from './src/data.js';
 import { scoreStock } from './src/scoring.js';
 import { buildNarrative } from './src/narrative.js';
 import { renderHtml } from './src/report.js';
+import { moversApi } from './src/movers/api.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 5050;
@@ -44,6 +45,14 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const path = url.pathname;
 
+    if (path === '/api/movers' || path.startsWith('/api/movers/')) {
+      return await moversApi(req, res, url);
+    }
+    if (['/movers.js', '/movers.css', '/candles.js'].includes(path)) {
+      const body = await readFile(join(__dirname, 'public', path.slice(1)), 'utf8');
+      return send(res, 200, body, path.endsWith('.css') ? 'text/css' : 'text/javascript');
+    }
+
     if (path === '/' || path === '/index.html') {
       const html = await readFile(join(__dirname, 'public', 'index.html'), 'utf8');
       return send(res, 200, html, 'text/html; charset=utf-8');
@@ -69,7 +78,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST, () => {
   console.log(`\n  📊 stock-scanner dashboard running:\n     http://localhost:${PORT}\n`);
   console.log('  Educational / informational only — not financial advice.');
   console.log('  Press Ctrl+C to stop.\n');
