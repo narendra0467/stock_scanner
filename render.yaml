@@ -8,6 +8,9 @@ services:
     name: stock-scanner
     runtime: node
     plan: free
-    buildCommand: npm install
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    buildCommand: npm ci --omit=dev
     startCommand: node server.js
     autoDeploy: true

@@ -1,5 +1,4 @@
-// server.js — tiny zero-dependency local dashboard for the stock scanner.
-// Serves the fundamental report and Biggest Movers tabs.
+// Dashboard for stock reports, the personal scanner and Biggest Movers.
 //   GET /                     -> dashboard page
 //   GET /api/report?ticker=MU -> { facts, scored, narrative }
 //   GET /api/html?ticker=MU   -> full rendered HTML report (self-contained doc)
@@ -14,6 +13,7 @@ import { scoreStock } from './src/scoring.js';
 import { buildNarrative } from './src/narrative.js';
 import { renderHtml } from './src/report.js';
 import { moversApi } from './src/movers/api.js';
+import { scannerApi, schedule, privateRequest } from './src/scanner/api.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 5050;
@@ -44,6 +44,14 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const path = url.pathname;
+
+    if (path === '/api/scanner' || path.startsWith('/api/scanner/')) return await scannerApi(req,res,url);
+    if (path === '/admin' && !privateRequest(req)) return send(res,403,'Local access only','text/plain');
+    if (['/scanner','/admin','/scanner.js','/scanner.css','/signalChart.js','/scanViews.js','/researchViews.js'].includes(path)) {
+      const file = path.includes('.') ? path.slice(1) : 'scanner.html';
+      const type = file.endsWith('js') ? 'text/javascript' : file.endsWith('css') ? 'text/css' : 'text/html';
+      return send(res,200,await readFile(join(__dirname,'public',file),'utf8'),type+'; charset=utf-8');
+    }
 
     if (path === '/api/movers' || path.startsWith('/api/movers/')) {
       return await moversApi(req, res, url);
@@ -79,6 +87,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, process.env.HOST, () => {
+  schedule();
   console.log(`\n  📊 stock-scanner dashboard running:\n     http://localhost:${PORT}\n`);
   console.log('  Educational / informational only — not financial advice.');
   console.log('  Press Ctrl+C to stop.\n');

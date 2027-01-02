@@ -368,6 +368,7 @@ function navigate() {
   document.getElementById('reports').hidden = movers;
   document.getElementById('biggest-movers').hidden = !movers;
   for (const tab of document.querySelectorAll('.scanner-nav a')) {
+    if (!tab.hash) continue;
     if (tab.hash === (movers ? '#biggest-movers' : '#reports')) tab.setAttribute('aria-current','page');
     else tab.removeAttribute('aria-current');
   }

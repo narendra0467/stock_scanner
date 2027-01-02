@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanner · StockScanner</title>
+<link rel="stylesheet" href="/scanner.css">
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="/"><i>◆</i> Stock<span>Scanner</span></a>
+    <nav aria-label="Stock Scanner"><a href="/#reports">Stock reports</a><a href="/scanner" aria-current="page">Scanner</a><a href="/#biggest-movers">Biggest Movers</a></nav>
+    <button id="theme" aria-label="Switch light and dark mode">◐</button>
+  </header>
+  <main>
+    <div class="top">
+      <div><small class="eyebrow">US MARKET &nbsp; / &nbsp; END OF DAY</small><h1 id="title">Signal overview</h1></div>
+      <div class="tools">
+        <form id="search-form"><input id="search" type="search" placeholder="Find a ticker" aria-label="Find a ticker" maxlength="30"></form>
+        <button id="edit">Edit list</button>
+        <button id="run" class="primary" hidden>Run scan</button>
+      </div>
+    </div>
+    <div id="stamp" class="sub"></div>
+    <nav id="views" aria-label="Scanner views"></nav>
+    <div id="loading" aria-live="polite"><progress></progress> Opening saved results…</div>
+    <div id="issues" role="alert"></div>
+    <div id="main"></div>
+    <div id="content"></div>
+  </main>
+  <footer>
+    <b>Educational tool, not financial advice.</b> Counts summarize observations. They are not instructions to buy or sell.
+    Quotes are delayed. A technical signal can fail. Filings can be months old. Options involve risk.
+    <a href="#activity">Scanner alerts</a> · <a href="/#biggest-movers">Movers preferences</a>
+  </footer>
+</div>
+<dialog id="editor">
+  <form id="editor-form">
+    <h2>Edit watchlist</h2>
+    <label for="symbols">US tickers in your preferred order · up to 60</label>
+    <textarea id="symbols" rows="7" maxlength="900" spellcheck="false" required></textarea>
+    <div class="line"><button type="button" id="undo">Undo</button><button type="button" id="reset">Restore defaults</button></div>
+    <label>Near the 200-week EMA <select id="near"><option>3</option><option>5</option><option>10</option></select> %</label>
+    <p class="sub" id="storage"></p>
+    <div class="line"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Save list</button></div>
+  </form>
+</dialog>
+<dialog id="popup"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="dialog-data"></div></dialog>
+<script type="module" src="/scanner.js"></script>
+</body>
+</html>

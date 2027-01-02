@@ -5,3 +5,6 @@ node_modules/
 _t.mjs
 longterm/cache/
 .movers-alerts.json
+.scanner/
+.env
+__pycache__/

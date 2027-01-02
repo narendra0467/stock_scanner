@@ -11,6 +11,34 @@ No API key. No paid data feed. No account. Just Node.js + free Yahoo Finance dat
 
 ---
 
+## Personal scanner
+
+Use Node.js 22.13 or later. Install project dependencies with `npm ci`,
+then start `npm run serve` and open the [Scanner](http://127.0.0.1:5050/scanner).
+The first visit downloads prices. **Edit list** changes the default 38 companies
+and three ETFs. The [local activity page](http://127.0.0.1:5050/admin) shows
+run history, alerts and a manual refresh.
+
+- **Nine checks** combines candles, EMA trends, RSI, levels, earnings, reported purchases,
+  peer returns and a cash-secured put screen. Expand the risk calculator for position sizing.
+- **Setups** tracks daily and completed weekly breakouts through Watch, Triggered
+  and Confirmed. Drill into any card to see its history and historical outcomes.
+- **8 / 21 EMA**, **RSI** and **200-week** drill into crosses, divergences and proximity.
+- **Earnings** shows the next 45 days and the option market's priced range where available.
+  **Puts** shows liquidity, historical declines, modeled expiry probability and maximum loss.
+- **Filings** checks public House and SEC reports. SEC access needs a contact email
+  in the ignored local file `.scanner/sec-contact` or a descriptive `SEC_USER_AGENT`
+  with contact details. Restart the server after configuration. Avoid committing personal settings.
+
+Run `npm run scan` for a one-off refresh, or `npm run scan -- --filings --history`
+to include the investor and historical fund reports. Prices, stage changes and up to
+14 daily backups stay in `.scanner/`. The server must remain running for the
+5:15 pm Eastern trading-day refresh. Enable optional personal Gmail notifications in
+**Activity** after setting `MOVERS_GMAIL` and `MOVERS_APP_PASSWORD` in the local environment.
+The calendar-day Biggest Movers email job below runs independently.
+
+See [DESIGN.md](DESIGN.md) for the exact rules, source limitations, test commands and recovery steps.
+
 ## Biggest Movers
 
 Run `npm run serve` and open [Biggest Movers](http://localhost:5050/#biggest-movers).
@@ -92,7 +120,7 @@ It works for NASDAQ names (`MU`, `AAPL`, `NVDA`) and TSX names using the **`.TO`
 
 ## Quick start
 
-Requires **Node.js 18+** (uses built-in `fetch` and ES modules).
+Requires **Node.js 22.13+** for built-in SQLite. Node.js 24 is recommended.
 
 ```bash
 git clone <your-repo-url> stock-scanner
@@ -123,7 +151,7 @@ npm run serve        # then open http://localhost:5050
 
 You get a search box (type a ticker → the full report renders in the page), a **Compare**
 mode that ranks several tickers in one sortable table, and an "open in new tab" link.
-It's a local-only, zero-dependency server (Node's built-in `http`) reusing the same engine.
+The server uses Node's built-in `http` module and the same reporting engine as the CLI.
 Set a different port with `PORT=8080 npm run serve`.
 
 ### Options

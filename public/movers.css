@@ -1,6 +1,7 @@
 .scanner-nav, .mv-switch { display:inline-flex; gap:3px; border:1px solid var(--line); border-radius:13px; padding:4px; background:#100d20b3; }
 .scanner-nav a, #biggest-movers .mv-switch button { padding:10px 15px; font-size:13px; text-decoration:none; color:#cec6e6; background:none; border-radius:9px; font-weight:600; }
 .scanner-nav a:hover, #biggest-movers .mv-switch button:hover { color:white; background:#ffffff10; }
+@media (max-width:380px) { body .scanner-nav a { padding:9px 4px; font-size:11px; } }
 .scanner-nav a[aria-current], #biggest-movers .mv-switch [aria-pressed="true"] { background:#693bc3; color:#fff; box-shadow:inset 0 1px 0 #ffffff35; }
 body:has(#biggest-movers:not([hidden])) .aurora { opacity:.48; animation:none; }
 #biggest-movers {
