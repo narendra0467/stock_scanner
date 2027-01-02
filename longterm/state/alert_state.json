@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T02:12:09.750Z",
+  "updated": "2027-01-02T02:14:58.716Z",
   "symbols": {
     "SOFI": {
       "lastSent": {
@@ -15,7 +15,7 @@
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     },
     "AMD": {
       "lastSent": {
@@ -28,12 +28,12 @@
       "lastClose": 466.37,
       "lastAbove200d": true,
       "lastTiming": "WAIT FOR PULLBACK",
-      "lastAction": "WAIT FOR $471.56",
+      "lastAction": "WAIT FOR $472.93",
       "redFlagCount": 0,
       "flags": {
         "goldenCrossSeen": false
       },
-      "checkedOn": "2027-01-01"
+      "checkedOn": "2027-01-02"
     }
   }
 }

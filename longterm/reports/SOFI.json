@@ -5,7 +5,7 @@
   "exchange": "NasdaqGS",
   "currency": "USD",
   "benchmark": "SPY",
-  "asOf": "2027-01-01T02:12:07.940Z",
+  "asOf": "2027-01-02T02:14:57.436Z",
   "priceDate": "2026-12-31",
   "price": 12.65,
   "marketCap": 16417680384,
@@ -475,8 +475,8 @@
       },
       {
         "label": "PEG (P/E to growth)",
-        "value": 4.96,
-        "display": "4.96x",
+        "value": 4.94,
+        "display": "4.94x",
         "ideal": "Below 1.5x",
         "status": "fail",
         "weight": 2,
@@ -599,29 +599,29 @@
     "asOf": "2026-12-31",
     "close": 12.65,
     "barsWeekly": 262,
-    "barsDaily": 500,
+    "barsDaily": 501,
     "stage": {
       "stage": 4,
       "label": "Stage 4: declining",
       "reason": "Price below a falling 30-week average."
     },
     "movingAverages": {
-      "sma50d": 14.24,
-      "sma200d": 16.35,
-      "slope200d20d": -0.0339,
-      "sma10w": 13.5,
-      "sma30w": 15.94,
-      "slope30w10w": -0.0652,
+      "sma50d": 14.2,
+      "sma200d": 16.32,
+      "slope200d20d": -0.0337,
+      "sma10w": 13.49,
+      "sma30w": 15.93,
+      "slope30w10w": -0.0653,
       "sma40w": 16.16,
       "sma200w": 13.72,
       "goldenCross": false,
       "crossedRecently": null
     },
-    "distanceFrom200d": -0.2261,
-    "distanceFrom40w": -0.2172,
+    "distanceFrom200d": -0.225,
+    "distanceFrom40w": -0.2171,
     "momentum": {
-      "rsiWeekly": 36.6,
-      "rsiDaily": 42.4,
+      "rsiWeekly": 36.7,
+      "rsiDaily": 41.8,
       "macdMonthlyHistogram": -1.251,
       "macdMonthlyRising": false,
       "macdMonthlyAboveSignal": false
@@ -631,7 +631,7 @@
       "m12": -0.5806
     },
     "volume": {
-      "upDownRatio26w": 0.5,
+      "upDownRatio26w": 0.49,
       "lastWeekVsAverage": 0.18
     },
     "range": {
@@ -644,12 +644,12 @@
       "pctFromHigh3y": -0.6135
     },
     "atrWeekly": 1.59,
-    "atrWeeklyPct": 0.1254,
+    "atrWeeklyPct": 0.1259,
     "supports": [
       {
         "type": "support",
-        "low": 11.07,
-        "high": 12.33,
+        "low": 11.06,
+        "high": 12.34,
         "center": 11.7,
         "touches": 2,
         "strength": 74,
@@ -658,8 +658,8 @@
       },
       {
         "type": "support",
-        "low": 9.82,
-        "high": 11.08,
+        "low": 9.81,
+        "high": 11.09,
         "center": 10.45,
         "touches": 4,
         "strength": 100,
@@ -678,8 +678,8 @@
       },
       {
         "type": "support",
-        "low": 7.93,
-        "high": 9.19,
+        "low": 7.92,
+        "high": 9.2,
         "center": 8.56,
         "touches": 2,
         "strength": 64,
@@ -699,7 +699,7 @@
       {
         "type": "support",
         "low": 6.68,
-        "high": 7.95,
+        "high": 7.96,
         "center": 7.32,
         "touches": 2,
         "strength": 59,
@@ -728,8 +728,8 @@
       },
       {
         "type": "support",
-        "low": 4.49,
-        "high": 5.75,
+        "low": 4.48,
+        "high": 5.76,
         "center": 5.12,
         "touches": 2,
         "strength": 51,
@@ -748,8 +748,8 @@
       },
       {
         "type": "support",
-        "low": 3.68,
-        "high": 4.94,
+        "low": 3.67,
+        "high": 4.95,
         "center": 4.31,
         "touches": 3,
         "strength": 74,
@@ -760,8 +760,8 @@
     "resistances": [
       {
         "type": "resistance",
-        "low": 13.1,
-        "high": 14.36,
+        "low": 13.09,
+        "high": 14.37,
         "center": 13.73,
         "touches": 2,
         "strength": 73,
@@ -810,8 +810,8 @@
       },
       {
         "type": "resistance",
-        "low": 29.45,
-        "high": 30.71,
+        "low": 29.44,
+        "high": 30.72,
         "center": 30.08,
         "touches": 2,
         "strength": 68,
@@ -820,8 +820,8 @@
       },
       {
         "type": "resistance",
-        "low": 32.1,
-        "high": 33.36,
+        "low": 32.09,
+        "high": 33.37,
         "center": 32.73,
         "touches": 1,
         "strength": 45,
@@ -833,27 +833,27 @@
     "dynamicLevels": [
       {
         "label": "50-day SMA",
-        "price": 14.24,
+        "price": 14.2,
         "role": "resistance",
-        "distancePct": 0.1257
+        "distancePct": 0.1225
       },
       {
         "label": "200-day SMA",
-        "price": 16.35,
+        "price": 16.32,
         "role": "resistance",
-        "distancePct": 0.2922
+        "distancePct": 0.2903
       },
       {
         "label": "30-week SMA",
-        "price": 15.94,
+        "price": 15.93,
         "role": "resistance",
-        "distancePct": 0.2597
+        "distancePct": 0.2596
       },
       {
         "label": "40-week SMA",
         "price": 16.16,
         "role": "resistance",
-        "distancePct": 0.2775
+        "distancePct": 0.2774
       },
       {
         "label": "200-week SMA",
@@ -879,28 +879,28 @@
     "timingScore": 20,
     "action": "WAIT",
     "zoneA": {
-      "low": 11.07,
-      "high": 12.33,
+      "low": 11.06,
+      "high": 12.34,
       "basis": "nearest strong support (2 touches, last 2026-12-12)"
     },
     "zoneB": {
-      "low": 9.82,
-      "high": 11.08,
+      "low": 9.81,
+      "high": 11.09,
       "basis": "next support (4 touches, last 2023-12-23)"
     },
     "reclaim": 13.73,
     "confirm": 14.88,
-    "breakout": 33.53,
-    "invalidation": 9.88,
+    "breakout": 33.54,
+    "invalidation": 9.87,
     "rewardRisk": 1.1,
     "openEndedUpside": false,
     "upsideToConfirm": 0.1735,
     "upsideTarget": 13.73,
-    "downsideToInvalidation": -0.1556,
+    "downsideToInvalidation": -0.1564,
     "tranches": [
       {
         "pct": 25,
-        "when": "zone A $11.07-$12.33 only",
+        "when": "zone A $11.06-$12.34 only",
         "why": "starter in a downtrend; accept it may go lower"
       },
       {
@@ -921,7 +921,7 @@
       "Lagging the index by 58 points over 12 months.",
       "Red flag: Share count grew 39% over 3 years (heavy dilution)."
     ],
-    "earningsInDays": 28,
+    "earningsInDays": 27,
     "capitulation": false
   },
   "snapshot": {
@@ -962,7 +962,7 @@
     "firstFiscalYear": "2022-12-31",
     "latestFiscalYear": "2025-12-31",
     "weeklyBars": 262,
-    "dailyBars": 500,
+    "dailyBars": 501,
     "benchmarkBars": 262,
     "metricsUnavailable": [
       "5-yr revenue CAGR",

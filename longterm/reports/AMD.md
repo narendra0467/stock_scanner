@@ -5,7 +5,7 @@ NasdaqGS · Price $466.37 (2026-12-31) · Market cap $771.87B · 52-wk $188.22-$
  BUSINESS VERDICT ........ B  (78/100)  Quality growth / durable business
  VALUATION ............... Expensive (10/100)
  PRICE / TIMING .......... WAIT FOR PULLBACK  (Stage 2 pullback / possible Stage 3)
- COMBINED ACTION ......... WAIT FOR $471.56
+ COMBINED ACTION ......... WAIT FOR $472.93
 ```
 
 ## 1. The business
@@ -83,7 +83,7 @@ Sector: Technology / Semiconductors · Mode: **Semiconductor / hardware** · Key
 | --- | --- | --- | --- | --- | --- |
 | Trailing P/E | 99.7x | Below 25x | ❌ fail | middle of its own range | Price divided by the last 12 months of earnings per share. |
 | Forward P/E | 26.4x | Below 22x | 🟡 near |  | Price divided by next year's expected earnings. The most-watched number for a growth stock. |
-| PEG (P/E to growth) | 13.36x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
+| PEG (P/E to growth) | 13.17x | Below 1.5x | ❌ fail |  | Below 1.5x means you pay a fair price for the growth rate. |
 | Price / sales | 17.0x | Below 6x | ❌ fail | most expensive it has been | Useful when profits are small or volatile. |
 | Price / book | 11.18x | Below 6x | ❌ fail | upper part of its range | Less relevant outside banks and asset-heavy companies. |
 | EV / EBITDA | 68.1x | Below 18x | ❌ fail |  | Whole-company value versus cash operating profit; ignores capital structure. |
@@ -106,52 +106,52 @@ Analyst context (not a signal): 48 analysts, mean target $644.24, 46 buy / 7 hol
 ## 5. Long-term technicals
 ```
  Stage .................. Stage 2 pullback / possible Stage 3 — Price has dipped below a rising 30-week average.
- 50-day / 200-day SMA ... $481.55 / $462.31  (golden cross)
- 200-day slope (20d) .... 5.9%   Distance from 200-day: 0.9%
- 30-wk / 40-wk / 200-wk . $505.95 / $481.28 / $214.44
- Weekly RSI / Daily RSI . 49.2 / 50.3
+ 50-day / 200-day SMA ... $480.18 / $463.66  (golden cross)
+ 200-day slope (20d) .... 5.9%   Distance from 200-day: 0.6%
+ 30-wk / 40-wk / 200-wk . $505.72 / $481.11 / $214.41
+ Weekly RSI / Daily RSI . 49.2 / 48.9
  Monthly MACD ........... hist 15.003 (falling)
  Rel. strength vs SPY . 6m -12.2% · 12m 125.3%
- Volume up/down (26w) ... 0.82x   Last week vs avg: 0.13x
+ Volume up/down (26w) ... 0.81x   Last week vs avg: 0.13x
  3-yr range ............. $76.48 – $658.52  (-29% from 3-yr high)
 ```
 **Support zones (below price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $404.99 – $459.54 | 2 | 72 | 2026-08-29 | -7.3% |
-| $343.12 – $397.68 | 1 | 51 | 2026-11-21 | -20.6% |
-| $239.74 – $294.30 | 2 | 68 | 2026-01-17 | -42.8% |
-| $200.02 – $254.58 | 1 | 35 | 2024-03-02 | -51.3% |
+| $404.75 – $459.78 | 2 | 72 | 2026-08-29 | -7.3% |
+| $342.89 – $397.91 | 1 | 51 | 2026-11-21 | -20.6% |
+| $239.51 – $294.53 | 2 | 68 | 2026-01-17 | -42.8% |
+| $199.79 – $254.81 | 1 | 35 | 2024-03-02 | -51.3% |
 **Resistance zones (above price)**
 | Zone | Touches | Strength | Last touch | Distance |
 | --- | --- | --- | --- | --- |
-| $488.36 – $542.92 | 1 | 52 | 2026-12-12 | 10.6% |
-| $562.09 – $616.64 | 2 | 73 | 2026-11-07 | 26.4% |
-| $631.24 – $685.80 | 1 | 51 | 2026-10-03 | 41.2% |
-Moving-average levels: 50-day SMA $481.55 (resistance) · 200-day SMA $462.31 (support) · 30-week SMA $505.95 (resistance) · 40-week SMA $481.28 (resistance) · 200-week SMA $214.44 (support)
+| $488.13 – $543.15 | 1 | 52 | 2026-12-12 | 10.6% |
+| $561.85 – $616.88 | 2 | 73 | 2026-11-07 | 26.4% |
+| $631.01 – $686.03 | 1 | 51 | 2026-10-03 | 41.2% |
+Moving-average levels: 50-day SMA $480.18 (resistance) · 200-day SMA $463.66 (support) · 30-week SMA $505.72 (resistance) · 40-week SMA $481.11 (resistance) · 200-week SMA $214.41 (support)
 Fibonacci (retracement of the 3-year advance): 38.2% $436.18 · 50% $367.50 · 61.8% $298.82
 
-## 6. Entry plan: WAIT FOR PULLBACK → **WAIT FOR $471.56**
+## 6. Entry plan: WAIT FOR PULLBACK → **WAIT FOR $472.93**
 - Stage 3 topping pattern: the long-term average has flattened after an advance.
 - Leading the index by 125 points over 12 months.
 
 | Level | Price | Basis |
 | --- | --- | --- |
-| Buy zone A | $448.44 – $471.56 | rising 200-day average ($462.31) |
-| Buy zone B | $404.99 – $459.54 | next support (2 touches, last 2026-08-29) |
+| Buy zone A | $449.75 – $472.93 | rising 200-day average ($463.66) |
+| Buy zone B | $404.75 – $459.78 | next support (2 touches, last 2026-08-29) |
 | Next resistance | $515.64 | first overhead level to clear |
 | Second resistance | $589.36 | next level above |
-| Breakout add | $689.23 | above the highest resistance / 52-week high |
-| Invalidation | $397.29 | weekly close below: stop adding, re-check the thesis |
+| Breakout add | $689.46 | above the highest resistance / 52-week high |
+| Invalidation | $398.17 | weekly close below: stop adding, re-check the thesis |
 **Tranche plan**
 | Size | When | Why |
 | --- | --- | --- |
 | 0% | now | price is extended; patience is the edge |
-| 50% | zone A $448.44-$471.56 | first real pullback |
-| 50% | zone B $404.99-$459.54 | deeper pullback |
+| 50% | zone A $449.75-$472.93 | first real pullback |
+| 50% | zone B $404.75-$459.78 | deeper pullback |
 From zone A midpoint: -14% to invalidation vs 12% to the next upside level → reward/risk 0.9:1.
-Next earnings: 2027-02-02 (in 32 days). Beat rate 100%.
+Next earnings: 2027-02-02 (in 31 days). Beat rate 100%.
 
 ## 7. Data quality
-Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 500 daily bars.
+Financials: SEC XBRL + Yahoo fallback, 10 fiscal years (2016-12-31 → 2025-12-27). Prices: 262 weekly / 501 daily bars.
 _Research tool, not financial advice. Verify key numbers in the company's filings before investing._
